@@ -1,0 +1,29 @@
+.bbps-category-card{
+    width: 10rem;
+    height: 8rem;
+    margin-right: 5px;
+    cursor:pointer;
+    
+}
+
+.bbps-biller-card{
+    width: 10rem;
+    margin-right: 5px;
+    cursor:pointer;
+}
+
+.bbps-img-icon{
+    height: 50px;
+    margin-top: 10px;
+}
+
+.bbps-text{
+    text-align: center;
+    font-size: small;
+}
+
+.card:hover {
+    background-color: #d4e4e7 !important; /* Yellow on hover */
+    color: black !important;
+    transition: all 0.3s ease-in-out;
+}

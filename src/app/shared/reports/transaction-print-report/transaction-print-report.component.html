@@ -1,0 +1,86 @@
+<form [formGroup]="formGroup" (ngSubmit)="searchTransactionSlipPrint()">
+    <div>
+        <div id="print-section" style="width: 900px">
+            <div style="border-style: solid; border-width: 2px; width: 100%">
+                <div class="loginHeader">
+                    <div class="logoLeftBox" style="margin-top: 20px; margin-left: 15px;">
+                        <img src="assets/images/complogo.png" alt="login logo" />
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom: 20px; margin-top: -40px;">
+                    <h4 style="text-align: center;width: 95%;">Transaction Print Report</h4>
+                </div>
+                <br />
+                <div>
+                    <div class="row">
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Partner Code : &nbsp;&nbsp;{{rowData?.userCode}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Partner Name : &nbsp;&nbsp;{{rowData?.userName}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Transaction # : &nbsp;&nbsp;{{rowData?.tranId}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Transaction Date : &nbsp;&nbsp;{{rowData?.tranDate}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Amount : &nbsp;&nbsp;{{rowData?.tranAmount}} </span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Fee : &nbsp;&nbsp;{{rowData?.tranFee}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Status : &nbsp;&nbsp;{{rowData?.statusName}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Reference : &nbsp;&nbsp;{{rowData?.tranReference}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Service : &nbsp;&nbsp;{{rowData?.serviceName}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Udf1 : &nbsp;&nbsp;{{rowData?.udf1}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Udf2 : &nbsp;&nbsp;{{rowData?.udf2}}</span>
+                            </div>
+                        </div>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                            <div class="pageFormRow">
+                                <span class="pageFrmLbl">Udf3 : &nbsp;&nbsp;{{rowData?.udf3}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="loginFrmFooter">
+            <button type="submit" class="loginBtn" (click)="PrintDiv('print-section')">Print</button>
+            <button type="submit" class="resetBtn" (click)="close(false)">Close</button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,94 @@
+
+<form [formGroup]="formGroup" (ngSubmit)="searchComplain()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">View Complaint</h4>
+    </div>
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input AutoFocus type="text" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+                <!-- <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                    <div *ngIf="f['userCode'].errors['required']">Partner Code
+                        is required</div>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input type="text" (keypress)="numberOnly($event)" 
+                [ngClass]="{ 'border border-danger': submitted && f['complainNo'].errors }" formControlName="complainNo" placeholder="">
+                <span class="pageFrmLbl">Complaint No</span> 
+                <div *ngIf="submitted && f['complainNo'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['complainNo'].errors['pattern']">Complaint No
+                                                is invalid</div>
+                    </div>   
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="complainStatus" class="form-control form-select">
+                    <option value="">All</option>
+                    <option *ngFor="let st of complainStatusData" [value]="st.statusId">{{st.statusDesc}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Complaint Status</span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="complainType" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['complainType'].errors }" placeholder="">                    
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 3"
+                        value="1">Transactional</option>                    
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1 
+                        || currentUser.userType == 2 || currentUser.userType == 3"  value="2">
+                        Non-Transactional
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Complaint Type<span class="requiredControl">*</span></span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="fromDate" ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['fromDate'].errors['required']">To Date
+                        is required</div>
+                    <div  *ngIf="f['fromDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['toDate'].errors['required']">To Date
+                        is required</div>
+                    <div  *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+    
+            </div>
+        </div>
+    </div>
+</form> 
+<div class="row" *ngIf="rowData">
+    <span style="color:blue; text-align: right;" >No of Complaint : {{total}}</span>
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+    </app-ag-grid-view>
+</div>

@@ -1,0 +1,42 @@
+
+.btn{
+    background-color: white;
+    border: 1px solid blue;
+    color:black;
+    font-weight: bold;
+}
+
+.btn1{
+    background-color:#4caf50;
+    color:white;
+    cursor: pointer;
+}
+
+.srvc{
+    margin-bottom: 40px;
+}
+
+.iconStyle{
+    padding: 5px 20px 5px 20px;
+    border-radius: 4px;
+    font-size: 22px;color:white;
+}
+
+.iconImg{
+    height: 55px;
+    width: 55px;
+}
+
+.otpStyle{
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 16px;
+    color:rgb(69, 69, 200);
+    float: right;
+}
+
+.plan{
+    text-decoration: underline;
+    cursor: pointer;
+    color:rgb(69, 69, 200);
+}

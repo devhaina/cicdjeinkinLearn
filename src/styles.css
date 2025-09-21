@@ -1,0 +1,1108 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~ag-grid-community/styles/ag-grid.css';
+@import '~ag-grid-community/styles/ag-theme-balham.css';
+/* regular style toast */
+@import 'ngx-toastr/toastr';
+
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+.ng-select .ng-select-container .ng-value-container .ng-input>input{
+    border:0 none !important;
+}
+.pageFormRow {
+    width: 100%;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.corner-button{
+    right: 20px;
+    top:23px;
+    position: absolute;
+    cursor: pointer;
+    font-size: larger;
+}
+
+.form-group label{
+    font-weight: bold !important;
+}
+
+.pageFormRow input {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 40px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.pageFrmLbl {
+    position: absolute;
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    left: 19px;
+    top: -10px;
+    display: inline-block;
+    background: #fff;
+    padding: 1px 5px;
+}
+
+.pageFormRow input:focus {
+    border: 1px solid #404B7C !important;
+    outline: 0px;
+}
+
+.pageFormRow input::placeholder {
+    text-transform: lowercase;
+}
+
+.pageFormRow input:disabled {
+    background-color: rgb(246, 243, 243) !important;
+}
+
+.pageFormRow textarea {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 40px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.pageFormRow .radio-input {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 16px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.buttonGroup {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.viewBtn {
+    width: auto;
+    height: 40px;
+    padding: 10px 15px 10px 15px;
+    border-radius: 4px;
+    background: #0269B4;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    margin-right: 35px;
+    text-align: center;
+    margin-bottom: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.buttonGroup .viewBtn {
+    width: auto;
+    height: 45px;
+    padding: 10px 15px 10px 15px;
+    border-radius: 4px;
+    background: #0269B4;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    margin-right: 35px;
+    text-align: center;
+    margin-bottom: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.buttonGroup .cancelBackBtn {
+    width: auto;
+    height: 45px;
+    padding: 10px 15px 10px 15px;
+    border-radius: 4px;
+    background: #9e1422;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    margin-right: 35px;
+    text-align: center;
+    margin-bottom: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.buttonGroup .btnSubmit {
+    width: 100px;
+    height: 45px;
+    padding: 10px 0px;
+    border-radius: 4px;
+    background: #0269B4;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    margin-right: 35px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.buttonGroup .addBtn {
+    width: 140px;
+    height: 54px;
+    padding: 16px 0px;
+    border-radius: 8px;
+    background: #A94F61;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+    text-align: center;
+
+}
+
+.datebtn {
+    position: absolute;
+    right: 0px;
+    top: 1px;
+    border: none;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@keyframes menuCLose {
+    from {
+        left: 0px;
+    }
+
+    to {
+        left: -231px;
+    }
+}
+
+@keyframes menuOpen {
+    from {
+        left: -231px;
+    }
+
+    to {
+        left: 0px;
+    }
+}
+
+@keyframes menuCLoseHeader {
+    from {
+        padding-left: 270px;
+    }
+
+    to {
+        padding-left: 40px;
+    }
+}
+
+@keyframes menuOpenHeader {
+    from {
+        padding-left: 40px;
+    }
+
+    to {
+        padding-left: 270px;
+    }
+}
+
+@keyframes menuCLoseHemburger {
+    from {
+        left: 212px;
+    }
+
+    to {
+        left: 0px;
+    }
+}
+
+@keyframes menuOpenHemburger {
+    from {
+        left: 0px;
+    }
+
+    to {
+        left: 212px;
+    }
+}
+
+@keyframes menuOpenHemburgermobile {
+    from {
+        left: 0px;
+    }
+
+    to {
+        left: 91%;
+    }
+}
+
+
+
+
+@keyframes mainContentCLose {
+    from {
+        padding-left: 231px;
+    }
+
+    to {
+        padding-left: 0px;
+    }
+}
+
+@keyframes mainContentOpen {
+    from {
+        padding-left: 0px;
+    }
+
+    to {
+        padding-left: 231px;
+    }
+}
+
+
+.wraper {
+    width: 100%;
+}
+
+header {
+    width: 100%;
+}
+
+.leftMenu {
+    width: 231px;
+    
+    background: #327DC8;
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: -231px;
+    z-index: 99;
+    animation: menuCLose 2s backwards;
+
+}
+
+.leftMenu.active {
+    width: 231px;
+    background: #327DC8;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 99;
+    animation: menuOpen 2s backwards;
+    bottom: 0px;
+}
+
+.logoBox {
+    width: 100%;
+    padding: 17px;
+    background: #fff;
+    height: 68px;
+    cursor: pointer;
+}
+
+.logoBox img {
+    width: 116px;
+}
+
+.menuIcon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+}
+
+.leftMenuData {
+    width: 100%;
+    padding: 55px 25px 0px 12px;
+}
+
+.leftMenuData ul {
+    margin: 0px;
+    padding: 0px;
+}
+
+.leftMenuData ul li {
+    list-style: none;
+    display: block;
+    width: 100%;
+}
+
+.leftMenuData ul li a {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+.leftMenuData ul li a.active {
+    border-radius: 12px;
+    background: #FFF;
+}
+
+.leftMenuData ul li a:hover {
+    border-radius: 12px;
+    background: #FFF;
+}
+
+.leftMenuData ul li a .menuChanelIcon {
+    background: url(/assets/images/chanaelIconLight.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+}
+
+.leftMenuData ul li a.active .menuChanelIcon {
+    background: url(/assets/images/chanaelIconDark.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+}
+
+.leftMenuData ul li a .walletIcon {
+    background: url(/assets/images/userGroupLight.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+}
+
+.leftMenuData ul li a:hover .walletIcon {
+    background: url(/assets/images/userGroupDark.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 80%;
+}
+
+.leftMenuData ul li a .menuTxt {
+    color: #FFF;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    display: inline-block;
+    margin-left: 14px;
+}
+
+.leftMenuData ul li a.active .menuTxt {
+    color: #7703A4;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.leftMenuData ul li a:hover .menuTxt {
+    color: #7703A4;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+
+
+
+
+
+
+.leftMenuData ul>li {
+    display: inline-block;
+    position: relative;
+}
+
+.leftMenuData ul>li ul {
+    display: none;
+    position: absolute;
+    left: 192px;
+    top: 0px;
+    width: 238px;
+    border-radius: 10px;
+    border: 1px solid #7ab4ee;
+    background: #488ccf;
+    backdrop-filter: blur(2px);
+    margin-top: 1px;
+}
+
+.leftMenuData ul>li:hover ul {
+    display: block;
+}
+
+.leftMenuData ul>li ul li {
+    display: block;
+    border-top: 1px solid #7ab4ee;
+}
+
+.leftMenuData ul>li ul li:nth-child(1) {
+    border-top: 0px;
+}
+
+.leftMenuData ul>li ul li a {
+    color: #FFF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 17px;
+}
+
+.leftMenuData ul>li ul li a:hover {
+    color: #7703A4;
+}
+
+
+
+
+.upgrateBox {
+    width: 100%;
+    padding: 50px 25px 25px;
+}
+
+.upgrateBox img {
+    width: 100%;
+}
+
+.pageHeader {
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 30px;
+    animation: menuCLoseHeader 2s backwards;
+}
+
+.pageHeader.active {
+    width: 100%;
+    padding-left: 270px;
+    padding-right: 30px;
+    animation: menuOpenHeader 2s backwards;
+}
+
+.pageHeaderData {
+    width: 100%;
+    height: 70px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pageTitle p {
+    color: black;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: bold;
+    line-height: normal;
+    letter-spacing: 0.12px;
+    margin-bottom: 0px;
+}
+
+.pageFilter {
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.pageFilterSearch {
+    width: 483px;
+    position: relative;
+    display: block;
+    text-align: right;
+    color: #0F34B2;
+    font-weight: bold;
+}
+
+.pageFilterSearchIcon {
+    position: absolute;
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    top: 11px;
+    left: 13px;
+}
+
+.pageFilterSearch input {
+    width: 100%;
+    border-radius: 10px;
+    border: 1.5px solid #A94F61;
+    background: #FFF;
+    height: 48px;
+    padding: 15px 46px;
+    outline: 0px;
+    border-radius: 55px;
+}
+
+
+.pageFilterSearch input[type=text]:focus {
+    border: 1px solid #A94F61 !important;
+    outline: 0px;
+}
+
+.pageFilterSearch input[type=text]::placeholder {
+    color: #231F20;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.notiifcation {
+    width: 70px;
+    text-align: center;
+    padding-top: 11px;
+}
+
+.userProfileBox {
+    width: 148px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    cursor: pointer;
+
+}
+
+.userProfilePic {
+    width: 38px;
+    height: 38px;
+}
+
+.userProfilePic img {
+    width: 100%;
+}
+
+.userProfileName {
+    color: #0F34B2;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-left: 8px;
+    margin-right: 12px;
+}
+
+.pageHeader .menuOpen {
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 0px;
+    z-index: 999;
+    text-align: center;
+    cursor: pointer;
+    animation: menuCLoseHemburger 2s backwards;
+    border: 2px solid #327DC8;
+}
+
+.pageHeader.active .menuOpen {
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 212px;
+    z-index: 999;
+    text-align: center;
+    cursor: pointer;
+    animation: menuOpenHemburger 2s backwards;
+    border: 2px solid #fff;
+}
+
+.mainContent {
+    width: 100%;
+    padding-left: 0px;
+
+    animation: mainContentCLose 2s backwards;
+}
+
+.mainContent.active {
+    animation: mainContentOpen 2s backwards;
+    padding-left: 231px;
+}
+
+.mainContentInner {
+    width: 100%;
+
+    padding: 0px 20px;
+}
+
+.mainContentBox {
+    width: 100%;
+    padding-top: 38px;
+
+}
+
+.mainContentBox .container {
+    width: 100% !important;
+    margin: 0px;
+    padding: 0px;
+}
+
+.cpcContainer {
+    padding: 0px 45px !important;
+}
+
+
+.select2.select2-container {
+    width: 100% !important;
+    border-radius: 10px;
+    border: 1.5px solid #A94F61;
+    background: #FFF;
+    height: 55px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.select2.select2-container .select2-selection__rendered {
+    border: 0px !important;
+}
+
+.select2-container--default .select2-selection--single {
+    border: 0px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__clear {
+    display: none;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    display: none;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border: 0px;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    background: url(/assets/images/caretMedium.png);
+    position: relative;
+    left: -8px;
+    background-repeat: no-repeat;
+    background-size: 76%;
+    top: 23px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border: 0px;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    background: url(/assets/images/caretMedium.png);
+    position: relative;
+    left: -8px;
+    background-repeat: no-repeat;
+    background-size: 76%;
+    top: 23px;
+
+}
+
+.pageFrmLbl {
+    position: absolute;
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    left: 19px;
+    top: -10px;
+    display: inline-block;
+    background: #fff;
+    padding: 1px 5px;
+}
+
+.clanderIcon {
+    width: 45px;
+    height: 40px;
+    border-radius: 0px 3px 3px 0px;
+    background: #0269B4;
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    cursor: pointer;
+}
+
+.dropdown-menu.show{
+    right:0 !important;
+    left:auto !important;
+    background-color: #fff;
+    }
+
+    .requiredControl{
+        color:red;
+    }
+
+    /* .ngb-dp-week > div{
+        color:#327DC8;
+    } */
+
+.profileDropdown {
+    width: 170px;
+    height: 100px;
+    border-radius: 10px;
+    border: 1px solid #A94F61;
+    background: #FFFDFD;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.25);
+    padding: 0px 20px;
+    position: absolute;
+    z-index: 99;
+    top: 59px;
+    padding-top: 4px;
+}
+
+.profileDropdown ul {
+    margin: 0px;
+    padding: 0px;
+}
+
+.profileDropdown ul li {
+    list-style: none;
+    display: block;
+    border-top: 1px solid rgba(169, 79, 97, 0.50);
+    margin-bottom: 4px;
+}
+
+.profileDropdown ul li:nth-child(1) {
+    border-top: 0px;
+}
+
+.profileDropdown ul li span {
+    color: #09409E;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.profileDropdown ul li a {
+    color: #09409E;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration: none;
+}
+
+/*********  css for fintech  *************/
+.fintechRow {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.fintechSlideBox {
+    width: 74%;
+    height: 486px;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+}
+
+.fintechArticalBox {
+    width: 25%;
+    height: 486px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+    background: #FFF;
+    padding: 15px;
+}
+
+.articalBOx {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.articalBOx h4 {
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.articalBOx p {
+    margin-bottom: 0px;
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.fintechSliderInner {
+    width: 100%;
+}
+
+.fintechSliderInner .carousel-item {
+    height: 481px;
+    overflow: hidden;
+}
+
+.fintechSliderInner .carousel-item.active {
+    height: 481px;
+    overflow: hidden;
+}
+
+.fintechSliderInner .carousel-item img {
+    height: 100%;
+}
+
+.fintechSliderInner .carousel-item.active img {
+    height: 100%;
+}
+
+
+.changePasswordModal .modal-dialog {
+    height: 100%;
+    width: 100%;
+    max-width: 511px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.changePasswordModal .modal-header {
+    border-bottom: 0px;
+}
+
+.changePasswordModal .modal-title {
+    color: #09409E;
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+    width: 100%;
+}
+
+.changePasswordModal .modal-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    border-top: 0px;
+
+}
+
+.changePasswordModal .modal-footer button {
+    width: 140px;
+    height: 54px;
+    border-radius: 8px;
+    background: #327DC8;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.logoutMessage {
+    color: #09409E;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-align: center;
+}
+
+.form-group {
+     margin-bottom: 18px;
+}
+.form-group label { display:inline-block; margin-bottom: 10px; }
+.pageStripTitle {  
+    width:100%;
+    background-image: linear-gradient(to right, #0b8deb , #dc3936);
+    padding: 10px 10px 12px;
+    color:#fff;
+    font-size: 20px;
+}
+
+.pageStripTitle2 {  
+    width:100%;
+    background-image: linear-gradient(to right, #0b8deb , #dc3936);
+    color:#fff;
+    font-size: 15px;
+}
+
+.pageStripTitle3 {  
+    width:100%;
+    background-image: linear-gradient(to right, #0b8deb , #fff);
+    padding: 10px 10px 12px;
+    color:#fff;
+    font-size: 20px;
+}
+
+.smallCenteredContainer{
+    margin-bottom: 20px;
+}
+
+
+.userCodeTextTransform{
+    text-transform: uppercase;
+}
+
+@media screen and (max-width:767px) {
+
+    .mainContentInner {
+        width: 100%;
+        padding: 0px 15px;
+    }
+
+    .leftMenu.active {
+        width: 100%;
+        position: fixed;
+    }
+
+    .pageHeader.active .menuOpen {
+        left: auto;
+        right: 0px;
+        animation: menuOpenHemburgermobile 2s backwards;
+    }
+
+    .cpcContainer {
+        padding: 0px 10px !important;
+    }
+
+    .pageHeaderData {
+        flex-direction: column-reverse;
+    }
+
+    .pageHeaderData {
+        width: 100%;
+        height: 107px;
+        padding-top: 18px;
+    }
+
+    .leftMenuData ul>li ul {
+
+        position: relative;
+        left: 0px;
+        top: 0px;
+        width: 100%;
+
+    }
+
+}
+
+.invalid-feedback{
+    display: block !important;
+}
+
+.is-invalid {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid red;
+    background: #FFF;
+    height: 40px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+input[type=file] {
+    width: 350px;
+    max-width: 100%;
+    color: #444;
+    padding: 7px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1.5px solid rgb(192, 191, 191);
+  }
+
+  .ng-select.ng-select-single .ng-select-container {
+    height: 40px!important;
+}
+
+.ng-value-container > .ng-value { position: absolute; top:13px;  }
+.ng-select-searchable.ng-select-clearable.ng-select.ng-select-single.ng-untouched.ng-pristine .ng-value-container > .ng-value { position: absolute; top:9px;  }
+.ng-select .ng-clear-wrapper { top:3px; }
+select.form-control {  height:40px; border-radius: 3px; }
+.radioGroup {  display:flex; flex-direction: row; padding-top: 15px; }
+.radioGroup .radio-inline:nth-child(1) {  padding-left: 24px; }
+.radioGroup .radio-inline { width:95px;  }
+.pageFormRow .radio-input { width:auto;     margin-right: 10px; }
+
+.ant-badge-status-dot {
+    position: relative;
+    top: -1px;
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    vertical-align: middle;
+    border-radius: 50%;
+}
+
+.card{
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* .modal-content section .row {     margin-left: 0px;
+    margin-right: 0px; padding: 10px; }
+    .modal-header {
+
+        background: #99b7d6; 
+        padding: 15px 15px 5px;
+    
+    } */
+
+    .cdk-overlay-container {
+        position: fixed;
+        z-index: 1000;
+        pointer-events: none;
+      }
+      
+      .cdk-overlay-pane {
+        pointer-events: auto;
+      }
+      
+

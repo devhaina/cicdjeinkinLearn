@@ -1,0 +1,149 @@
+.mainContent {
+    width: 100%;
+    padding-left: 0px;
+
+    animation: mainContentCLose 2s backwards;
+}
+
+.mainContent.active {
+    animation: mainContentOpen 2s backwards;
+    padding-left: 231px;
+}
+
+.mainContentInner {
+    width: 100%;
+
+    padding: 0px 20px;
+}
+
+.mainContentBox {
+    width: 100%;
+    padding-top: 38px;
+
+}
+
+.mainContentBox .container {
+    width: 100% !important;
+    margin: 0px;
+    padding: 0px;
+}
+.fintechSliderInner {
+    width: 100%;
+}
+
+.fintechSliderInner .carousel-item {
+    height: 481px;
+    overflow: hidden;
+}
+
+.fintechSliderInner .carousel-item.active {
+    height: 481px;
+    overflow: hidden;
+}
+
+.fintechSliderInner .carousel-item img {
+    height: 100%;
+}
+
+.fintechSliderInner .carousel-item.active img {
+    height: 100%;
+}
+
+
+@media screen and (max-width:767px) {
+
+    .mainContentInner {
+        width: 100%;
+        padding: 0px 15px;
+    }
+
+}
+
+/*********  css for fintech  *************/
+.fintechRow {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.fintechSlideBox {
+    width: 74%;
+    height: 486px;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+}
+
+.fintechArticalBox {
+    width: 25%;
+    height: 486px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+    background: #FFF;
+    padding: 15px;
+}
+/* .fintechSlideBox {
+    width: 75%;
+    height: 486px;
+    border-radius: 5px;
+    border: 0px solid #A94F61;
+} */
+/* .redBorder{
+    padding: 5px;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+} */
+
+/* .fintechArticalBox {
+    width: 25%;
+    height: 200px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1.5px solid #A94F61;
+    background: #FFF;
+    padding: 15px;
+    margin-bottom: 5px;
+} */
+
+.articalBOx {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.articalBOx h4 {
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.articalBOx p {
+    margin-bottom: 0px;
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.commentary {
+    font-family:Roboto-Regular;
+    font-size:15px;
+    color:#101010;
+  float:left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space:nowrap;
+  }
+  
+  marquee img {
+      margin-left:3%;
+      margin-right:3%;
+      float:left;
+      white-space:nowrap;
+  }

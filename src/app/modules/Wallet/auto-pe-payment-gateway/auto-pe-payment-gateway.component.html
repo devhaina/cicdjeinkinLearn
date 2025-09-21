@@ -1,0 +1,141 @@
+<meta name="viewport" content="width=device-width">
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Payment Gateway</h4>
+</div>
+<ng-container>
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="name"
+                        [ngClass]="{ 'border border-danger': submitted && f['name'].errors }">
+                    <span class="pageFrmLbl">Name<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['name'].errors['required']">Name
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['name'].errors['pattern']">Name
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="mobile" (keypress)="numberOnly($event)" maxlength="10"
+                        [ngClass]="{ 'border border-danger': submitted && f['mobile'].errors }">
+                    <span class="pageFrmLbl">Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['mobile'].errors['pattern']">Mobile
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="email"
+                        [ngClass]="{ 'border border-danger': submitted && f['email'].errors }">
+                    <span class="pageFrmLbl">Email<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                        <div *ngIf="f['email'].errors['required']">Email
+                            is required</div>
+                        <div *ngIf="f['email'].errors['pattern']">Email
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" name="amount" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submitted && f['amount'].errors }" placeholder=""
+                        (keyup)="numberToWords($event)" (change)="getServiceSetupChargeComm()">
+
+                    <span class="pageFrmLbl">Amount <span class="requiredControl">*</span> </span>
+                    <span style="color:blue;" *ngIf="amountInWords != ''">{{amountInWords | titlecase}} <span
+                            *ngIf="f['amount'].value !=0">Only</span></span>
+                    <span *ngIf="f['amount'].value >0" style="float: right;cursor: pointer;"
+                        (click)="openChargeDialog()">View Charge
+                        <!-- <span style="color: red;font-weight: bold;">{{chargeAmt}}</span> -->
+                    </span>
+                    <div *ngIf="submitted && f['amount'].errors" class="invalid-feedback">
+                        <div *ngIf="f['amount'].errors['required']">Amount
+                            is required</div>
+                        <div *ngIf="f['amount'].errors['pattern']">Amount
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" name="remarks" formControlName="remarks"
+                        [ngClass]="{ 'border border-danger': submitted && f['remarks'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Remarks <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['remarks'].errors" class="invalid-feedback">
+                        <div *ngIf="f['remarks'].errors['required']">Remarks
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" (click)="initiatePaymentGateway()">Proceed to Pay</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-template #template>
+    <!-- Modal Body -->
+    <div class="container" id="print-section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" style="padding: 10px 10px 0px;">
+                        <h4 class="pageStripTitle">Please choose amount from below list:</h4>
+
+                        <!-- <div class="pageFormRow">
+                                <select name="status" [(ngModel)]="selectedAmount" class="form-control form-select"
+                                (change)="bindAmount()">
+                                    <option value="40632">Rs. 40,632</option>
+                                    <option value="43329">Rs. 43,329</option>
+                                    <option value="53722">Rs. 53,722</option>
+                                </select>
+                                <span class="pageFrmLbl">Amount <span class="requiredControl">*</span> </span>
+                            </div> -->
+                        <div class="row">
+                            <div class="radioGroup">
+                                <div class="col-lg-6">
+                                    <input class="radio-input" value="40632" [(ngModel)]="selectedAmount" type="radio"
+                                        (change)="bindAmount()" name="chargeType">     Rs. 40,632
+                                </div>
+                                <div class="col-lg-6">
+                                    <input class="radio-input" value="43329" [(ngModel)]="selectedAmount" type="radio"
+                                        (change)="bindAmount()" name="chargeType">     Rs. 43,329
+                                </div>
+                                <!-- <div class="col-lg-4">
+                                    <input class="radio-input" value="53722" [(ngModel)]="selectedAmount" type="radio"
+                                        (change)="bindAmount()" name="chargeType">Rs. 53,722
+                                </div> -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="d-print-none mt-4">
+        <div class="float-end" style="margin: 25px;">
+            <div class="row">
+                <div class="buttonGroup"
+                    *ngIf="selectedAmount==='40632' || selectedAmount==='43329' || selectedAmount==='53722'">
+                    <a class="cancelBackBtn" (click)="close()">Done</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

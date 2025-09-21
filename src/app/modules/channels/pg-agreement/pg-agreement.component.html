@@ -1,0 +1,204 @@
+<ng-container *ngIf="currentUser.userType != 0">
+    <div class="row" style="margin-bottom: 20px;padding:20px;">
+        <!-- <h4 class="pageStripTitle">My Agreemennt</h4> -->
+        <div class="whiteBgSection" style="margin:0px;">
+            <div class="smallCenteredContainer">
+                <h4 class="pageStripTitle">Payment GateWay Agreement</h4>
+                <div *ngIf="partnerDetail?.pgAgreementDate != null" class="corner-button" style="right: 26px;top: 40px;">
+                    <i class="fa fa-print" style="color: white;" (click)="PrintDiv()"></i>
+                    <ng-container>
+                        &nbsp;|&nbsp;<i class="fa fa-times" style="color: white;" (click)="close(false)"></i>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10" id="print-section">
+            <ng-container>
+                <p class="NoSpacing">
+                    &#xa0;
+                </p>
+                <p style="text-align:center; line-height:150%">
+                    <strong><u><span style="font-family:'Times New Roman'; ">Agreement</span></u></strong>
+                </p>
+                <p style="text-align:center; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">&#xa0;</span></strong>
+                </p>
+                <p style="text-align:center; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">&#xa0;</span></strong>
+                </p>
+                <p style="margin-top:0.3pt; text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">This Agreement is made and entered into on this <b>{{this.day}}</b> of <b>{{this.month}}, {{this.year}}</b> day of </span><span style="font-family:'Times New Roman'"> at New Delhi. (“Effective Date”)</span>
+                </p>
+                <p style="margin-top:0.3pt; text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">BETWEEN</span>
+                </p>
+                <p style="margin-top:0.3pt; text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">M/s VIABLE DIGISEVA PRIVATE LIMITED </span></strong><span style="font-family:'Times New Roman'">a Company duly incorporated under the Companies Act, 2013 having its registered office at UNIT NO. 121, TOWER-A, FIRST FLOOR, SPAZE CORPORATE PARK, SEC -69, GURGAON, HARYANA, INDIA, 122001, (hereinafter referred to as “Company”) (which expression shall unless repugnant to the context or meaning thereof be deemed to mean and include its successors and permitted assigns), represented by its authorized representative Mr. Akhil Kumar, of the ONE PART.</span>
+                </p>
+                <p style="margin-top:0.3pt; text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">AND </span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">M/s. </span><strong>{{partnerDetail?.userName}}</strong><strong><span style="font-family:'Times New Roman'; ">,</span></strong><span style="font-family:'Times New Roman'"> a Company incorporated under the Companies Act, 1956/ Partnership Firm/ Proprietorship Firm/ LLP/ Society/ trust/ AOP/ HUF/ OPC, having its registered office / centre / Customer Service Point at </span><strong>{{partnerDetail?.compAddr1}} {{partnerDetail?.compAddr2}} {{partnerDetail?.compCity}}
+                        {{partnerDetail?.compDistName}} {{partnerDetail?.compStateName}}
+                        {{partnerDetail?.compPinCode}}</strong><span style="font-family:'Times New Roman'">&#xa0; </span><span style="font-family:'Times New Roman'">(hereinafter referred to as CSP) (which expression shall unless repugnant to the context or meaning thereof be deemed to mean and include its successors and permitted assigns), represented by its Director/ Authorized representative/ Partner/ Karta/ Proprietor Mr</span><strong>{{partnerDetail?.userName}}</strong><span style="font-family:'Times New Roman'">, of the OTHER PART.</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">&#xa0;</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">WHEREAS the CSP has been appointed as a Retail Partner to assist the Consumers in providing Financial Services through their retail outlets by making available the disseminated Company Services through the CSPs.</span>
+                </p>
+                <p style="margin-top:0.3pt; text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">WHEREAS the Parties now</span><span style="font-family:'Times New Roman'">&#xa0;</span><span style="font-family:'Times New Roman'">desire to enter into an agreement in favor of the Company for the Financial Services previously supplied to the CSP and have agreed to enter into this Agreement for the purpose of recording their mutual rights and obligations.</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">&#xa0;</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">NOW THEREFORE the Parties agree as follows:</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">&#xa0;</span>
+                </p>
+                <ol style="margin:0pt; padding-left:0pt">
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP hereby wishes to avail the Net Banking and/or Credit Card Facility on payment gateway provided by the Company and the company hereby undertakes to provide Net Banking and/or Credit Card Facility on its payment gateway to the CSP.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP hereby undertakes that he shall only be using the Bank Account and /or Credit Card that belongs to the CSP or Customer and shall in no case use any third party’s Credit Card and/or Net Banking.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP shall be solely responsible for any fraud being committed by the use of Credit/Debit Card of a third party and/or by Net Banking by using the Company Services.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        Any chargeback related penalty imposed on the company shall be passed on to the CSP &amp; recovered from him 
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The Company shall have the right to deduct such amount from the wallet of the CSP as it has been misappropriated due to use of Credit/Debit Card of any third party.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        That in case the amount in the wallet of the CSP falls short of the misappropriated amount, then in that case the Company shall have the right to recover the remaining amount from the CSP from his earned commission or incentive or any balance payable to him by the Company or from all of them as may be required.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP hereby undertakes that he shall maintain secrecy in respect of the details pertaining to his Net Banking and/or credit card and in no case share these details with another person. 
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP undertakes to immediately report the loss of Credit Card and/or compromise of Net Banking login credentials to respective issuing agency and to the Company.
+                    </li>
+                    <li style="margin-left:32pt; text-align:justify; line-height:150%; padding-left:4pt; font-family:'Times New Roman'">
+                        The CSP undertakes to maintain utmost secrecy in respect of the login details of his Digiseva Portal and shall not share the details of the same with any another person in any case whatsoever.
+                    </li>
+                    <li style="margin-left:36pt; text-align:justify; line-height:150%; font-family:'Times New Roman'">
+                        The Company shall also have the right to deduct from the wallet of the CSP or recover from the CSP from his earned commission or incentive or any balance payable to him by the Company or from all of them, as the case may be, such amount as has been misappropriated by way of cash deposit.
+                    </li>
+                    <li style="margin-left:36pt; text-align:justify; line-height:150%; font-family:'Times New Roman'">
+                        That CSP hereby undertakes that he is aware of the risks associated with performing online financial transactions and undertakes to indemnify the Company and keep it indemnified against all costs, damages, charges and expenses, excess amount interest, reduction in demand and also against all sum/ money, whether for damages, costs, charges, expenses or otherwise. The Company shall have the authority to recover this from the credit limit available in the Distributor’s wallet maintained with the Company or earned commission or incentive or any balance payable to him by the Company or from all of them as may be required
+                    </li>
+                    <li class="ListParagraph" style="margin-bottom:10pt; text-align:justify; line-height:150%; font-family:'Times New Roman'">
+                        This Agreement shall be governed and construed in accordance with the laws of India. It is agreed that any dispute of whatsoever nature between the Parties will be subject to exclusive jurisdiction of courts of New Delhi only whether they be civil courts, labor courts, industrial tribunals or any other courts or authority of whatsoever nature.
+                    </li>
+                    <li style="margin-left:36pt; text-align:justify; line-height:150%; font-family:'Times New Roman'">
+                        The details of the CSP are as follows
+                    </li>
+                </ol>
+                <table class="table table-center" style="border:0.75pt solid #000000; border-collapse:collapse">
+                    <tr>
+                        <td style="width:104.7pt; border-right:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">Name of the CSP</span>
+                            </p>
+                        </td>
+                        <td style="width:104.7pt; border-right:0.75pt solid #000000; border-left:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">CSP Code</span>
+                            </p>
+                        </td>
+                        <td style="width:104.75pt; border-right:0.75pt solid #000000; border-left:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">Phone Number </span>
+                            </p>
+                        </td>
+                        <td style="width:104.75pt; border-left:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">E-Mail ID</span>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:104.7pt; border-top:0.75pt solid #000000; border-right:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">{{partnerDetail?.userName}}</span>
+                            </p>
+                        </td>
+                        <td style="width:104.7pt; border:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">{{partnerDetail?.userCode}}</span>
+                            </p>
+                        </td>
+                        <td style="width:104.75pt; border:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">{{partnerDetail?.mobile}}</span>
+                            </p>
+                        </td>
+                        <td style="width:104.75pt; border-top:0.75pt solid #000000; border-left:0.75pt solid #000000; border-bottom:0.75pt solid #000000; padding-right:5.03pt; padding-left:5.03pt; vertical-align:top">
+                            <p style="text-align:justify; line-height:150%">
+                                <span style="font-family:'Times New Roman'">{{partnerDetail?.email}}</span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">&#xa0;</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">&#xa0;</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">IN WITNESS WHEREOF,</span></strong><span style="font-family:'Times New Roman'"> the Parties have caused this Agreement to be executed by their duly authorized representatives as of the date first above written.</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">Signed for and on behalf of </span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">VIABLE DIGISEVA PRIVATE LIMITED </span></strong>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">By</span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">Name: Akhil Kumar</span></strong>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">Designation: Director &amp; CTO</span></strong>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">&#xa0;</span></strong>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">Signed for and on behalf of </span>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <strong><span style="font-family:'Times New Roman'; ">CSP</span></strong>
+                </p>
+                <p style="text-align:justify; line-height:150%">
+                    <span style="font-family:'Times New Roman'">By</span>
+                </p>
+                <p style="text-align:justify; line-height:150%;margin-bottom: 10px;">
+                    <strong><span style="font-family:'Times New Roman'; ">Name: </span></strong><strong><span style="font-family:'Times New Roman';">{{partnerDetail?.userName}}</span></strong>
+                </p>
+            </ng-container>
+            <div class="row" *ngIf="partnerDetail?.pgAgreementDate == null">
+                <!-- <span>“All the details mentioned above are true and correct to the best of my knowledge and beliefs.”</span> -->
+                <div style="float: right; margin-bottom: 25px;cursor: pointer;">
+                    <button type="button" class="viewBtn" style="float: right;" (click)="acceptAgreement()">I
+                        Accept</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+</ng-container>

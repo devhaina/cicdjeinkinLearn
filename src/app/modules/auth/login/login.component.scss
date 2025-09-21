@@ -1,0 +1,577 @@
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.wraper {
+    width: 100%;
+}
+
+.loginpage {
+    width: 100%;
+}
+
+.logincontainer {
+    width: 1440px;
+    margin: 0 auto;
+}
+
+.loginHeader {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 23px 0px;
+}
+
+.applytoRegisterBox {
+    max-width: 545px;
+}
+
+.applytoRegisterBox a {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    margin-left: 25px;
+}
+
+.applytoRegisterBox .applyTxt span {
+    color: #0F34B2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.525px;
+}
+
+.applytoRegisterBox .applyTxt span strong {
+    color: #0F34B2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: 0.525px;
+}
+
+
+
+
+
+.loginInnerData {
+    width: 100%;
+
+    background: none;
+    padding: 22px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.loginImageBox {
+    max-width: 830px;
+    width: 830px;
+    border-radius: 5px;
+    border: 1px solid #327DC8;
+    background: #FFF;
+}
+
+.loginImageBox {
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.loginHeadingBox {
+    width: 100%;
+    padding-left: 43px;
+    padding-top: 35px;
+}
+
+.loginHeadingBox h2 {
+    color: #09409E;
+    text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    font-family: 'Poppins', sans-serif;
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 80px;
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+
+.loginHeadingBox h2 span {
+    font-size: 50px;
+}
+
+.loginHeadingBox .helpTxt {
+    max-width: 643px;
+    color: #09409E;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding-right: 20px;
+}
+
+.loginPicBox {
+    width: 100%;
+    display: inline-flex;
+    padding-right: 80px;
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding-bottom: 20px;
+    padding-top: 20px;
+}
+
+.loginPicBox img:nth-child(1) {
+    width: 304px;
+    height: 304px;
+}
+
+.loginFrnBox {
+    max-width: 545px;
+    width: 545px;
+    border-radius: 5px;
+    border: 1px solid #327DC8;
+    background: #FFF;
+}
+
+.loginFrmData {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-top: 35px;
+}
+
+.loginFrmDataInner {
+    width: 388px;
+}
+
+.formLoginHead {
+    width: 100%;
+    position: relative;
+}
+
+.formLoginHead h2 {
+    color: #0F34B2;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.formLoginHead p {
+    color: #404B7C;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 35px;
+}
+
+.loginEmoji {
+    position: absolute;
+    top: 5px;
+    right: 150px;
+}
+
+.loginFrmField {
+    width: 100%;
+}
+
+.loginFrmRow {
+    width: 100%;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.loginFrmRow input {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 40px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.loginFrmRow img {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 40px;
+     padding: 0px 40px;
+    outline: 0px;
+}
+
+
+
+.loginFrmRow input:focus {
+    border: 1px solid #404B7C !important;
+    outline: 0px;
+}
+
+.loginFrmRow input::placeholder {
+    color: #D5D5D5;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform:capitalize;
+}
+
+.captcha input {
+    width: 100%;
+    border-radius: 3px;
+    border: 1.5px solid rgb(192, 191, 191);
+    background: #FFF;
+    height: 35px;
+    padding: 15px 25px;
+    outline: 0px;
+}
+
+.loginFrmRow input::-ms-input-placeholder {
+    color: #D5D5D5;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.captcha input::placeholder {
+    color:#D5D5D5;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.captcha input::-ms-input-placeholder {
+    color: #404B7C;
+    font-size: 35px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.captchBtn {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 0px 3px 3px 0px;
+    background: #ECD1D1;
+    cursor: pointer;
+    box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.08);
+    top: 0px;
+    right: 0px;
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.loginFrmLbl {
+    position: absolute;
+    color: #09409E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    left: 19px;
+    top: -10px;
+    display: inline-block;
+    background: #fff;
+    padding: 1px 5px;
+}
+
+.forgetPasswordBox {
+    width: 100%;
+}
+
+.forgetPasswordBox ul {
+    margin: 0px;
+    padding: 0px;
+}
+
+.forgetPasswordBox ul li {
+    display: inline-block;
+    float: left;
+    width: 50%;
+    list-style: none;
+    border-left: 2px solid #000;
+}
+
+.forgetPasswordBox ul li:nth-child(1) {
+    border-left: 0px;
+    width: 43%;
+}
+
+.forgetPasswordBox ul li:nth-child(2) {
+    padding-left: 25px;
+    width: 57%;
+}
+
+.forgetPasswordBox ul li a {
+    text-decoration: none;
+}
+
+.forgetPasswordBox ul li a span {
+    color: #404B7C;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.forgetPasswordBox ul li a span.thinTxt {
+    color: #404B7C;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.loginFrmFooter {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 55px;
+}
+
+.loginFrmFooter .resetBtn {
+    background: #A94F61;
+    ;
+    filter: drop-shadow(0px 0px 6px rgba(0, 0, 0, 0.08));
+    width: 140px;
+    height: 50px;
+    display: inline-block;
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 45px;
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+
+}
+
+.loginFrmFooter .loginBtn {
+    background: #0269B4;
+    filter: drop-shadow(0px 0px 6px rgba(0, 0, 0, 0.08));
+    width: 140px;
+    height: 50px;
+    display: inline-block;
+    color: #FFF;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 45px;
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+}
+
+.loginFooter {
+    width: 100%;
+}
+
+.loginFooter .loginFooterRow1 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-left: 22px;
+}
+
+.loginFooter .LfooterColumn h2 {
+    color: #0F34B2;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.loginFooter .LfooterColumn ul {
+    margin: 0px;
+    padding: 0px;
+    padding-left: 20px;
+}
+
+.loginFooter .LfooterColumn ul li {
+    list-style: none;
+    display: block;
+}
+
+.loginFooter .LfooterColumn ul li a {
+    text-decoration: none;
+    color: #404B7C;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 40px;
+}
+
+.loginFooter .LfooterColumn:nth-child(1) {
+    margin-right: 110px;
+}
+
+.loginFooter .LfooterColumn:nth-child(2) {
+    margin-right: 64px;
+}
+
+.loginFooter .LfooterColumn:nth-child(3) {
+    margin-right: 93px;
+}
+
+.loginFooter .LfooterColumn:nth-child(4) {
+    margin-right: 160px;
+}
+
+.LfooterColumn.productColumn ul li a {
+    color: #000;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 40px;
+}
+
+.addresColumn p {
+    color: #404B7C;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 40px
+}
+
+.loginFooterRow2 {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-top: 62px;
+    padding-bottom: 48px;
+}
+
+.loginFooterRow2 h2 {
+    color: #404B7C;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-right: 90px;
+}
+
+.loginFooterRow2 ul {
+    margin: 0px;
+    padding: 0px;
+}
+
+.loginFooterRow2 ul li {
+    list-style: none;
+    display: inline-block;
+    float: left;
+    margin-left: 32px;
+}
+
+.loginFooterRow2 ul li a {
+    text-decoration: none;
+}
+
+.loginFooterRow3 {
+    width: 100%;
+}
+
+.loginFooterRow3 p {
+    color: #0F34B2;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: center;
+}
+
+.is-invalid{
+    border: 1px solid red;
+}
+
+.captcha-actions a {
+    padding:8px !important;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight:bold;
+    text-decoration: none;
+    color:#222;
+  }
+
+@media screen and (max-width: 1439px) {
+    .logincontainer {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1199px) {
+    .loginPicBox {
+        padding-right: 8px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .loginHeadingBox {
+        padding-top: 15vh;
+    }
+
+    .loginFrmDataInner {
+        width: 290px;
+    }
+}
+
+
+@media screen and (max-width:767px) {
+    .loginInnerData {
+        flex-direction: column-reverse;
+        row-gap: 20px;
+    }
+    .loginFooter .loginFooterRow1 {  flex-flow: wrap; }
+    .loginImageBox {
+        width: 100%;
+    }
+
+    .loginFrnBox {
+        width: 100%;
+    }
+
+    .loginHeadingBox h2 {
+        font-size: 26px;
+    }
+
+    .forgetPasswordBox ul li a span {
+        font-size: 12px;
+    }
+
+    .forgetPasswordBox ul li a span.thinTxt {
+        font-size: 10px;
+    }
+
+    .loginFrmDataInner {
+        padding-bottom: 30px;
+    }
+}
+
+@media screen and (max-width:480px) {
+.loginPicBox img:nth-child(1) {
+    width: 160px;
+  }
+}

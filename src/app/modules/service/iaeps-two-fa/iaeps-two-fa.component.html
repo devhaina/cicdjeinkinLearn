@@ -1,0 +1,137 @@
+<ng-container *ngIf="isSendOtp">
+    <section>
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>E-KYC Status</b></h5>
+                <div class="corner-button" >
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Modal Body -->
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-4 form-group">
+                    <label>Aadhaar No.</label>
+                    <div>
+                        <span>{{aadharFormate(aadhar)}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>PAN No.</label>
+                    <div>
+                        <span>{{pan}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Mobile No.</label>
+                    <div>
+                        <span>{{currentUser?.mobile}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <form [formGroup]="formotp" (ngSubmit)="ScanAndSubmit()">
+                <div class="row">
+                    <div class="col-md-12" *ngIf="isGetOtp && !enableSubmit">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="otp" name="otp"
+                                [ngClass]="{ 'border border-danger': submittedsave &&  fs['otp'].errors }"
+                                (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+                            <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+                            <div *ngIf="submittedsave && fs['otp'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['otp'].errors['required']">OTP
+                                    is required</div>
+                            </div>
+                            <a class="otpStyle" *ngIf="otpText != ''" (click)="resendOTP()">{{otpText}}&nbsp;</a>
+                            <span style="font-size: 12px;" *ngIf="counter>0">Resend OTP will be enable after</span>
+                            <span *ngIf="counter>0"
+                                style="text-decoration: none;color: red;float: right;font-size: 12px;">0:{{counter}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-group" *ngIf="isGetOtp && enableSubmit">
+                        <div class="pageFormRow">
+                            <select class="form-control form-select" formControlName="devicetype"
+                                [ngClass]="{ 'border border-danger': submittedsave &&  fs['devicetype'].errors }">
+                                <option *ngFor="let device of biometricDeviceList" [value]="device.Key">{{device.Value}}
+                                </option>
+                            </select>
+                            <span class="pageFrmLbl">Select Device Type<span class="requiredControl">*</span></span>
+                            <div *ngIf="submittedsave && fs['devicetype'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['devicetype'].errors['required']">Device Type
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button type="button" class="viewBtn" href="javascript:void(0)" *ngIf="!isGetOtp"
+                            (click)="generateOTP()">Get
+                            OTP</button>
+                        <button type="button" class="viewBtn" href="javascript:void(0)"
+                            *ngIf="isGetOtp && !enableSubmit" (click)="validateOtp()">Validate</button>
+                        <button *ngIf="enableSubmit" type="submit" [disabled]="isDisabled" class="viewBtn">Scan
+                            FingerPrint &nbsp;
+                            <img src="assets/images/ekyc.gif" style="height: 30px; width:30px;" alt="logo" /> </button>
+                        <button type="button" class="cancelBackBtn" href="javascript:void(0)" *ngIf="!enableSubmit"
+                            (click)="close()">Close</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-container>
+<ng-container *ngIf="is2FA">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Two Factor Authentication</h5>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="formGroup" (ngSubmit)="ScanAndSubmit()">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <div class="pageFormRow">
+                            <input type="text" (keypress)="numberOnly($event)" maxlength="12"
+                                (blur)="verifyAdhar($event)" formControlName="aadhar"
+                                [ngClass]="{ 'border border-danger': submittedsave &&  f['aadhar'].errors }" />
+                            <span class="pageFrmLbl">Aadhaar Number<span class="requiredControl">*</span></span>
+                            <div *ngIf="submittedsave && f['aadhar'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="f['aadhar'].errors['required']">Aadhar
+                                    is required</div>
+                            </div>
+
+                            <div id="usercode-error" class="invalid-feedback"
+                                *ngIf="submittedsave && validAadhar == 'InValid'">Aadhaar
+                                is invalid</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <div class="pageFormRow">
+                            <select class="form-control form-select" formControlName="devicetype"
+                                [ngClass]="{ 'border border-danger': submittedsave &&  f['devicetype'].errors }">
+                                <option value="">Select Device Type</option>
+                                <option *ngFor="let device of biometricDeviceList" [value]="device.Key">{{device.Value}}
+                                </option>
+                            </select>
+                            <span class="pageFrmLbl">Select Device Type<span class="requiredControl">*</span></span>
+                            <div *ngIf="submittedsave && f['devicetype'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="f['devicetype'].errors['required']">Device Type
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button class="viewBtn">Scan & Submit 
+                            <img src="assets/images/ekyc.gif" style="height: 30px; width:30px;" alt="logo" />
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-container>

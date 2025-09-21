@@ -1,0 +1,239 @@
+<div class="wraper">
+    <div class="loginpage">
+        <div class="logincontainer">
+            <div class="loginHeader">
+                <div class="logoLeftBox">
+                    <img src="assets/images/complogo.png" alt="login logo" />
+                </div>
+                <!-- <div class="applytoRegisterBox">
+                    <a href="javascript:void(0)" class="applyTxt"> <span><strong>Apply to Register</strong> Business</span> </a>
+                    <a href="javascript:void(0)"> <img src="assets/images/loginGooglePlaystore.png" alt="google play store" /> </a>
+                    <a href="javascript:void(0)"> <img src="assets/images/loginYoutubeIcon.png" alt="follow on youtube" /> </a>
+
+                </div> -->
+            </div>
+            <div class="loginInnerData">
+                <div class="loginImageBox">
+                    <!-- <div class="loginHeadingBox">
+                        <h2>ग्राहक सेवा केंद्र <br />
+                            <span>Customer Service Point </span>
+                        </h2>
+                        <p class="helpTxt">
+                            Elevate your business with our Fintech solutions to grow your business.
+                            Our services seamlessly blending functionality with a captivating user experience.
+                            Drive your success in the palm of customer hands. Whether you're
+                            aiming for customer retention, increased productivity, or brand
+                            visibility, our solutions are tailored to meet your goals.
+                        </p>
+                    </div> -->
+                    <div class="loginPicBox">
+                        <img src="assets/images/loginLeftpic2.png" alt="login left pic" />
+                        <img src="assets/images/loginLeftPic.png" alt="login left pic" />
+                    </div>
+                </div>
+                <div class="loginFrnBox">
+                    <div class="loginFrmData">
+                        <form [formGroup]="loginForm"  (ngSubmit)="onSubmit()">
+                            <div class="loginFrmDataInner">
+                                <div class="formLoginHead">
+                                    <h2>Partner Login </h2>
+                                    <p>Thank you for get back to Digi Seva. </p>
+                                    <span class="loginEmoji">
+                                        <img src="assets/images/loginEmoji.png" alt="login emoji" />
+                                    </span>
+                                </div>
+
+                                <div class="loginFrmField">
+                                    <div class="loginFrmRow">
+                                        <input class="userCodeTextTransform" AutoFocus type="text" formControlName="usercode"
+                                            placeholder="Enter Your Login Code"
+                                            [ngClass]="{ 'border border-danger': submitted && f['usercode'].errors }" />
+                                        <span class="loginFrmLbl">Login Id <span class="requiredControl">*</span></span>
+                                        <div *ngIf="submitted && f['usercode'].errors" class="invalid-feedback">
+                                            <div  *ngIf="f['usercode'].errors['required']">Login id
+                                                is required</div>
+                                            <div  *ngIf="f['usercode'].errors['minlength']">minimum
+                                                length should be 3</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="loginFrmRow">
+                                        <input type="password" formControlName="password" placeholder="Enter Password"
+                                            [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" />
+                                        <span class="loginFrmLbl">Password <span class="requiredControl">*</span></span>
+                                        <div *ngIf="submitted && f['password'].errors"
+                                            class="invalid-feedback password-error">
+                                            <div id="password-error" *ngIf="f['password'].errors['required']">Password
+                                                is required</div>
+                                            <div *ngIf="f['password'].errors?.['passwordStrength']">
+                                                Minimun length of password should be 8, must contains at least one
+                                                alphanumeric & special characters.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="loginFrmRow captcha">  
+                                        <img [src]="captchaObj?.captchaImageSrc" alt="Captcha Image">
+                                         <span class="captchBtn">  
+                                              <svg xmlns="http://www.w3.org/2000/svg"  (click)="generateCaptcha()" width="50" height="49" viewBox="0 0 50 49" fill="none">
+                                                    <path d="M10.6252 33.0141C9.86127 31.7474 9.28836 30.4474 8.90641 29.1141C8.52447 27.7807 8.3335 26.4141 8.3335 25.0141C8.3335 20.5474 9.94808 16.7474 13.1772 13.6141C16.4064 10.4807 20.3474 8.91406 25.0002 8.91406H25.3647L22.0314 5.71406L24.9481 2.91406L33.2814 10.9141L24.9481 18.9141L22.0314 16.1141L25.3647 12.9141H25.0002C21.5279 12.9141 18.5766 14.0891 16.146 16.4391C13.7154 18.7891 12.5002 21.6474 12.5002 25.0141C12.5002 25.8807 12.6043 26.7307 12.8127 27.5641C13.021 28.3974 13.3335 29.2141 13.7502 30.0141L10.6252 33.0141ZM25.0522 46.9141L16.7189 38.9141L25.0522 30.9141L27.9689 33.7141L24.6356 36.9141H25.0002C28.4724 36.9141 31.4238 35.7391 33.8543 33.3891C36.2849 31.0391 37.5002 28.1807 37.5002 24.8141C37.5002 23.9474 37.396 23.0974 37.1877 22.2641C36.9793 21.4307 36.6668 20.6141 36.2502 19.8141L39.3752 16.8141C40.1391 18.0807 40.712 19.3807 41.0939 20.7141C41.4759 22.0474 41.6668 23.4141 41.6668 24.8141C41.6668 29.2807 40.0522 33.0807 36.8231 36.2141C33.5939 39.3474 29.6529 40.9141 25.0002 40.9141H24.6356L27.9689 44.1141L25.0522 46.9141Z" fill="#007EDA"/>
+                                                    </svg>
+                                         </span>
+                                      </div>
+
+                                      <div class="loginFrmRow">  
+                                        <input type="text"  formControlName="captcha" placeholder="Enter captcha code from above" />
+                                        <span class="loginFrmLbl">Captcha Code </span>
+                                        <div *ngIf="submitted && f['captcha'].errors" class="invalid-feedback">
+                                            <div  *ngIf="f['captcha'].errors['required']">Captcha
+                                                is required</div>
+                                        </div>
+                                        <div class="invalid-feedback" *ngIf="submitted && invalidCaptcha != ''">{{invalidCaptcha}}</div>
+                                      </div>
+                                    <div class="forgetPasswordBox">
+                                        <ul>
+                                            <li>
+                                                <a href="javascript:void()"
+                                                    (click)="openForgotPasswordPopup()"><span>Forgot Password?</span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0)"><span class="thinTxt">Having trouble?</span> <span>Get
+                                                        help</span> </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="loginFrmFooter">
+                                        <a class="resetBtn" href="javascript:void()" (click)="resetForm()">Reset </a>
+                                        <button class="loginBtn" href="javascript:void(0)">Login </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loginFooter">
+
+                <div class="loginFooterRow1">
+
+                    <div class="LfooterColumn">
+                        <h2>Our Company </h2>
+                        <ul>
+                            <li><a href="javascript:void(0)">Home</a> </li>
+                            <li><a href="javascript:void(0)">About </a> </li>
+                            <li><a href="javascript:void(0)">Contact us </a> </li>
+                        </ul>
+                    </div>
+
+                    <div class="LfooterColumn">
+                        <h2>Services </h2>
+                        <ul>
+                            <!-- <li><a href="javascript:void(0)">Services</a> </li>
+                            <li><a href="javascript:void(0)">Micro ATM </a> </li>
+                            <li><a href="javascript:void(0)">ITR Filing </a> </li>
+                            <li><a href="javascript:void(0)">Aadhaar Banking</a> </li>
+                            <li><a href="javascript:void(0)">PAN Card </a> </li>
+                            <li><a href="javascript:void(0)">Utility Payments </a> </li>
+                            <li><a href="javascript:void(0)">Travel Services </a> </li> -->
+                            <!-- <li><a href="">Insurance</a> </li> -->
+                            <!-- <li><a href="">Education</a> </li> -->
+                            <li><a href="">Electricity Bill</a> </li>
+                            <li><a href="">Gas LPG Bill</a> </li>
+                            <li><a href="">Gas PNG Bill</a> </li>
+                            <li><a href="">Water Bill</a> </li>
+                            <li><a href="">MUnicipal Taxes</a> </li>
+                        </ul>
+                    </div>
+
+                    <div class="LfooterColumn">
+                        <h2>Legal </h2>
+                        <ul>
+                            <li><a href="javascript:void(0)">Public Disclosures</a> </li>
+                            <li><a href="javascript:void(0)">Grievance Policy </a> </li>
+                            <li><a href="/terms-&-Conditions" target="_blank">Terms & Conditions </a> </li>
+                            <li><a href = '/privacy-policy' target="_blank">Privacy Policy </a> </li>
+                            <li><a href = 'https://www.digiseva.co.in/terms-of-use' target="_blank">Cancellation & Refund Policy</a> </li>
+                        </ul>
+                    </div>
+
+                    <div class="LfooterColumn productColumn">
+                        <!-- <h2>Products </h2>
+                        <ul>
+                            <li><a href="javascript:void(0)">CSP</a> </li>
+                            <li><a href="javascript:void(0)">API </a> </li>
+                            <li><a href="javascript:void(0)">POS </a> </li>
+                        </ul> -->
+                        <h2>Need Help: </h2>
+                        <ul>
+                            <li><b>Call: </b><a href="javascript:void(0)">+91 9773796128</a> </li>
+                            <li><b>Email: </b><a href="javascript:void(0)">operation@digiseva.co.in </a> </li>
+                            <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                &nbsp;&nbsp;&nbsp;<a href="javascript:void(0)">info@digiseva.co.in </a> </li>
+                        </ul>
+                    </div>
+
+                    <div class="LfooterColumn addresColumn">
+                        <h2>Sales Helpdesk </h2>
+                        <p>sales@digiseva.co.in <br />
+                            8860 587 300 </p>
+                    </div>
+                </div>
+
+                <div class="loginFooterRow1" style="margin-top: 20px;">
+                    <div class="LfooterColumn addresColumn">
+                        <h2>Head Office </h2>
+                        <p>UNIT NO. 121, TOWER-A <br />
+                            FIRST FLOOR<br />
+                            SPAZE CORPORATE PARK<br />
+                            SECTOR 69, GURUGRAM<br />
+                            Haryana - 122001, India <br />
+                            +91 124 428 9608 <br />
+                            support@digiseva.co.in</p>
+                    </div>
+                    <div class="LfooterColumn addresColumn">
+                        <h2>Delhi Office </h2>
+                        <p>A-2/51, Second floor <br />
+                            Safdarjung Enclave<br />
+                            New Delhi - 110029
+                        </p>
+                    </div>
+                    <div class="LfooterColumn addresColumn">
+                        <h2>Accounts Address </h2>
+                        <p>RET-004-TOWER-D-8-803 <br />
+                            Town Square-1 Sector-82A<br />
+                            Vatika India Next<br />
+                            Narsinghpur,Gurgaon<br/>
+                            Haryana, India,122004
+                        </p>
+                    </div>
+                </div>
+
+                <div class="loginFooterRow2">
+                    <h2>Follow us on </h2>
+                    <ul>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerFacebookIcon.png" alt="google play store" /> </a>
+                        </li>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerTwiterIcon.png" alt="google play store" /> </a>
+                        </li>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerLinkdinIcon.png" alt="google play store" /> </a>
+                        </li>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerInstargramIcon.png" alt="google play store" />
+                            </a></li>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerGoogleIcon.png" alt="google play store" /> </a>
+                        </li>
+                        <li> <a href="javascript:void(0)"><img src="assets/images/footerYoutubeIcon.png" alt="google play store" /> </a>
+                        </li>
+                    </ul>
+
+                </div>
+                <div class="loginFooterRow3">
+                    <p>© 2024 VIABLE DIGI SEVA PVT. LTD. ALL RIGHT RESERVED. </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

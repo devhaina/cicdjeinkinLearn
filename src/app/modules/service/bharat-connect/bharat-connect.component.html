@@ -1,0 +1,252 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle3">
+
+        <span style="margin-top: 10px;">Bharat Connect</span>
+         <div style="float: right;">
+        <img style="height: 65px; width: 150px; background: transparent;"
+            src="assets/images/BharatConnectPrimaryLogo_PNG.png" alt="login logo" />
+        </div>
+        <button style="float: right;margin-top: 10px;" class="viewBtn" (click)="openComplaintDialog()">Register/Track
+            Complaint</button>
+    </h4>
+</div>
+
+<div *ngIf="!isbillFetch">
+    <ng-container *ngIf="!billerList">
+        <h5><b>Select Category</b></h5>
+        <div class="row" style="margin-bottom: 15px;">
+            <div class="card bbps-category-card" *ngFor="let cat of categoryList" (click)="getBillerFromcategory(cat)">
+                <img class="bbps-img-icon" [src]="cat.iconUrl" alt="Card image cap">
+                <div class="card-body">
+                    <p class="bbps-text">{{cat.categoryName}}</p>
+                </div>
+            </div>
+        </div>
+
+        <h5><b>Insurance</b></h5>
+        <div class="row" style="margin-bottom: 15px;">
+            <div class="card bbps-category-card" *ngFor="let cat of insuranceCategoryList"
+                (click)="getBillerFromcategory(cat)">
+                <img class="bbps-img-icon" [src]="cat.iconUrl" alt="Card image cap">
+                <div class="card-body">
+                    <p class="bbps-text">{{cat.categoryName}}</p>
+                </div>
+            </div>
+        </div>
+
+    </ng-container>
+    <ng-container *ngIf="billerCategory && billerList?.length>0 && !isbillPay">
+
+        <div class="row">
+            <div class="col-md-4">
+                <h5><b>Select Biller</b></h5>
+            </div>
+            <div class="col-md-4">
+                <input type="text" [(ngModel)]="searchText" placeholder="Search by name or billerid" class="form-control mb-2" />
+            </div>
+            <div class="col-md-4">
+                <div class="buttonGroup">
+                    <a style="float: right;" class="cancelBackBtn" (click)="Reset()">Back To Category</a>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-bottom: 20px;">
+            <div class="card bbps-biller-card" *ngFor="let biller of billerList | filterList:searchText:['billerName','billerId']" 
+            (click)="Proceed(biller)">
+                <img *ngIf="biller.iconUrl" class="bbps-img-icon" [src]="biller.iconUrl" alt="Card image cap">
+                <div class="card-body">
+                    <p class="bbps-text"><b>{{biller.billerName}}</b></p>
+                    <p class="bbps-text">{{biller.billerId}}</p>
+                </div>
+            </div>
+        </div>
+
+    </ng-container>
+</div>
+
+<ng-container *ngIf="isbillFetch">
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Biller Category</label>
+            <div>
+                <span>{{billerCategory?.categoryName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Biller</label>
+            <div>
+                <span>{{billerName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Biller Id</label>
+            <div>
+                <span>{{billerId}}</span>
+            </div>
+        </div>
+    </div>
+    <form [formGroup]="fetchForm" (ngSubmit)="fetchBill()">
+        <div class="row">
+            <div class="col-md-6" *ngFor="let control of controls">
+                <div class="pageFormRow">
+                    <input type="text" [formControlName]="control.paramName" [minlength]="control.minLength"
+                        [maxlength]="control.maxLength"
+                        [ngClass]="{ 'border border-danger': submitted &&  ff[control.paramName].errors }">
+                    <span class="pageFrmLbl">{{control.paramName}}<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && ff[control.paramName].errors" class="invalid-feedback">
+                        <div *ngIf="ff[control.paramName]?.errors?.['required']">{{control.paramName}} is required</div>
+                        <div *ngIf="ff[control.paramName]?.errors?.['pattern']">{{control.paramName}} is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Fetch Bill</button>
+                <a class="cancelBackBtn" (click)="Back()">Cancel</a>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+
+<ng-container *ngIf="isbillPay"> 
+    <div class="row">
+        <h5><b>Pay Your {{billerCategory?.categoryName}} Bill</b></h5>
+    </div>
+    <!-- <div class="row">
+        <div class="col-md-4 form-group" *ngFor="let param of inputControls">
+            <label>{{param?.key}}</label>
+            <div>
+                <span>{{param?.name}}</span>
+            </div>
+        </div>
+    </div> -->
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Biller Category</label>
+            <div>
+                <span>{{billerCategory?.categoryName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Biller Name</label>
+            <div>
+                <span>{{billerName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Biller Id</label>
+            <div>
+                <span>{{billerId}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Customer Name</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.customerName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Bill Number</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.billNumber}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Bill Period</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.billPeriod}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Bill Date</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.billDate}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Bill Due Date</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.dueDate}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group" *ngIf="billerCategory?.categoryKey == 'C10'">
+            <label>Bill Amount</label>
+            <div>
+                <span>{{billFetchDetails?.billerResponse.BillAmount}}</span>
+            </div>
+        </div>
+    </div>
+
+    <form [formGroup]="payForm">
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" formControlName="mobile"
+                        [ngClass]="{ 'border border-danger': submittedSave &&  fs['mobile'].errors }" maxlength="10" />
+                    <span class="pageFrmLbl">Customer Mobile Number<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedSave && fs['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['mobile'].errors['required']">Customer Mobile
+                            is required</div>
+                        <div *ngIf="fs['mobile'].errors['pattern']">Invalid Customer Mobile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submittedSave &&  fs['amount'].errors }"
+                        (keypress)="numberAndDecimalOnly($event)" />
+                    <span class="pageFrmLbl"> Bill Amount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedSave && fs['amount'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['amount'].errors['required']">Customer amount
+                            is required</div>
+                        <div *ngIf="fs['amount'].errors['pattern']">Invalid amount</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="fs['amount'].value >= 50000">
+                    <div class="col-md-6 form-group">
+                        <div class="pageFormRow">
+                            <input type="text" class="userCodeTextTransform" formControlName="customerPan"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['customerPan'].errors }"
+                             minlength="10" maxlength="10" />
+                            <span class="pageFrmLbl">Customer PANCARD<span class="requiredControl">*</span></span>
+                            <div *ngIf="submittedSave && fs['customerPan'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['customerPan'].errors['required']">Customer Pancard
+                                    is required</div>
+                                <div *ngIf="fs['customerPan'].errors['pattern']">Invalid Customer Pancard</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 form-group">
+                        <div class="pageFormRow">
+                            <input type="text" class="userCodeTextTransform" formControlName="remitterName"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['remitterName'].errors }"
+                             minlength="3" maxlength="50" />
+                            <span class="pageFrmLbl">Remitter Name<span class="requiredControl">*</span></span>
+                            <div *ngIf="submittedSave && fs['remitterName'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['remitterName'].errors['required']">Remitter name
+                                    is required</div>
+                                <div *ngIf="fs['remitterName'].errors['pattern']">Invalid remitter name (must be between 3 to 50 character long)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </form>
+
+    <div class="row" style="margin-left: 20px;margin-bottom: 40px;">
+        <div class="buttonGroup">
+            <button class="viewBtn" [disabled]="isDisabled" (click)="billPay()">Pay Bill</button>
+            <a class="cancelBackBtn" (click)="Back()">Cancel</a>
+        </div>
+    </div>
+
+</ng-container>

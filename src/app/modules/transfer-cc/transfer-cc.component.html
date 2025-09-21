@@ -1,0 +1,891 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Transfer CC
+        <button style="float: right;" class="viewBtn" href="javascript:void(0)" (click)="changeUser()">Change</button>
+    </h4>
+</div>
+<ng-container *ngIf="viewState===viewType.search">
+    <form [formGroup]="searchSenderForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" maxlength="10" formControlName="mobile"
+                        (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['mobile'].errors }" />
+                    <span class="pageFrmLbl">Sender Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['mobile'].errors['pattern']">Invalid Mobile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="searchSender()">Search</button>
+                <button class="cancelBackBtn" href="javascript:void(0)"
+                    (click)="changeView(viewType.enroll)">Enroll</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-container *ngIf="viewState===viewType.enroll">
+    <form [formGroup]="enrollForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" maxlength="10" formControlName="mobile"
+                        (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  ef['mobile'].errors }" />
+                    <span class="pageFrmLbl">Sender Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && ef['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="ef['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="ef['mobile'].errors['pattern']">Invalid Mobile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" class="form-control" maxlength="20" formControlName="name"
+                        [ngClass]="{ 'border border-danger': submitted &&  ef['name'].errors }" />
+                    <span class="pageFrmLbl">Name<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && ef['name'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="ef['name'].errors['required']">Name
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="enroll()">Enroll</button>
+                <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-container *ngIf="viewState === viewType.cardlist">
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Sender Mobile</label>
+            <div>
+                <span>{{enrolledUser?.mobileNumber}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Sender Name</label>
+            <div>
+                <span>{{enrolledUser?.name}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="cardList">
+        <app-ag-grid-view [rowData]="cardList" [columnDefs]="columnDefs" [components]="components" [addNew]="true"
+            [addNewLabel]="'Add Card'" [IsExport]="false" (openCreateNewModel)="openAddCardDialog()">
+        </app-ag-grid-view>
+    </div>
+    <br>
+    <div class="row">
+        <div class="buttonGroup">
+            <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+        </div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="viewState === viewType.accountlist">
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Sender Mobile</label>
+            <div>
+                <span>{{enrolledUser?.mobileNumber}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Sender Name</label>
+            <div>
+                <span>{{enrolledUser?.name}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle2">Card Details</h4>
+    </div>
+    <div class="row">
+        <div class="col-md-3 form-group">
+            <label>Card Number</label>
+            <div>
+                <span>XXXX XXXX XXXX {{selectedCard?.cardNumber}}</span>
+            </div>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Card Expiry</label>
+            <div>
+                <span>{{selectedCard?.cardExpiry}}</span>
+            </div>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Name on Card</label>
+            <div>
+                <span>{{selectedCard?.nameOnCard}}</span>
+            </div>
+        </div>
+        <div class="col-md-3 form-group">
+            <label>Bank Name</label>
+            <div>
+                <span>{{selectedCard?.bankName}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="accountList">
+        <app-ag-grid-view [rowData]="accountList" [columnDefs]="columnDefs_account" [components]="components"
+            [addNew]="true" [addNewLabel]="'Add Account'" [IsExport]="false"
+            (openCreateNewModel)="openAddAccountDialog()">
+        </app-ag-grid-view>
+    </div>
+    <br>
+    <div class="row">
+        <div class="buttonGroup">
+            <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+        </div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="viewState === viewType.transfer">
+    <form [formGroup]="transferForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Sender Mobile</label>
+                <div>
+                    <span>{{enrolledUser?.mobileNumber}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Sender Name</label>
+                <div>
+                    <span>{{enrolledUser?.name}}</span>
+                </div>
+            </div>
+        </div>
+        <!--Card Details-->
+        <div class="row">
+            <h4 class="pageStripTitle2">Card Details</h4>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Card Number</label>
+                <div>
+                    <span>XXXX XXXX XXXX {{selectedCard?.cardNumber}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Card Expiry</label>
+                <div>
+                    <span>{{selectedCard?.cardExpiry}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Name on Card</label>
+                <div>
+                    <span>{{selectedCard?.nameOnCard}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Bank Name</label>
+                <div>
+                    <span>{{selectedCard?.bankName}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!--Account details-->
+        <div class="row">
+            <h4 class="pageStripTitle2">Account Details</h4>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Account Number</label>
+                <div>
+                    <span>{{selectedAccount?.accountNumber}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Ifsc Code</label>
+                <div>
+                    <span>{{selectedAccount?.ifscCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>AccountHolderName</label>
+                <div>
+                    <span>{{selectedAccount?.accountHolderName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Bank Name</label>
+                <div>
+                    <span>{{selectedAccount?.bankName}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!--Transfer-->
+        <div class="row" style="margin-bottom: 10px;">
+            <h4 class="pageStripTitle2">Transfer Details</h4>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <ng-select bindLabel="Payment Gateway" formControlName="serviceId" (change)="calculateCharge()"
+                        [ngClass]="{ 'border border-danger': submitted && tf['serviceId'].errors }">
+            
+                        <ng-option aria-selected="true" value="">Select Payment Gateway...</ng-option>
+                        <ng-option *ngFor="let d of serviceList | filterList:'PG':['agencyGroup']" [value]="d.serviceId">{{d.displayName}}</ng-option>
+                    </ng-select>
+                    <span class="pageFrmLbl">Payment Gateway<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && tf['serviceId'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="tf['serviceId'].errors['required']">Payment Gateway
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <ng-select bindLabel="WalletToAccount" formControlName="walletToAccountServiceId" (change)="calculateCharge()"
+                        [ngClass]="{ 'border border-danger': submitted && tf['walletToAccountServiceId'].errors }">
+            
+                        <ng-option aria-selected="true" value="">Select WTA...</ng-option>
+                        <ng-option *ngFor="let d of serviceList | filterList:'WALLETTOAC':['agencyGroup']" [value]="d.serviceId">{{d.displayName}}</ng-option>
+                    </ng-select>
+                    <span class="pageFrmLbl">WalletToAccount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && tf['walletToAccountServiceId'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="tf['walletToAccountServiceId'].errors['required']">WalletToAccount
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" name="amount" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submitted && tf['amount'].errors }" placeholder=""
+                        (keyup)="numberToWords($event)" (change)="calculateCharge()">
+                    <span class="pageFrmLbl">Amount <span class="requiredControl">*</span> </span>
+                    <span style="color:blue;" *ngIf="amountInWords != ''">{{amountInWords | titlecase}} <span
+                            *ngIf="tf['amount'].value !=0">Only</span></span>
+                    <div *ngIf="submitted && tf['amount'].errors" class="invalid-feedback">
+                        <div *ngIf="tf['amount'].errors['required']">Amount
+                            is required</div>
+                        <div *ngIf="tf['amount'].errors['pattern']">Amount
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberAndDecimalOnly($event)" name="extraCharge" formControlName="extraCharge"
+                        [ngClass]="{ 'border border-danger': submitted && tf['extraCharge'].errors }" placeholder=""
+                       (change)="calculateCharge()">
+                    <span class="pageFrmLbl">Extra Charge(%) <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && tf['extraCharge'].errors" class="invalid-feedback">
+                        <div *ngIf="tf['extraCharge'].errors['required']">Extra Charge
+                            is required</div>
+                        <div *ngIf="tf['extraCharge'].errors['pattern']">Extra Charge
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="pageFormRow">
+                    <input type="text" name="remarks" formControlName="remarks"
+                        [ngClass]="{ 'border border-danger': submitted && tf['remarks'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Remarks</span>
+                    <div *ngIf="submitted && tf['remarks'].errors" class="invalid-feedback">
+                        <div *ngIf="tf['remarks'].errors['required']">Remarks
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="chargeData">
+            <div class="col-md-2 form-group">
+                <label>Total Transfer Amount</label>
+                <div>
+                    <span>{{chargeData.totalAmountToTransfer}}</span>
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <label>PG Charge</label>
+                <div>
+                    <span>{{chargeData.pgCharge}}</span>
+                </div>
+            </div>
+            <div class="col-md-2 form-group">
+                <label>Extra Charge</label>
+                <div>
+                    <span>{{chargeData.extraCharge}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>WalletToAccount Charge</label>
+                <div>
+                    <span>{{chargeData.walletToAccountCharge}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Total Charge</label>
+                <div>
+                    <span>{{chargeData.totalCharge}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 form-group">
+                <label style="color: red;">Note : If card number will be changed from the selected card number in
+                    payment gateway view then transaction amount will get on hold.</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="transfer()">Transfer</button>
+                <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<!--Dialog-->
+<ng-template #otpdialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>Validate OTP</b></h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="valOTPForm">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>Sender Mobile</label>
+                        <div>
+                            <span>{{this.ef['mobile'].value}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="otp" name="otp"
+                                [ngClass]="{ 'border border-danger': submitted &&  fso['otp'].errors }"
+                                (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+                            <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+                            <div *ngIf="submitted && fso['otp'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fso['otp'].errors['required']">OTP
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn" [disabled]="isDisabled" href="javascript:void(0)"
+                            (click)="validateOTP()">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-template>
+
+<ng-template #addCardDialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Add New Card</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="cardForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="cardNumber" maxlength="4" minlength="4"
+                                    (keypress)="numberOnly($event)"
+                                    [ngClass]="{ 'border border-danger': submitted &&  cf['cardNumber'].errors }">
+                                <span class="pageFrmLbl">Card Number(Last 4 digit)<span
+                                        class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && cf['cardNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="cf['cardNumber'].errors['required']">CardNumber
+                                        is required </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="cardExpiry"
+                                    [ngClass]="{ 'border border-danger': submitted &&  cf['cardExpiry'].errors }">
+                                <span class="pageFrmLbl">CardExpiry(MM/YY)<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && cf['cardExpiry'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="cf['cardExpiry'].errors['required']">CardExpiry
+                                        is required </div>
+                                    <div id="usercode-error" *ngIf="cf['cardExpiry'].errors['invalidFormat']">Invalid
+                                        format</div>
+                                    <div id="usercode-error" *ngIf="cf['cardExpiry'].errors['expired']">Card expired
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="nameOnCard"
+                                    [ngClass]="{ 'border border-danger': submitted &&  cf['nameOnCard'].errors }">
+                                <span class="pageFrmLbl">NameOnCard<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && cf['nameOnCard'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="cf['nameOnCard'].errors['required']">NameOnCard
+                                        is required </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="bankName" formControlName="bankId"
+                                    [ngClass]="{ 'border border-danger': submitted && cf['bankId'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select Bank...</ng-option>
+                                    <ng-option *ngFor="let d of bankList" [value]="d.bankId">{{d.bankName}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Bank<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && cf['bankId'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="cf['bankId'].errors['required']">Bank
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="bankName" formControlName="cardTypeId"
+                                    [ngClass]="{ 'border border-danger': submitted && cf['cardTypeId'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select card type...</ng-option>
+                                    <ng-option *ngFor="let d of cardTypeList"
+                                        [value]="d.cardTypeId">{{d.cardType}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Card Type<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && cf['cardTypeId'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="cf['cardTypeId'].errors['required']">Card Type
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <div class="pageFormRow">
+                                <input type="file" formControlName="cardImage" class="form-control"
+                                    (change)="handleFileInput($event,1)"
+                                    [ngClass]="{ 'border border-danger': submitted &&  cf['cardImage'].errors }" />
+                                <span class="pageFrmLbl">Upload Card Image <span class="requiredControl">*</span>
+                                </span>
+                                <div *ngIf="submitted &&  cf['cardImage'].errors" class="invalid-feedback">
+                                    <div *ngIf="cf['cardImage'].errors['required']">File
+                                        is required</div>
+                                </div>
+                                <!-- <div class="downloadfile" *ngIf="isEdit && docPath != ''" (click)="downloadFile()">
+                                    Download File <i class="fa fa-download"></i></div> -->
+                            </div>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <div class="pageFormRow">
+                                <input type="file" formControlName="cardImage2" class="form-control"
+                                    (change)="handleFileInput($event,2)" />
+                                <span class="pageFrmLbl">Upload Card Image 2
+                                </span>
+                                <!-- <div *ngIf="submitted &&  cf['cardImage2'].errors" class="invalid-feedback">
+                                    <div *ngIf="cf['cardImage2'].errors['required']">File
+                                        is required</div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="addCard()">Add Card</a>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #addAccountDialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Add New Account</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="accountForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="accountNumber" (keypress)="numberOnly($event)"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['accountNumber'].errors }">
+                                <span class="pageFrmLbl">Account Number<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['accountNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['accountNumber'].errors['required']">
+                                        AccountNumber
+                                        is required </div>
+                                    <div *ngIf="af['accountNumber'].errors['pattern']">Account Number is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="ifscCode" class="userCodeTextTransform"
+                                    maxlength="11"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['ifscCode'].errors }">
+                                <span class="pageFrmLbl">Ifsc Code<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['ifscCode'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['ifscCode'].errors['required']">IfscCode
+                                        is required </div>
+                                    <div *ngIf="af['ifscCode'].errors['pattern']">IFSC Code is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="accountHolderName"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['accountHolderName'].errors }">
+                                <span class="pageFrmLbl">AccountHolderName<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['accountHolderName'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['accountHolderName'].errors['required']">
+                                        AccountHolderName
+                                        is required </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="bankName" formControlName="bankId"
+                                    [ngClass]="{ 'border border-danger': submitted && af['bankId'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select Bank...</ng-option>
+                                    <ng-option *ngFor="let d of bankList" [value]="d.bankId">{{d.bankName}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Bank<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['bankId'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['bankId'].errors['required']">Bank
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="addAccount()">Add Account</a>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #txnSuccessDialog let-c="close" let-d="dismiss">
+    <!-- Modal Body -->
+    <div class="container" id="print-section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" style="padding: 10px 10px 0px;">
+                        <div class="invoice-title">
+                            <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;"
+                                    (click)="close()"></i></h4>
+                            <div class="mb-4">
+                                <img src="assets/images/complogo.png" alt="logo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <table width="100%" cellpadding="4" border="1"
+                        style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                        class="left table table-bordered">
+                        <colgroup>
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                        </colgroup>
+                        <tr>
+                            <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                                Payment Gateway Receipt</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Name</th>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                            <th scope="col" colspan="2"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                            <td scope="col" colspan="2">{{currentUser?.userName}}</td>
+                            <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                            <td scope="col" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Name On Card</th>
+                            <th scope="col" colspan="2">Card Number</th>
+                            <th scope="col" colspan="4">Card Type</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{pgResponse?.name_on_card}}</td>
+                            <td scope="col" colspan="2">{{pgResponse?.cardnum}}</td>
+                            <td scope="col" colspan="4">{{pgResponse?.card_type}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Txn Id</th>
+                            <th scope="col" colspan="2" class="textLeft">Txn Amount</th>
+                            <th scope="col" colspan="4">Txn Date</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{pgResponse?.txnid}}</td>
+                            <td scope="col" colspan="2">{{pgResponse?.amount}}</td>
+                            <td scope="col" colspan="4">{{pgResponse?.addedon | date : 'dd/MM/yyyy HH:mm:ss'}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Txn Ref</th>
+                            <th scope="col" colspan="2">Txn Status</th>
+                            <th scope="col" colspan="4"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{pgResponse?.bank_ref_num}}</td>
+                            <td scope="col" colspan="2"
+                                [ngStyle]="{'color': (pgResponse?.status=='success') ? 'green' : 'red'}">
+                                {{pgResponse?.status | uppercase}}</td>
+                            <td scope="col" colspan="4"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-print-none mt-4">
+        <div class="float-end" style="margin: 25px;">
+            <div class="row">
+                <div class="buttonGroup">
+                    <a class="cancelBackBtn" (click)="close()">Close</a>
+                    <a class="viewBtn" (click)="openTransferCcTxnDialog()">View TransferCC Reciept</a>
+                    <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                            class="fa fa-print"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #verifyAccountTxnDialog>
+    <!-- Modal Body -->
+    <div class="modal-body text-center">
+        <div class="pmd-card-icon mb-3">
+            <label *ngIf="txnResponse?.statusName == 'Failed'"><img class="iconImg" src="assets/images/rejected.png"
+                    alt="" /></label>
+            <label *ngIf="txnResponse?.statusName == 'Success'"><img class="iconImg" src="assets/images/approve.png"
+                    alt="" /></label>
+            <label *ngIf="txnResponse?.statusName == 'Pending'"><img class="iconImg" src="assets/images/pending.png"
+                    alt="" /></label>
+            <div>
+                <span>{{txnResponse?.statusName}}</span>
+            </div>
+        </div>
+        <p><b>Txn Id: </b>{{txnResponse?.tranId}}</p>
+        <p><b>Txn Description: </b><span style="color: red;font-weight: bold;">{{txnResponse?.tranDesc}}</span></p>
+        <p *ngIf="txnResponse?.statusName == 'Success'"><b>Beneficiary Name:</b><span
+                style="color: green;font-weight: bold;"> {{txnResponse?.udf5}}</span></p>
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer justify-content-center">
+        <button aria-label="Close" (click)="close()" pmdRipple pmd-btn color="primary" type="button">Got It!</button>
+    </div>
+</ng-template>
+
+<ng-template #transferCcRecieptDialog let-c="close" let-d="dismiss">
+    <!-- Modal Body -->
+    <div class="container" id="print-section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" style="padding: 10px 10px 0px;">
+                        <div class="invoice-title">
+                            <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;"
+                                    (click)="close()"></i></h4>
+                            <div class="mb-4">
+                                <img src="assets/images/complogo.png" alt="logo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <table width="100%" cellpadding="4" border="1"
+                        style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                        class="left table table-bordered">
+                        <colgroup>
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                        </colgroup>
+                        <tr>
+                            <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                                TransferCC Txn Receipt</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                            <th scope="col" colspan="2" class="textLeft">Enroll Name</th>
+                            <th scope="col" colspan="2" class="textLeft">Enroll Mobile</th>
+                            <th scope="col" colspan="2"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.name}}</td>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.mobileNumber}}</td>
+                            <td scope="col" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Name On Card</th>
+                            <th scope="col" colspan="2">Card Number</th>
+                            <th scope="col" colspan="4"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.nameOnCard}}</td>
+                            <td scope="col" colspan="2">XXX XXXX XXXX {{transferCcTxnDetails?.cardNumber}}</td>
+                            <td scope="col" colspan="4"></td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Account Holder Name</th>
+                            <th scope="col" colspan="2">Account Number</th>
+                            <th scope="col" colspan="4">IfscCode</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.accountHolderName}}</td>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.accountNumber}}</td>
+                            <td scope="col" colspan="4">{{transferCcTxnDetails?.ifscCode}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Txn Id</th>
+                            <th scope="col" colspan="2" class="textLeft">Txn Amount</th>
+                            <th scope="col" colspan="2">Txn Date</th>
+                            <th scope="col" colspan="2">Status</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.transferCcTxnId}}</td>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.amount}}</td>
+                            <td scope="col" colspan="2">{{transferCcTxnDetails?.createdOn | date : 'dd/MM/yyyy
+                                HH:mm:ss'}}</td>
+                            <td scope="col" colspan="2"
+                                [ngStyle]="{'color': (transferCcTxnDetails?.pgTxnStatus=='A') ? 'green' : 'red'}">
+                                {{transferCcTxnDetails?.status | uppercase}}</td>
+                        </tr>
+                        <tr>
+                            <th colspan="8" style="text-align: center;font-weight: bold;font-size: 15px;">
+                                PG Txn Details</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Charge</th>
+                            <th scope="col" colspan="2">TxnRefId1</th>
+                            <th scope="col" colspan="2">TxnRefId2</th>
+                            <th scope="col" colspan="2">Status</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.pgCharge}}</th>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.pgTxnRefId1}}</th>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.pgTxnRefId2}}</th>
+                            <td scope="col" colspan="2"
+                                [ngStyle]="{'color': (transferCcTxnDetails?.pgTxnStatus=='A') ? 'green' : 'red'}">
+                                {{transferCcTxnDetails?.pgTxnStatus | uppercase}}</td>
+                        </tr>
+                        <tr>
+                            <th colspan="8" style="text-align: center;font-weight: bold;font-size: 15px;">
+                                WalletToAccount Txn Details</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Charge</th>
+                            <th scope="col" colspan="2">TxnRefId1</th>
+                            <th scope="col" colspan="2">TxnRefId2</th>
+                            <th scope="col" colspan="2">Status</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.walletToAccountCharge}}</th>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.walletToAccountRefId1}}</th>
+                            <th scope="col" colspan="2">{{transferCcTxnDetails?.walletToAccountRefId2}}</th>
+                            <td scope="col" colspan="2"
+                                [ngStyle]="{'color': (transferCcTxnDetails?.walletToAccountTxnStatus=='A') ? 'green' : 'red'}">
+                                {{transferCcTxnDetails?.walletToAccountTxnStatus | uppercase}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="3">Extra Charge</th>
+                            <th scope="col" colspan="3">Remarks</th>
+                            <th scope="col" colspan="3">Reason</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="3">{{transferCcTxnDetails?.extraCharge}}</th>
+                            <th scope="col" colspan="3">{{transferCcTxnDetails?.remarks}}</th>
+                            <th scope="col" colspan="3">{{transferCcTxnDetails?.reason}}</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-print-none mt-4">
+        <div class="float-end" style="margin: 25px;">
+            <div class="row">
+                <div class="buttonGroup">
+                    <a class="cancelBackBtn" (click)="close()">Close</a>
+                    <a *ngIf="transferCcTxnDetails?.status==='P'" class="viewBtn" (click)="getTransferCcTxnById()">Check
+                        Status</a>
+                    <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                            class="fa fa-print"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

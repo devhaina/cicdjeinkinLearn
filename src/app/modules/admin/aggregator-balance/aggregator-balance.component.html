@@ -1,0 +1,21 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Aggregator Balance</h4>
+</div>
+
+<table class="table table-sm">
+    <thead>
+      <tr>
+        <th scope="col">Aggregator Name</th>
+        <th scope="col">Wallet Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of aggregatorBalanceList">
+        <th scope="row">{{item.Name}}</th>
+        <td>{{item.Value}}</td>
+      </tr>
+    </tbody>
+  </table>
+<!-- <div *ngFor="let item of aggregatorBalanceList">
+     <b>{{item.Name}}</b> : <b>{{item.Value}}</b>
+</div> -->

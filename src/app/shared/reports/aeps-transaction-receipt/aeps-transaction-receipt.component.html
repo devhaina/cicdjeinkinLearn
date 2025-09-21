@@ -1,0 +1,106 @@
+<div class="container" id="print-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="invoice-title">
+                        <h4 class="float-end font-size-15"><i class="fa fa-times" (click)="close(false)"></i></h4>
+                        <!-- <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                                class="fa fa-print"></i></button> -->
+                        <div class="mb-4" style="padding-bottom: 15px;">
+                            <img src="assets/images/complogo.png" alt="logo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table width="100%" cellpadding="3" border="1" style="border-color:lightgray;border-collapse: collapse;"
+                    class="left table table-bordered">
+                    <colgroup>
+                        <col width="15%" />
+                        <col width="15%" />
+                        <col width="20%" />
+                        <col width="20%" />
+                        <col width="20%" />
+                        <col width="20%" />
+                        <col width="20%" />
+                        <col width="20%" />
+                    </colgroup>
+                    <tr>
+                        <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                            {{headerText}} Transaction Receipt</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Name/Code</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                        <th scope="col" colspan="2" class="textLeft">Txn Type</th>
+                        <th scope="col" colspan="2"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{currentUser?.userName}}/{{currentUser?.userCode }}</td>
+                        <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                        <td scope="col" colspan="2" style="color: red;font-weight: bold;">{{serviceName}}</td>
+                        <td scope="col" colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Id</th>
+                        <th scope="col" colspan="2">RRN</th>
+                        <th scope="col" colspan="2">Txn Date</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{TxnDetails?.tranId || TxnDetails?.trackingNum}}</td>
+                        <td scope="col" colspan="2">{{TxnDetails?.tranReference1 || TxnDetails?.rrNumber}}</td>
+                        <td scope="col" colspan="2">{{TxnDetails?.tranDate | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Bank Name</th>
+                        <th scope="col" colspan="2">Aadhar No.</th>
+                        <th scope="col" colspan="4" *ngIf="serviceType == 'CW'">Txn Amount</th>
+                        <td scope="col" colspan="4" *ngIf="serviceType == 'BE' || serviceType == 'MS'"></td>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{TxnDetails?.udf3 || bankName}}</td>
+                        <td scope="col" colspan="2">{{TxnDetails?.udf2 || TxnDetails?.aadharNumber}}</td>
+                        <td scope="col" colspan="4" *ngIf="serviceType == 'CW'">{{TxnDetails?.tranAmount}}</td>
+                        <td scope="col" colspan="4" *ngIf="serviceType == 'BE' || serviceType == 'MS'"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">A/c Balance</th>
+                        <th scope="col" colspan="2">Status</th>
+                        <th scope="col" colspan="4">Description</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{TxnDetails?.udf4}}</td>
+                        <td scope="col" colspan="2" [ngStyle]="{'color': (TxnDetails?.statusName=='Success') ? 'green' : 'red'}">{{TxnDetails?.statusName}}</td>
+                        <td scope="col" colspan="4">{{TxnDetails?.remarks || TxnDetails?.tranDesc}}</td>
+                    </tr>
+                </table>
+                <table width="100%" border="1" cellpadding="2" style="border-color:lightgray;border-collapse: collapse;" *ngIf="serviceType == 'MS'">
+                    <thead>
+                      <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Narration</th>
+                        <th scope="col">Txn Type</th>
+                        <th scope="col">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of miniStmtList">
+                            <td>{{data.date}}</td>
+                            <td>{{data.narration}}</td>
+                            <td>{{data.txnType}}</td>
+                            <td>{{data.amount}}</td>
+                        </tr>
+                     
+                    </tbody>
+                  </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-print-none mt-4">
+    <div class="float-end" style="margin: 25px;">
+        <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                class="fa fa-print"></i></button>
+    </div>
+</div>

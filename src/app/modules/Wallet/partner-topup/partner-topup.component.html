@@ -1,0 +1,133 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="row" style="margin-bottom: 20px;">
+            <h4 class="pageStripTitle">Partner Topup</h4>
+        </div>
+        <ng-container *ngIf="!isShow">
+            <form #partnerForm="ngForm" (ngSubmit)="getPartnerDetail()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <select type="text" name="usertype" class="form-control form-select" [(ngModel)]="userType"
+                                placeholder="">
+                                <option *ngIf="currentUser.userType == 0" value="1">Super Distributer</option>
+                                <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1" value="2">
+                                    Distributer </option>
+                                <option value="3">Retailer</option>
+                            </select>
+                            <span class="pageFrmLbl">User Type<span class="requiredControl">*</span></span>
+                            <!-- <div *ngIf="submitted && f['usertype'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="f['usertype'].errors['required']">User Type
+                                    is required</div>
+                            </div> -->
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input AutoFocus type="text" name="code" maxlength="9" [(ngModel)]="partnerCode"
+                                (ngModelChange)="partnerCode = $event.toUpperCase()" placeholder="">
+                            <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="buttonGroup">
+                            <button type="submit" class="viewBtn">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </ng-container>
+
+        <ng-container *ngIf="userSearchResult.length > 0 && isShow">
+            <div class="row">
+                <div class="col-md-3 form-group">
+                    <label>Partner Code</label>
+                    <div>
+                        <span>{{userSearchResult[0].userCode}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Partner Name</label>
+                    <div>
+                        <span>{{userSearchResult[0].userName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>State</label>
+                    <div>
+                        <span>{{userSearchResult[0].compStateName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>District</label>
+                    <div>
+                        <span>{{userSearchResult[0].compDistName}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 form-group">
+                    <label>Status</label>
+                    <div>
+                        <span
+                            [ngStyle]="{'color': (userSearchResult[0].statusName=='Active') ? 'green' : 'red'}">{{userSearchResult[0].statusName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Available Balance</label>
+                    <div>
+                        <span>{{userSearchResult[0].availBal}}</span>
+                    </div>
+                </div>
+            </div>
+            <form #topupForm="ngForm" (ngSubmit)="confirmSubmit()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input AutoFocus type="text" name="amount" [(ngModel)]="topupAmount" placeholder=""
+                                (keyup)="numberToWords($event)">
+                            <span class="pageFrmLbl">Topup Amount <span class="requiredControl">*</span> </span>
+                            <span style="color:blue;">{{amountInWords | titlecase}} <span
+                                    *ngIf="topupAmount !=0">Only</span></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input AutoFocus type="text" name="charge" [(ngModel)]="topupCharge"
+                                placeholder="" >
+                            <span class="pageFrmLbl">Charge </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <select AutoFocus type="text" [(ngModel)]="selectedAgencyId" name="selectedAgencyId"
+                                class="form-select">
+                                <option *ngFor="let agency of agencies" [ngValue]="agency.id">
+                                    {{ agency.name }}
+                                </option>
+                            </select>
+                            <span class="pageFrmLbl">Select Payment Gateway: </span>
+                            <!-- <p>Selected Agency ID: {{ selectedAgencyId }}</p> -->
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <textarea AutoFocus type="text" name="remarks" maxlength="100" [(ngModel)]="topupRemarks"
+                                placeholder=""></textarea>
+                            <span class="pageFrmLbl">Remarks </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup" *ngIf="userSearchResult">
+
+                        <button type="submit" class="viewBtn">Submit</button>
+                        <a class="cancelBackBtn" (click)="showDetailsForm()">Back</a>
+                    </div>
+                </div>
+            </form>
+        </ng-container>
+    </div>
+</div>

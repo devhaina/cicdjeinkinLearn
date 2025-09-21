@@ -1,0 +1,23 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">ONUS Commission Report</h4>
+</div>
+<form [formGroup]="onusForm" (ngSubmit)="search()">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input AutoFocus type="text" class="userCodeTextTransform"  formControlName="userCode"  placeholder="">
+                <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['userCode'].errors['required']">Partner Code
+                        is required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" class="viewBtn">Search </button>
+
+        </div>
+    </div>
+</form>

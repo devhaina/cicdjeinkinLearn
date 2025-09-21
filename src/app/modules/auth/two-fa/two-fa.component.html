@@ -1,0 +1,39 @@
+<div style="padding:20px;">
+  <section class="forgotpwd_wrapper" role="main">
+    <div class="whiteBgSection" style="margin:0px;">
+      <div class="smallCenteredContainer">
+        <h4 class="pageStripTitle">Two-Factor Validation</h4>
+        <div class="corner-button">
+          <i class="fa fa-times" (click)="close(false)"></i>
+        </div>
+      </div>
+    </div>
+    <div class="forgotpwd_content">
+      <div class="smallCenteredContainer">
+        <form #twofaForm="ngForm" (ngSubmit)="sendOTP()">
+          <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="pageFormRow">
+              <input AutoFocus type="text" name="otp" [(ngModel)]="OTP" (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+              <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+            </div>
+          </div>
+          <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div>
+              <span>{{display}}</span>
+            </div>
+            <div class="pageFormRow" *ngIf="display == '00:00'">
+              <a href="javascript:void(0)" (click)="resendOtp()">Resend OTP</a>
+              <span class="pageFrmLbl" *ngIf="message!=''">{{message}} </span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="buttonGroup">
+              <button type="submit" class="viewBtn">Continue</button>
+              <button class="cancelBackBtn" href="javascript:void(0)" (click)="close(false)">Close</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

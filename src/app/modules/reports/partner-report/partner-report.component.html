@@ -1,0 +1,56 @@
+<form [formGroup]="formGroup" (ngSubmit)="searchPartnerReport()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">Partner Report</h4>
+    </div>
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="reportFor" class="form-control select">
+                    <option [value]="0">Select User Type</option>
+                    <option *ngIf="currentUser.userType == 0" [value]="1">Super Distributer</option>
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1" value="2">Distributer
+                    </option>
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1 || currentUser.userType == 2"
+                        [value]="3">Retailer</option>
+                </select>
+
+                <span class="pageFrmLbl">Report For User<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['reportFor'].value == '0'" class="invalid-feedback">
+                    <div>Report For User
+                        is required
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input type="text" class="userCodeTextTransform" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="status" class="form-control select">
+                    <option value="">Select Status</option>
+                    <option value="A">Active</option>
+                    <option value="C">Closed</option>
+                    <option value="D">Deactive</option>
+                    <option value="P">Pending</option>
+                    <option value="X">Rejected</option>
+                    <option value="Z">Draft</option>
+                </select>
+                <span class="pageFrmLbl">Status</span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+
+            </div>
+        </div>
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs">
+    </app-ag-grid-view>
+</div>

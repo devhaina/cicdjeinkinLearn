@@ -1,0 +1,158 @@
+<form [formGroup]="formGroup" (ngSubmit)="search()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">Configuration - Transaction Limit</h4>
+    </div>
+    <div class="row">
+        <!-- <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="searchText" placeholder="">
+                <span class="pageFrmLbl">Search Text</span>
+                <div *ngIf="submitted && f['searchText'].errors" class="invalid-feedback">
+                    <div *ngIf="f['searchText'].errors['pattern']">SearchText
+                        is invalid</div>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input type="text" class="userCodeTextTransform" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <select name="status" formControlName="limitType" class="form-control form-select">
+                    <option value="">Select</option>
+                    <option value="1">PgUtility</option>
+                    <option value="2">PgNonUtility</option>
+                    <option value="3">WTA_PartnerLevel</option>
+                    <option value="4">WTA_AccountLevel</option>
+                </select>
+                <span class="pageFrmLbl">Limit Type</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components" [addNew]="true"
+        [addNewLabel]="'Add Limit'" [IsExport]="false" (openCreateNewModel)="openAddEditDialog()">
+    </app-ag-grid-view>
+</div>
+
+<!--Save Record-->
+<ng-template #addEditDialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Update Limit</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="eformGroup">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <select name="status" formControlName="limitType" class="form-control form-select">
+                                    <option value="">Select</option>
+                                    <option value="1">PgUtility</option>
+                                    <option value="2">PgNonUtility</option>
+                                    <option value="3">WTA_PartnerLevel</option>
+                                    <option value="4">WTA_AccountLevel</option>
+                                </select>
+                                <span class="pageFrmLbl">Limit Type</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <select name="status" formControlName="frequency" class="form-control form-select">
+                                    <option value="">Select</option>
+                                    <option value="1">DAILY</option>
+                                    <option value="2">MONTHLY</option>
+                                    <option value="3">PER_TRANSACTION</option>
+                                </select>
+                                <span class="pageFrmLbl">Frequency</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" (keypress)="numberOnly($event)" name="minLimit"
+                                    formControlName="minLimit"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['minLimit'].errors }"
+                                    placeholder="">
+                                <span class="pageFrmLbl">MinLimit <span class="requiredControl">*</span> </span>
+                                <div *ngIf="submitted && ef['minLimit'].errors" class="invalid-feedback">
+                                    <div *ngIf="ef['minLimit'].errors['required']">minLimit
+                                        is required</div>
+                                    <div *ngIf="ef['minLimit'].errors['pattern']">minLimit
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" (keypress)="numberOnly($event)" name="maxLimit"
+                                    formControlName="maxLimit"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['maxLimit'].errors }"
+                                    placeholder="">
+                                <span class="pageFrmLbl">MaxLimit <span class="requiredControl">*</span> </span>
+                                <div *ngIf="submitted && ef['maxLimit'].errors" class="invalid-feedback">
+                                    <div *ngIf="ef['maxLimit'].errors['required']">maxLimit
+                                        is required</div>
+                                    <div *ngIf="ef['maxLimit'].errors['pattern']">maxLimit
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="partnerCode" maxlength="12"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['partnerCode'].errors }">
+                                <span class="pageFrmLbl">Partner Code.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="WalletToAccount" formControlName="serviceId"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['serviceId'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select</ng-option>
+                                    <ng-option *ngFor="let d of serviceList"
+                                        [value]="d.serviceId">{{d.displayName}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Service</span>
+                                <div *ngIf="submitted && ef['serviceId'].errors"
+                                    class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="ef['serviceId'].errors['required']">
+                                        ServiceId
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="save()">Update</a>
+            </div>
+        </div>
+    </div>
+</ng-template>

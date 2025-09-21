@@ -1,0 +1,7 @@
+.corner-button{
+    right: 30px;
+    top:26px;
+    position: absolute;
+    cursor: pointer;
+    font-size: larger;
+}

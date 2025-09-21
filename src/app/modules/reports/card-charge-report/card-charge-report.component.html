@@ -1,0 +1,34 @@
+<form [formGroup]="formGroup" (ngSubmit)="searchPartnerCommission()">
+  <div class="row" style="margin-bottom: 20px">
+    <h4 class="pageStripTitle">Card Charge Report</h4>
+  </div>
+  <!-- *ngIf="currentUser.userType == 0"  *ngIf="currentUser.userType == 0" -->
+  <div   class="row">
+    <div  class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+      <div class="pageFormRow">
+        <input
+          type="text"
+          class="userCodeTextTransform"
+          formControlName="userCode"
+          placeholder=""
+        />
+        <span class="pageFrmLbl">Partner Code</span>
+      </div>
+    </div>
+    <div *ngIf="currentUser.userType != 2" class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12"></div>
+   
+
+    <div class="row">
+      <div class="buttonGroup">
+        <button type="submit" class="viewBtn">Search</button>
+      </div>
+    </div>
+  </div>
+</form>
+<div class="row" *ngIf="rowData">
+  <!-- <span style="color: blue; text-align: right"
+    >Total Amount : {{ total | number : "1.2-2" }}</span
+  > -->
+  <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs">
+  </app-ag-grid-view>
+</div>

@@ -1,0 +1,319 @@
+<div class="card" *ngIf="userSearchResult?.userType !== 0">
+    <h5 class="card-header">{{parentName}} Details</h5>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="card-text">{{parentName}} Name :  {{userSearchResult?.userName}}</p>
+                <p class="card-text">Mobile No. :  {{userSearchResult?.mobile}}</p>
+                <p class="card-text">E-KYC Status :  {{userSearchResult?.ekycStatus}}</p>
+            </div>
+            <div class="col-md-6">
+                <p class="card-text">{{parentName}} Code :  {{userSearchResult?.userCode}}</p>
+                <p class="card-text">Email :  {{userSearchResult?.email}}</p>
+                <p class="card-text">
+                    Available Balance:
+                    <span style="color: green">₹ {{ userSearchResult?.availBal }}</span>
+                </p>
+            </div>
+ 
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-6">
+      <div class="card">
+        <h5 class="card-header">Transactions</h5>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6 class="card-title">Today</h6>
+                    <p class="card-text">₹ {{totalToday | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">MTD</h6>
+                    <p class="card-text">₹ {{totalMTD | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">YTD</h6>
+                    <p class="card-text">₹ {{totalYTD | number:'1.0-3'}}</p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="card">
+        <h5 class="card-header">Commissions</h5>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 ">
+                    <h6 class="card-title">Today</h6>
+                    <p class="card-text">₹ {{todayCommission | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">MTD</h6>
+                    <p class="card-text">₹ {{monthCommission | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">YTD</h6>
+                    <p class="card-text">₹ {{yearCommission | number:'1.0-3'}}</p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+<div class="row">
+    <div class="col-sm-6">
+      <div class="card">
+        <h5 class="card-header">Active Retailers</h5>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="card-title">More than 1L Today</h6>
+                    <!-- <p class="card-text">{{todayActive.length | number}}</p> -->
+                    <button mat-raised-button color="primary" (click)="downloadActiveTodayCSV()"><p class="card-text">{{todayActive.length | number}}</p></button>
+                </div>
+                <div class="col-md-6 border-start ps-4">
+                    <h6 class="card-title">More than 5L this Month</h6>
+                    <!-- <p class="card-text">{{monthActive.length | number}}</p> -->
+                    <button mat-raised-button color="primary" (click)="downloadActiveMonthCSV()"><p class="card-text">{{monthActive.length | number}}</p></button>
+                </div>
+                <!-- <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">YTD</h6>
+                    <p class="card-text">₹ {{totalYTD | number:'1.0-3'}}</p>
+                </div> -->
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="card">
+        <h5 class="card-header">Non Active Retailers</h5>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 ">
+                    <h6 class="card-title">Today</h6>
+                    <!-- <p class="card-text">{{todayNonActive.length | number}}</p> -->
+                    <button mat-raised-button color="primary" (click)="downloadnonActiveTodayCSV()"><p class="card-text">{{todayNonActive.length | number}}</p></button>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">Month</h6>
+                    <!-- <p class="card-text">{{monthNonActive.length | number}}</p> -->
+                    <button mat-raised-button color="primary" (click)="downloadnonActiveMonthCSV()"><p class="card-text">{{monthNonActive.length | number}}</p></button>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">Year</h6>
+                    <!-- <p class="card-text">{{yearNonActive.length | number}}</p> -->
+                    <button mat-raised-button color="primary" (click)="downloadnonActiveYearCSV()"><p class="card-text">{{yearNonActive.length | number}}</p></button>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-sm-4">
+        <div class="card">
+          <h5 class="card-header">Topups</h5>
+          <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 ">
+                    <h6 class="card-title">Today</h6>
+                    <p class="card-text">₹ {{userSearchResult?.availBal | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">MTD</h6>
+                    <p class="card-text">₹ {{monthTopup | number:'1.0-3'}}</p>
+                </div>
+                <div class="col-md-4 border-start ps-4">
+                    <h6 class="card-title">YTD</h6>
+                    <p class="card-text">₹ {{monthTopup | number:'1.0-3'}}</p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+  </div>
+
+
+
+<div>
+    <div  class="table-header">
+        <h2>Transactions List</h2>
+        <button mat-raised-button color="primary" (click)="downloadPartnerSummaryCSV()">Download to CSV</button>
+    </div>
+    <div *ngFor="let level of getUserLevels(); let i = index">
+        <h3>{{ level }}s</h3>
+      
+        <table mat-table
+               [dataSource]="dataSources[level]"
+               matSort #sorts="matSort"
+               class="mat-elevation-z8">
+      
+          <!-- Code Column -->
+          <ng-container matColumnDef="userCode">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header><b>Code</b></th>
+            <td mat-cell *matCellDef="let element">{{ element.userCode }}</td>
+          </ng-container>
+      
+          <!-- Name Column -->
+          <ng-container matColumnDef="userName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header><b>Name</b></th>
+            <td mat-cell *matCellDef="let element">{{ element.userName }}</td>
+          </ng-container>
+      
+          <!-- Today -->
+          <ng-container matColumnDef="todayAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header><b>Today</b></th>
+            <td mat-cell *matCellDef="let element">{{ element.todayAmount | number }}</td>
+          </ng-container>
+      
+          <!-- MTD -->
+          <ng-container matColumnDef="mtdAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header><b>MTD</b></th>
+            <td mat-cell *matCellDef="let element">{{ element.mtdAmount | number }}</td>
+          </ng-container>
+      
+          <!-- YTD -->
+          <ng-container matColumnDef="ytdAmount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header><b>YTD</b></th>
+            <td mat-cell *matCellDef="let element">{{ element.ytdAmount | number }}</td>
+          </ng-container>
+      
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+      
+        <!-- <mat-divider class="my-4"></mat-divider> -->
+      </div>
+      
+</div>
+
+
+  <div class="table-header">
+    <h2>PG wise </h2>
+    <button mat-raised-button color="primary" (click)="downloadPGSummaryCSV()">Download to CSV</button>
+  </div>
+  
+  <div class="partner-table mat-elevation-z8">
+    <table mat-table
+           [dataSource]="pgDataSource"
+           matSort #sort3="matSort"
+           matSortActive="ytdAmount"
+           matSortDirection="desc"
+           matSortDisableClear
+           class="custom-table">
+
+      <!-- Service Name -->
+      <ng-container matColumnDef="pgName">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <b>PG Name</b>
+            <button mat-icon-button (click)="togglePGSearch('pgName')">
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+          <div *ngIf="showPGSearch['pgName']">
+            <input matInput placeholder="Search PG" (keyup)="applyPGColumnFilter($event, 'pgName')">
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element"> {{element.pgName}} </td>
+        <td mat-footer-cell *matFooterCellDef> Grand Total </td>
+      </ng-container>
+  
+      <!-- Today -->
+      <ng-container matColumnDef="todayAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> <b>Today</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.todayAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalPGToday | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <!-- MTD -->
+      <ng-container matColumnDef="mtdAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header><b> MTD</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.mtdAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalPGMTD | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <!-- YTD -->
+      <ng-container matColumnDef="ytdAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header><b> YTD</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.ytdAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalPGYTD | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <tr mat-header-row *matHeaderRowDef="displayedPGColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedPGColumns;"></tr>
+      <tr mat-footer-row *matFooterRowDef="displayedPGColumns"></tr>
+      
+    </table>
+  
+  </div>
+  
+<div class="table-header">
+    <h2>{{childrenName}} Transactions by Service</h2>
+    <button mat-raised-button color="primary" (click)="downloadServiceSummaryCSV()">Download to CSV</button>
+  </div>
+  
+  <div class="partner-table mat-elevation-z8">
+    <table mat-table
+           [dataSource]="serviceDataSource"
+           matSort #sort2="matSort"
+           matSortActive="ytdAmount"
+           matSortDirection="desc"
+           matSortDisableClear
+           class="custom-table">
+  
+      <!-- Service Name -->
+      <ng-container matColumnDef="serviceName">
+        <th mat-header-cell *matHeaderCellDef>
+          <div class="header-cell">
+            <b>Service Name</b>
+            <button mat-icon-button (click)="toggleServiceSearch('serviceName')">
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+          <div *ngIf="showServiceSearch['serviceName']">
+            <input matInput placeholder="Search service" (keyup)="applyServiceColumnFilter($event, 'serviceName')">
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element"> {{element.serviceName}} </td>
+        <td mat-footer-cell *matFooterCellDef> Grand Total </td>
+      </ng-container>
+  
+      <!-- Today -->
+      <ng-container matColumnDef="todayAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> <b>Today</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.todayAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalToday | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <!-- MTD -->
+      <ng-container matColumnDef="mtdAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header><b> MTD</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.mtdAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalMTD | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <!-- YTD -->
+      <ng-container matColumnDef="ytdAmount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header><b> YTD</b> </th>
+        <td mat-cell *matCellDef="let element"> {{element.ytdAmount | number:'1.0-3'}} </td>
+        <td mat-footer-cell *matFooterCellDef> {{totalYTD | number:'1.0-3'}} </td>
+      </ng-container>
+  
+      <tr mat-header-row *matHeaderRowDef="displayedServiceColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedServiceColumns;"></tr>
+      <tr mat-footer-row *matFooterRowDef="displayedServiceColumns"></tr>
+    </table>
+  
+  </div>
+  
+<div>
+
+</div>
+
+
+
+  

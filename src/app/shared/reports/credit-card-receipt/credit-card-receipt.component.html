@@ -1,0 +1,99 @@
+<div class="container" id="print-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" style="padding: 10px 10px 0px;">
+                    <div class="invoice-title">
+                        <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;"
+                                (click)="close(false)"></i></h4>
+                        <div class="mb-4">
+                            <img src="assets/images/complogo.png" alt="logo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table width="100%" cellpadding="4" border="1"
+                    style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                    class="left table table-bordered">
+                    <colgroup>
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                    </colgroup>
+                    <tr>
+                        <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                            {{headerText}}</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Name</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                        <th scope="col" colspan="2"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                        <td scope="col" colspan="2">{{currentUser?.userName}}</td>
+                        <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                        <td scope="col" colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Txn Id</th>
+                        <th scope="col" colspan="2">Txn Date</th>
+                        <th scope="col" colspan="4">Txn Ref</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{dataList?.tranId}}</td>
+                        <td scope="col" colspan="2">{{dataList?.tranDate | date : 'dd/MM/yyyy HH:mm:ss'}}</td>
+                        <td scope="col" colspan="4">{{dataList?.tranReference}}</td>
+                    </tr>
+                    
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Card Holder Name</th>
+                        <th scope="col" colspan="2">Card Number</th>
+                        <th scope="col" colspan="4">Mobile</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{dataList?.udf4}}</td>
+                        <td scope="col" colspan="2">{{cardFormate(dataList?.udf2)}}</td>
+                        <td scope="col" colspan="4">{{dataList?.udf1}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Amount</th>
+                        <th scope="col" colspan="2">Txn Fees</th>
+                        <th scope="col" colspan="4">Txn Status</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{dataList?.tranAmount}}</td>
+                        <td scope="col" colspan="2">{{dataList?.tranFee}}</td>
+                        <td scope="col" colspan="4"
+                         [ngStyle]="{'color': (dataList?.statusName=='Success') ? 'green' : 'red'}" style="font-weight: bold;">{{dataList?.statusName}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="8">Txn Description</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="8">{{dataList?.statusName == 'Failed' ? dataList?.reason : dataList?.tranDesc}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-print-none mt-4">
+    <div class="float-end" style="margin: 25px;">
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="button" *ngIf="isCheckStatus" (click)="checkStatus()" class="btn btn-success me-1">Check Txn Status</button>
+                <a class="cancelBackBtn" (click)="close(false)">Close</a>
+                <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                        class="fa fa-print"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

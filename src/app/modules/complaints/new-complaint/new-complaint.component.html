@@ -1,0 +1,111 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">New Complaint</h4>
+</div>
+<form [formGroup]="formGroup" (ngSubmit)="newComplain()">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code <span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                    <div *ngIf="f['userCode'].errors['required']">Partner Code
+                        is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="col-md-4 form-group">
+                <label>Partner Name</label>                
+                <div>
+                    <span>{{partnerData?.userName}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="compTypeId" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['compTypeId'].errors }" placeholder="" name="compTypeId" (change)="showComplainTranDetails($event)">
+                    <option value="-1">Select Complian Type</option>
+                    <option *ngIf="currentUser.userType == 3" value="1">Transactional</option>
+                    <option value="2">Non-Transactional</option>
+                </select>
+                <span class="pageFrmLbl">Complaint Type<span class="requiredControl">*</span></span>    
+                <div *ngIf="submitted && f['compTypeId'].value == '-1'" class="invalid-feedback">
+                    <div >Complaint Type
+                        is required</div>
+                </div>            
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12" *ngIf="isShowOption">
+            <div class="pageFormRow" >
+                <input type="text" formControlName="compTxnId"
+                [ngClass]="{ 'border border-danger': submitted && f['compTxnId'].errors }"  (keypress)="numberOnly($event)" placeholder="" (change)="getComplainTranDetails()">
+                <span class="pageFrmLbl">Transaction Id </span>   
+                <div *ngIf="submitted && f['compTxnId'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['compTxnId'].errors['pattern']">Amount
+                                                is invalid</div>
+                    </div>             
+            </div>
+        </div>
+        <div class="row" *ngIf="complainTxnData?.length>0">
+            <div class="col-md-4 form-group">
+                <label>TransactionId</label>
+                <div>
+                    <span>{{complainTxnData[0]?.tranId}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Status</label>
+                <div>
+                    <span>{{complainTxnData[0]?.statusName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Service</label>
+                <div>
+                    <span>{{complainTxnData[0]?.serviceName}}</span>
+                </div>
+            </div>    
+            <div class="col-md-4 form-group">
+                <label>Transaction Date & Time</label>
+                <div>
+                    <span>{{complainTxnData[0]?.tranDate|date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Amount</label>
+                <div>
+                    <span>{{complainTxnData[0]?.tranAmount}}</span>
+                </div>
+            </div>            
+            <div class="col-md-4 form-group">
+                <label>Fee</label>
+                <div>
+                    <span>{{complainTxnData[0]?.tranFee}}</span>
+                </div>
+            </div>        
+        </div>
+        <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="compDesc" placeholder="" style="height: 100px;" >
+                <span class="pageFrmLbl">Complaint Description <span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['compDesc'].errors" class="invalid-feedback">
+                    <div *ngIf="f['compDesc'].errors['required']">Complaint Description
+                        is required</div>
+                </div>               
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="pageFormRow">
+                <input type="file" formControlName="attachment" class="form-control form-select" (change)="handleFileInput($event)" 
+                     />
+                <span class="pageFrmLbl">Upload Attachment</span>                
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" class="viewBtn">Submit</button>
+        </div>
+    </div>
+</form>

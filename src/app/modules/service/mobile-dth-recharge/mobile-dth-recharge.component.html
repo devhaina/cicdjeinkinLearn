@@ -1,0 +1,138 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Mobile/DTH Recharge</h4>
+</div>
+
+<form [formGroup]="formGroup" (ngSubmit)="confirmSubmit()">
+    <div class="row">
+        <div class="btn-group srvc col-sm-6" role="group" aria-label="Basic example">
+            <button type="button" class="btn" [ngClass]="{'btn1': serviceTypeId == '1'}" (click)="onChange('1')">Mobile
+                Recharge</button>
+            <button type="button" class="btn" [ngClass]="{'btn1': serviceTypeId == '2'}" (click)="onChange('2')">DTH
+                Recharge</button>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <div class="pageFormRow">
+                <select class="form-control form-select" formControlName="service"
+                    [ngClass]="{'border border-danger': submitted &&  f['service'].errors }">
+                    <option value="">Select Service</option>
+                    <option *ngFor="let st of serviiceList" [value]="st.serviceId">{{st.serviceName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Select Your Service<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['service'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['service'].errors['required']">Service
+                        is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 form-group" *ngIf="serviceTypeId == '1'">
+            <div class="pageFormRow">
+                <input type="text" class="form-control" [maxlength]="10" formControlName="mobile"
+                    (keypress)="numberOnly($event)"
+                    [ngClass]="{ 'border border-danger': submitted &&  f['mobile'].errors }" />
+                <span class="pageFrmLbl">Mobile Number<span class="requiredControl">*</span></span>
+                <a class="otpStyle" (click)="getRechargePlan()">View Recharge Plan&nbsp;</a>
+                <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                        is required</div>
+                    <div *ngIf="f['mobile'].errors['pattern']">Invalid Mobile</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 form-group" *ngIf="serviceTypeId == '2'">
+            <div class="pageFormRow">
+                <input type="text" class="form-control" [maxlength]="15" formControlName="consumerno"
+                    (keypress)="numberOnly($event)"
+                    [ngClass]="{ 'border border-danger': submitted &&  f['consumerno'].errors }" />
+                <span class="pageFrmLbl">Consumer Number<span class="requiredControl">*</span></span>
+                <!-- <a class="otpStyle" (click)="getRechargePlan()">View Recharge Plan&nbsp;</a> -->
+                <div *ngIf="submitted && f['consumerno'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['consumerno'].errors['required']">Consumer No.
+                        is required</div>
+                        <div *ngIf="f['consumerno'].errors['pattern']">Invalid Consumer No</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <div class="pageFormRow">
+                <input type="text" formControlName="amount" (keypress)="numberOnly($event)"
+                    [ngClass]="{ 'border border-danger': submitted &&  f['amount'].errors }" />
+                <span class="pageFrmLbl">Recharge Amount<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['amount'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['amount'].errors['required']">Amount
+                        is required</div>
+                        <div id="usercode-error" *ngIf="f['amount'].errors['pattern']">Amount
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <div class="col-md-4 form-group">
+                <button type="submit" [disabled]="isDisabled" class="viewBtn">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<ng-template #template>
+    <!-- Modal Body -->
+    <div class="modal-body text-center">
+        <div class="pmd-card-icon mb-3">
+            <label *ngIf="txnResponse?.statusName == 'Failed'"><img class="iconImg" src="assets/images/rejected.png"
+                    alt="" /></label>
+            <label *ngIf="txnResponse?.statusName == 'Success'"><img class="iconImg" src="assets/images/approve.png"
+                    alt="" /></label>
+            <label *ngIf="txnResponse?.statusName == 'Pending'"><img class="iconImg" src="assets/images/pending.png"
+                    alt="" /></label>
+            <div>
+                <span>{{txnResponse?.statusName}}</span>
+            </div>
+        </div>
+        <p><b>Transaction Id: </b>{{txnResponse?.tranId}}</p>
+        <p><b>Operator Transaction Id: </b>{{txnResponse?.tranReference}}</p>
+        <p><b>Transaction Description: </b>{{txnResponse?.statusName == 'Failed' ? txnResponse?.reason :
+            txnResponse?.tranDesc}}</p>
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer justify-content-center">
+        <button aria-label="Close" (click)="close()" pmdRipple pmd-btn color="primary" type="button">Got It!</button>
+    </div>
+</ng-template>
+
+<ng-template #template1>
+    <div class="row">
+        <div class="modal-header border-0">
+            <h5 class="pageStripTitle">View Recharge Plan</h5>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="close()"></i>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr class="thead-dark">
+                    <th scope="col">Price</th>
+                    <th scope="col">Offer</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let plan of PlanList">
+                    <th scope="row" (click)="addPrice(plan.price)" class="plan">{{plan.price}}</th>
+                    <td>{{plan.ofrtext}}</td>
+                    <td>{{plan.logdesc}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer justify-content-center">
+        <button aria-label="Close" (click)="close()" pmdRipple pmd-btn color="primary" type="button">Got It!</button>
+    </div>
+</ng-template>

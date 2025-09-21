@@ -1,0 +1,131 @@
+<div class="container" id="print-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" style="padding: 10px 10px 0px;">
+                    <div class="invoice-title">
+                        <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;" (click)="close(false)"></i></h4>
+                        <div class="mb-4">
+                            <img src="assets/images/complogo.png" alt="logo" />
+                            <img style="height: 100px; width: 100px; float: right; background: transparent;"
+            src="assets/images/BAssuredLogo_PNG.png" alt="login logo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table width="100%" cellpadding="4" border="1"
+                    style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                    class="left table table-bordered">
+                    <colgroup>
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                    </colgroup>
+                    <tr>
+                        <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                            Bharat Connect - Payment Confirmation</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Name</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                        <th scope="col" colspan="2"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                        <td scope="col" colspan="2">{{currentUser?.userName}}</td>
+                        <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                        <td scope="col" colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Consumer Number</th>
+                        <th scope="col" colspan="2" class="textLeft"></th>
+                        <th scope="col" colspan="4"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{consumerNumber}}</td>
+                        <td scope="col" colspan="2"></td>
+                        <td scope="col" colspan="4"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Biller Category</th>
+                        <th scope="col" colspan="2">Biller Name</th>
+                        <th scope="col" colspan="4">Biller Id</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{billerCategory}}</td>
+                        <td scope="col" colspan="2">{{billerName}}</td>
+                        <td scope="col" colspan="4" style="word-wrap:break-word;">
+                            {{billerId}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Customer Name</th>
+                        <th scope="col" colspan="2">Bill Number</th>
+                        <th scope="col" colspan="4">Bill Period</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{billFetchDetails?.CustomerName}}</td>
+                        <td scope="col" colspan="2">{{billFetchDetails?.BillNumber}}</td>
+                        <td scope="col" colspan="4">{{billFetchDetails?.BillPeriod}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Bill Date</th>
+                        <th scope="col" colspan="2">Bill Due Date</th>
+                        <th scope="col" colspan="4">Bill Amount</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{billFetchDetails?.BillDate}}</td>
+                        <td scope="col" colspan="2">{{billFetchDetails?.BillDueDate}}</td>
+                        <td scope="col" colspan="4">{{billFetchDetails?.BillAmount}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Id</th>
+                        <th scope="col" colspan="2">B-Connect Transaction ID</th>
+                        <th scope="col" colspan="4">Txn Date</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{dataList?.tranId}}</td>
+                        <td scope="col" colspan="2">{{dataList?.tranReference}}</td>
+                        <td scope="col" colspan="4">{{dataList?.tranDate | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Amount</th>
+                        <th scope="col" colspan="2">Txn Fees</th>
+                        <th scope="col" colspan="4">Txn Description</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{dataList?.tranAmount}}</td>
+                        <td scope="col" colspan="2">{{dataList?.tranFee}}</td>
+                        <td scope="col" colspan="2">{{dataList?.statusName == 'Failed' ? dataList?.reason : dataList?.tranDesc}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Status</th>
+                        <th scope="col" colspan="2">CCF Customer Convenience Fee</th>
+                        <th scope="col" colspan="4">TranReference1</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2" style="font-weight: bold;" [ngStyle]="{'color': (dataList?.statusName=='Success') ? 'green' : 'red'}">
+                            {{dataList?.statusName}}</td>
+                        <td scope="col" colspan="2">{{dataList.udf7}}</td>
+                        <td scope="col" colspan="4">{{dataList?.tranReference1}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-print-none mt-4">
+    <div class="float-end" style="margin: 25px;">
+        <div class="buttonGroup">
+        <a class="cancelBackBtn" (click)="close(false)">Close</a>
+        <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                class="fa fa-print"></i></button>
+        </div>
+    </div>
+</div>

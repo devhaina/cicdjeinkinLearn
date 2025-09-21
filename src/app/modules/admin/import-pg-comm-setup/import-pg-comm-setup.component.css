@@ -1,0 +1,24 @@
+.btn{
+    background-color: white;
+    border: 1px solid blue;
+    color:black;
+    font-weight: bold;
+}
+
+.btn1{
+    background-color:#4caf50;
+    color:white;
+    cursor: pointer;
+}
+
+.pageFormRow .radio-input {
+    margin-right: 12px;
+}
+
+.radioGroup .radio-inline {
+    width: auto;
+}
+.radioGroup .radio-inline:nth-child(1) {
+    padding-left: 24px;
+    padding-right: 10px;
+}

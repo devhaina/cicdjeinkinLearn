@@ -1,0 +1,72 @@
+<div style="padding:20px;">
+  <section class="forgotpwd_wrapper" role="main">
+    <div class="whiteBgSection" style="margin:0px;">
+      <div class="smallCenteredContainer">
+        <h4 class="pageStripTitle">Change Password</h4>
+        <div class="corner-button">
+          <i class="fa fa-times" (click)="activeModal.close(false)"></i>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="changepassword()">
+      <div class="forgotpwd_content">
+        <div class="smallCenteredContainer">
+          <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="pageFormRow">
+              <input #input type="{{inputText === 'OTP' ? 'text' : 'password'}}" formControlName="currentpwd"
+                placeholder="" [ngClass]="{ 'is-invalid': submitted && f.currentpwd.errors }">
+              <span class="pageFrmLbl">{{inputText}}<span class="requiredControl">*</span></span>
+              <div *ngIf="submitted &&  f.currentpwd.errors" class="invalid-feedback">
+                <div *ngIf="f.currentpwd?.errors?.minlength">{{inputText}} should be at least 8 characters long</div>
+                <div *ngIf="f.currentpwd?.errors?.pattern">Minimun length of password should be 8, must contains at
+                  least
+                  one
+                  alphanumeric & special characters.</div>
+                <div *ngIf="f.currentpwd.errors?.required">{{inputText}} is required</div>
+              </div>
+              <!-- <section *ngIf="isForgot">
+                <div *ngIf="f.currentpwd.touched || f.currentpwd.errors" class="invalid-feedback">Enter a valid OTP</div>
+
+              </section> -->
+            </div>
+          </div>
+
+          <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="pageFormRow">
+              <input type="password" formControlName="newpwd" placeholder=""
+                [ngClass]="{ 'is-invalid': submitted && f.newpwd.errors }">
+              <span class="pageFrmLbl">New Password <span class="requiredControl">*</span></span>
+              <div *ngIf="submitted &&  f.newpwd.errors" class="invalid-feedback">
+                <div *ngIf="f.newpwd.errors.minlength">New password should be at least 8 characters long</div>
+                <div *ngIf="f.newpwd.errors.pattern">Minimun length of password should be 8, must contains at least one
+                  alphanumeric & special characters.</div>
+                <div *ngIf="f.newpwd.errors['required']">New Password is required</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="pageFormRow">
+              <input type="password" formControlName="confpwd" placeholder=""
+                [ngClass]="{ 'is-invalid': submitted && f.confpwd.errors }">
+              <span class="pageFrmLbl">Confirm Password <span class="requiredControl">*</span></span>
+              <div *ngIf="submitted &&  f.confpwd.errors" class="invalid-feedback">
+                <div *ngIf="f.confpwd.errors.mustMatch">Passwords must match</div>
+                <div *ngIf="f.confpwd.errors['required']">Confirm Password is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="buttonGroup">
+              <button type="submit" class="viewBtn">Change</button>
+              <button type="button" class="cancelBackBtn" (click)="activeModal.close(false)">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+</div>

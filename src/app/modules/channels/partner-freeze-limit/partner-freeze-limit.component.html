@@ -1,0 +1,180 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Partner Freeze Limit</h4>
+</div>
+<ng-container *ngIf="!isShow">
+    <form [formGroup]="formGroup" (ngSubmit)="searchPartnerFreezeLimit()">
+        <div class="row">
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input AutoFocus class="userCodeTextTransform" type="text" formControlName="userCode" placeholder="">
+                    <span class="pageFrmLbl">Partner Code </span>
+                    <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['userCode'].errors['required']">Partner Code
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <select name="searchStatus" formControlName="status" id="searchStatus" class="form-control form-select">
+                        <option value="">All</option>
+                        <option value="A">Active</option>
+                        <option value="D">Deactive</option>
+                    </select>
+                    <span class="pageFrmLbl">Status </span>
+                </div>
+            </div>
+
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp1" formControlName="fromDate" data-popper-placement="bottom-end"
+                        ngbDatepicker #d1="ngbDatepicker">
+                    <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d1.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['fromDate'].errors['required']">From Date
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker">
+                    <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d2.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['toDate'].errors['required']">To Date
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="buttonGroup">
+                    <button type="submit" [disabled]="isDisabled" class="viewBtn">Search </button>
+                    <a class="viewBtn" href="javascript:void(0)" (click)="isFreezeFormVisible()">Add to Freeze</a>
+                </div>
+            </div>
+        </div>
+    </form>
+<ng-container>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+
+</ng-container>
+<ng-container *ngIf="isShow">
+
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input AutoFocus class="userCodeTextTransform"  [disabled]="isSearch" type="text" [(ngModel)]="partnerCode" placeholder=""
+                    [ngClass]="{ 'border border-danger': isPartnerSearch && partnerCode=='' }">
+                <span class="pageFrmLbl">Partner Code <span class="requiredControl">*</span></span>
+                <div *ngIf="isPartnerSearch && partnerCode==''" class="invalid-feedback">
+                    <div id="usercode-error">Partner Code is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" *ngIf="!isSearch">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" (click)="searchPartnerDetails()">Search</button>
+            </div>
+        </div>
+    </div>
+    <form [formGroup]="formGroupSave" (ngSubmit)="savePartnerFreezeLimit()">
+        <div class="row" *ngIf="userSearchResult">
+            <div class="col-md-3 form-group">
+                <label>Partner Code</label>
+                <div>
+                    <span>{{userSearchResult?.userCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Partner Name</label>
+                <div>
+                    <span>{{userSearchResult?.userName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>State</label>
+                <div>
+                    <span>{{userSearchResult?.stateName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>District</label>
+                <div>
+                    <span>{{userSearchResult?.districtName}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="userSearchResult">
+            <div class="col-md-3 form-group">
+                <label>Status</label>
+                <div>
+                <span
+                    [ngStyle]="{'color': (userSearchResult?.statusName=='Active') ? 'green' : 'red'}">{{userSearchResult?.statusName}}</span>
+            </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Available Balance</label>
+                <div>
+                    <span>{{userSearchResult?.availBal}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <input AutoFocus type="text" (keypress)="numberOnly($event)" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submittedsave && fs['amount'].errors }">
+                    <span class="pageFrmLbl">Freeze Amount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && fs['amount'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['amount'].errors['required']">Freeze Amount
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="remarks" placeholder=""
+                        [ngClass]="{ 'border border-danger': submittedsave && fs['remarks'].errors }">
+                    <span class="pageFrmLbl">Remarks<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && fs['remarks'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['remarks'].errors['required']">Remarks
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="status" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && fs['status'].errors }" placeholder=""
+                        name="transmode">
+                        <option value="A">Active</option>
+                        <option value="D">Deactive</option>
+                    </select>
+                    <span class="pageFrmLbl">Status<span class="requiredControl">*</span> </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" *ngIf="isSubmitFreeze">Submit</button>
+                <button type="submit" class="cancelBackBtn" (click)="isFreezeFormVisible()">Back</button>
+            </div>
+        </div>
+    </form>
+</ng-container>

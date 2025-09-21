@@ -1,0 +1,133 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">IP AEPS</h4>
+</div>
+<ng-container *ngIf="!isOnboardingComplete" >
+    <form [formGroup]="onboardingForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control"  maxlength="10" formControlName="mobile"
+                        (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['mobile'].errors }" />
+                    <span class="pageFrmLbl">Enter Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['mobile'].errors['pattern']">Invalid Mobile</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" readonly maxlength="50" formControlName="email" 
+                        [ngClass]="{ 'border border-danger': submitted &&  f['email'].errors }" />
+                    <span class="pageFrmLbl">Enter Email<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['email'].errors['required']">Email
+                            is required</div>
+                        <div *ngIf="f['email'].errors['pattern']">Invalid Email</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" readonly maxlength="12" formControlName="aadhaar" 
+                        [ngClass]="{ 'border border-danger': submitted &&  f['aadhaar'].errors }" />
+                    <span class="pageFrmLbl">Enter Aadhar<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['aadhaar'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['aadhaar'].errors['required']">Aadhaar
+                            is required</div>
+                        <div *ngIf="f['aadhaar'].errors['pattern']">Invalid Aadhaar</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus appUppercase readonly  class="form-control" maxlength="10" formControlName="pan"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['pan'].errors }" />
+                    <span class="pageFrmLbl">Enter PAN<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['pan'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['pan'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['pan'].errors['pattern']">Invalid Pan</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" maxlength="20" formControlName="bankAccountNo"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['bankAccountNo'].errors }" />
+                    <span class="pageFrmLbl">Enter Bank Account Number<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['bankAccountNo'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['bankAccountNo'].errors['required']">Bank Account No
+                            is required</div>
+                        <div *ngIf="f['bankAccountNo'].errors['pattern']">Invalid Bank Account No</div>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus appUppercase class="form-control" maxlength="20" formControlName="bankIfsc"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['bankIfsc'].errors }" />
+                    <span class="pageFrmLbl">Enter Bank IFSC<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['bankIfsc'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['bankIfsc'].errors['required']">Bank Ifsc
+                            is required</div>
+                        <div *ngIf="f['bankIfsc'].errors['pattern']">Invalid Bank Ifsc</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <button class="viewBtn" href="javascript:void(0)" (click)="OnbardingKYCInitiate()">Onboarding</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ip-aeps-service *ngIf="isOnboardingComplete" [merchantDetails]="merchantDetails" ></ip-aeps-service>
+
+
+<ng-template #valOTP let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>Validate OTP</b></h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="valOTPForm">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>We've sent a One-Time Password (OTP) to the mobile number linked with your Aadhaar. Please enter it below to proceed.</label> 
+                    </div> 
+                </div>
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="otp" name="otp"
+                                [ngClass]="{ 'border border-danger': submitted &&  fso['otp'].errors }"
+                                (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+                            <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+                            <div *ngIf="submitted && fso['otp'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fso['otp'].errors['required']">OTP
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn" href="javascript:void(0)"
+                            (click)="validateOTP()">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-template>

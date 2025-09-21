@@ -1,0 +1,351 @@
+<form [formGroup]="formGroup" (ngSubmit)="search()">
+  <div class="row" style="margin-bottom: 20px">
+    <h4 class="pageStripTitle">Configuration - DMT Commission</h4>
+  </div>
+  <div class="row">
+    <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+      <div class="pageFormRow">
+        <input
+          type="text"
+          class="userCodeTextTransform"
+          formControlName="userCode"
+          placeholder=""
+        />
+        <span class="pageFrmLbl">Partner Code</span>
+      </div>
+    </div>
+    <!-- <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <select name="status" formControlName="limitType" class="form-control form-select">
+                    <option value="">Select</option>
+                    <option value="1">PgUtility</option>
+                    <option value="2">PgNonUtility</option>
+                    <option value="3">WalletToAccount</option>
+                </select>
+                <span class="pageFrmLbl">Limit Type</span>
+            </div>
+        </div> -->
+
+    <div class="row">
+      <div class="buttonGroup">
+        <button type="submit" class="viewBtn">Search</button>
+      </div>
+    </div>
+  </div>
+</form>
+<div class="row" *ngIf="rowData">
+  <app-ag-grid-view
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [components]="components"
+    [addNew]="true"
+    [addNewLabel]="'Add Commission'"
+    [IsExport]="true"
+    (openCreateNewModel)="openAddEditDialog()"
+  >
+  </app-ag-grid-view>
+</div>
+
+<!--Save Record-->
+<ng-template #addEditDialog let-c="close" let-d="dismiss">
+  <section id="print-section">
+    <div class="row">
+      <div class="modal-header border-0">
+        <h5 class="pageStripTitle">
+          {{ ef["id"].value > 0 ? "Update" : "Add" }} DMT Commissions
+        </h5>
+        <div class="corner-button">
+          <i class="fa fa-times" (click)="close()"></i>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <form [formGroup]="eformGroup">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  formControlName="partnerCode"
+                  maxlength="12"
+                  [ngClass]="{
+                    'border border-danger':
+                      submitted && ef['partnerCode'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >partnerCode <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['partnerCode'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['partnerCode'].errors['required']">
+                    partnerCode is required
+                  </div>
+                  <div *ngIf="ef['partnerCode'].errors['pattern']">
+                    partnerCode is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <select
+                  name="status"
+                  formControlName="chargeType"
+                  class="form-control form-select"
+                >
+                  <option value="F">Fixed</option>
+                  <option value="P">Percentage</option>
+                </select>
+                <span class="pageFrmLbl">Charge Type</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  (keypress)="numberOnly($event)"
+                  name="impsCharge"
+                  formControlName="impsCharge"
+                  [ngClass]="{
+                    'border border-danger': submitted && ef['impsCharge'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >IMPS Charge <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['impsCharge'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['impsCharge'].errors['required']">
+                    IMPS Charge is required
+                  </div>
+                  <div *ngIf="ef['impsCharge'].errors['pattern']">
+                    IMPS Charge is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  (keypress)="numberOnly($event)"
+                  name="neftCharge"
+                  formControlName="neftCharge"
+                  [ngClass]="{
+                    'border border-danger': submitted && ef['neftCharge'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >NEFT Charge <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['neftCharge'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['neftCharge'].errors['required']">
+                    NEFT Charge is required
+                  </div>
+                  <div *ngIf="ef['neftCharge'].errors['pattern']">
+                    NEFT Charge is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <select
+                  name="status"
+                  formControlName="marginType"
+                  class="form-control form-select"
+                >
+                  <option value="F">Fixed</option>
+                  <option value="P">Percentage</option>
+                </select>
+                <span class="pageFrmLbl">Margin Type</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  (keypress)="numberOnly($event)"
+                  name="dmtRetailerMargin"
+                  formControlName="dmtRetailerMargin"
+                  [ngClass]="{
+                    'border border-danger':
+                      submitted && ef['dmtRetailerMargin'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >DMT Retailer Margin <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['dmtRetailerMargin'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['dmtRetailerMargin'].errors['required']">
+                    DMT Retailer Margin is required
+                  </div>
+                  <div *ngIf="ef['dmtRetailerMargin'].errors['pattern']">
+                    DMT Retailer Margin is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  (keypress)="numberOnly($event)"
+                  name="distributorMargin"
+                  formControlName="distributorMargin"
+                  [ngClass]="{
+                    'border border-danger':
+                      submitted && ef['distributorMargin'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >Distributor Margin <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['distributorMargin'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['distributorMargin'].errors['required']">
+                    Distributor Margin is required
+                  </div>
+                  <div *ngIf="ef['distributorMargin'].errors['pattern']">
+                    Distributor Margin is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <input
+                  type="text"
+                  (keypress)="numberOnly($event)"
+                  name="superDistributorMargin"
+                  formControlName="superDistributorMargin"
+                  [ngClass]="{
+                    'border border-danger':
+                      submitted && ef['superDistributorMargin'].errors
+                  }"
+                  placeholder=""
+                />
+                <span class="pageFrmLbl"
+                  >Super Distributor Margin
+                  <span class="requiredControl">*</span>
+                </span>
+                <div
+                  *ngIf="submitted && ef['superDistributorMargin'].errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="ef['superDistributorMargin'].errors['required']">
+                    Super Distributor Margin is required
+                  </div>
+                  <div *ngIf="ef['superDistributorMargin'].errors['pattern']">
+                    Super Distributor Margin is invalid
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="pageFormRow">
+                <select
+                  name="status"
+                  formControlName="isActive"
+                  class="form-control form-select"
+                >
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+                <span class="pageFrmLbl">Status</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <div class="modal-footer">
+    <div class="row">
+      <div class="buttonGroup">
+        <a
+          class="viewBtn"
+          href="javascript:void(0)"
+          (click)="saveUpdateCommission()"
+          >{{
+            ef["id"].value > 0 ? "Update Commission" : " Save Commission"
+          }}</a
+        >
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<div class="row" style="margin-top: 20px">
+  <div class="row" style="margin-top: 20px">
+    <div class="col-sm-12">
+      <h4 class="pageStripTitle">Upload & Download dmt commission excel</h4>
+    </div>
+  </div>
+  <div class="row m-4">
+    <div class="row m-3">
+      <div class="col-sm-6" style="margin-top: 10px">
+        <!-- <a (click)="download()" class="viewBtn">download sample excel file</a> -->
+      </div>
+      <div class="col-sm-6" style="margin-top: 10px">
+        <div class="buttonGroup">
+          <button type="submit" (click)="downloadSemplefile()" class="viewBtn">
+            Download sample excel file
+          </button>
+        </div>
+       
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="pageFormRow">
+        <input
+          #fileInput
+          type="file"
+          class="form-control"
+          (change)="handleFileInput($event)"
+          accept=".csv"
+        />
+        <span class="pageFrmLbl"
+          >Upload File <span class="requiredControl">*</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="col-sm-6">
+      <div class="pageFormRow">
+        <div class="buttonGroup">
+          <button type="submit" (click)="upload()" class="viewBtn">
+            Upload
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

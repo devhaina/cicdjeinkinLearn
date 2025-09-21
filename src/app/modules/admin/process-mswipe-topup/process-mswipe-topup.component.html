@@ -1,0 +1,136 @@
+<form [formGroup]="formGroup" (ngSubmit)="searchTransaction()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">Payment Gateway Transactions</h4>
+    </div>
+    <div class="row">
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="transactionId" placeholder="">
+                <span class="pageFrmLbl">Transaction Id</span>
+                <div *ngIf="submitted && f['transactionId'].errors" class="invalid-feedback">
+                    Transaction Id is invalid
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="row">
+                <div class="buttonGroup">
+                    <button type="submit" class="viewBtn">Search </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="row" *ngIf="txnData">
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Topup Id</label>
+            <div>
+                <span>{{txnData?.topupId}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Code</label>
+            <div>
+                <span>{{txnData?.userCode}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Name</label>
+            <div>
+                <span>{{txnData?.userName}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Transaction Id</label>
+            <div>
+                <span>{{txnData?.transactionId}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Order Id</label>
+            <div>
+                <span>{{txnData?.orderId}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Razorpay Txn Status</label>
+            <div>
+                <span>{{txnData?.razorpayTxnStatus}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Card Type</label>
+            <div>
+                <span>{{txnData?.card?.issuer}}/{{txnData?.card?.type}}/{{txnData?.card?.entity}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Network</label>
+            <div>
+                <span>{{txnData?.card?.network}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Card Number</label>
+            <div>
+                <span>{{txnData?.card?.last4}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Amount</label>
+            <div>
+                <span>INR{{txnData?.amount}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Topup Type</label>
+            <div>
+                <span>{{txnData?.topupTypeName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>CreatedOn</label>
+            <div>
+                <span>{{txnData?.createdOn}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>ContactNo</label>
+            <div>
+                <span>{{txnData?.contactNo}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Status</label>
+            <div>
+                <span>{{txnData?.statusName}}</span>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="row" *ngIf="txnData?.captured">
+        <div class="col-md-4 form-group"></div>
+        <div class="col-md-4 form-group">
+            <div class="buttonGroup">
+                <button type="button" class="viewBtn" (click)="processTopup()">Process Topup </button>
+            </div>
+        </div>
+       
+    </div>
+
+</div>

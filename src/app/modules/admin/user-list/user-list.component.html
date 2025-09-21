@@ -1,0 +1,166 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">User Master</h4>
+</div>
+<ng-container *ngIf="!isShow">
+    <form [formGroup]="formGroup" (ngSubmit)="searchUserList()">
+        <div class="row">
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <select AutoFocus name="userType" formControlName="userType" class="form-control form-select">
+                        <option value="0">BackEnd User</option>
+                        <option value="1">Super Distributor</option>
+                        <option value="2">Distributor</option>
+                        <option value="3">Retailer</option>
+                         <option value="7">DMT Retailer</option>
+                    </select>
+                    <span class="pageFrmLbl">User Type<span class="requiredControl">*</span> </span>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="userCode" placeholder="">
+                    <span class="pageFrmLbl">Partner Code </span>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <select name="status" formControlName="status" class="form-control form-select">
+                        <option value="">All</option>
+                        <option *ngFor="let st of statusList" [value]="st.status">{{st.statusName}}
+                        </option>
+                    </select>
+                    <span class="pageFrmLbl">Status </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+                <a class="viewBtn" href="javascript:void(0)" (click)="showDetailsForm()">Add User</a>
+            </div>
+        </div>
+    </form>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+<ng-container *ngIf="isShow">
+    <form [formGroup]="formGroupSave" (ngSubmit)="saveUserList()">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <select name="groupName" formControlName="groupName" class="form-control form-select">
+                        <option value="">Select Group</option>
+                        <option value="ADMGRP">Admin Group</option>
+                        <option value="OPSGRP">Operation Group</option>
+                        <option value="CCAREGRP">Customer Care Group</option>
+                        <option value="DOSGRP">DMT Payout Group</option>
+                    </select>
+                    <span class="pageFrmLbl">Group Name<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedSave && fs['groupName'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['groupName'].errors['required']">Group
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div>
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="userCode" class="userCodeTextTransform">
+                        <span class="pageFrmLbl">UserCode<span class="requiredControl">*</span> </span>
+                        <div *ngIf="submittedSave && fs['userCode'].errors" class="invalid-feedback">
+                            <div *ngIf="fs['userCode'].errors['required']">UserCode
+                                is required</div>
+                                <div *ngIf="fs['userCode'].errors['minlength']">Minimum Length is 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div>
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="userName" placeholder="">
+                        <span class="pageFrmLbl">UserName<span class="requiredControl">*</span> </span>
+                        <div *ngIf="submittedSave && fs['userName'].errors" class="invalid-feedback">
+                            <div *ngIf="fs['userName'].errors['required']">UserName
+                                is required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div>
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="email" placeholder="">
+                        <span class="pageFrmLbl">Email<span class="requiredControl">*</span> </span>
+                        <div *ngIf="submittedSave && fs['email'].errors" class="invalid-feedback">
+                            <div *ngIf="fs['email'].errors['required']">Email
+                                is required</div>
+                                <div *ngIf="fs['email'].errors['pattern']">Invalid Email</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div>
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="mobile" maxlength="10" (keypress)="numberOnly($event)">
+                        <span class="pageFrmLbl">Mobile<span class="requiredControl">*</span> </span>
+                        <div *ngIf="submittedSave && fs['mobile'].errors" class="invalid-feedback">
+                            <div *ngIf="fs['mobile'].errors['required']">Mobile
+                                is required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <select name="status" formControlName="status" class="form-control form-select">
+                        <option value="">Select Status</option>
+                        <option *ngFor="let st of statusList" [value]="st.status">{{st.statusName}}
+                        </option>
+                    </select>
+                    <span class="pageFrmLbl">Status<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedSave && fs['status'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['status'].errors['required']">Status
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div>
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="reason" placeholder="">
+                        <span class="pageFrmLbl">Reason</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <select name="isMobileApp" formControlName="isMobileApp" class="form-control form-select">
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                    <span class="pageFrmLbl">Mobile App Enable<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedSave && fs['isMobileApp'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['isMobileApp'].errors['required']">Select Mobile App
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" (click)="showDetailsForm()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>

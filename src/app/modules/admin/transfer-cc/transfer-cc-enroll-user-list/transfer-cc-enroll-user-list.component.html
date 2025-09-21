@@ -1,0 +1,185 @@
+<form [formGroup]="formGroup" (ngSubmit)="search()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">Transfer CC - Enroll Users</h4>
+    </div>
+    <div class="row">
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="searchText" placeholder="">
+                <span class="pageFrmLbl">Search Text</span>
+                <div *ngIf="submitted && f['searchText'].errors" class="invalid-feedback">
+                    <div *ngIf="f['searchText'].errors['pattern']">SearchText
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input type="text" class="userCodeTextTransform" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <select name="status" formControlName="status" class="form-control form-select">
+                    <option value="">All</option>
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                </select>
+                <span class="pageFrmLbl">Status</span>
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp1" formControlName="fromDate" [readonly]="true"
+                    data-popper-placement="bottom-end" ngbDatepicker #d1="ngbDatepicker">
+                <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d1.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                    <div *ngIf="f['fromDate'].errors['required']">From Date
+                        is required</div>
+                    <div *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker"
+                    [readonly]="true">
+                <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                    <div *ngIf="f['toDate'].errors['required']">To Date
+                        is required</div>
+                    <div *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+
+            </div>
+        </div>
+
+
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+    </app-ag-grid-view>
+</div>
+
+<!--Update Enroll-->
+<ng-template #enrollDialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Update</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="eformGroup">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" AutoFocus class="form-control" maxlength="10"
+                                    formControlName="mobileNumber" (keypress)="numberOnly($event)"
+                                    [ngClass]="{ 'border border-danger': submitted &&  ef['mobileNumber'].errors }" />
+                                <span class="pageFrmLbl">Mobile<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && ef['mobileNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="ef['mobileNumber'].errors['required']">Mobile
+                                        is required</div>
+                                    <div *ngIf="ef['mobileNumber'].errors['pattern']">Invalid Mobile</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" class="form-control" maxlength="20" formControlName="name"
+                                    [ngClass]="{ 'border border-danger': submitted &&  ef['name'].errors }" />
+                                <span class="pageFrmLbl">Name<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && ef['name'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="ef['name'].errors['required']">Name
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" (keypress)="numberOnly($event)" name="cCMaxLimit"
+                                    formControlName="cCMaxLimit"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['cCMaxLimit'].errors }"
+                                    placeholder="">
+                                <span class="pageFrmLbl">CCMaxLimit <span class="requiredControl">*</span> </span>
+                                <div *ngIf="submitted && ef['cCMaxLimit'].errors" class="invalid-feedback">
+                                    <div *ngIf="ef['cCMaxLimit'].errors['required']">cCMaxLimit
+                                        is required</div>
+                                    <div *ngIf="ef['cCMaxLimit'].errors['pattern']">cCMaxLimit
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" (keypress)="numberOnly($event)" name="transferMaxLimit"
+                                    formControlName="transferMaxLimit"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['transferMaxLimit'].errors }"
+                                    placeholder="">
+                                <span class="pageFrmLbl">TransferMaxLimit <span class="requiredControl">*</span> </span>
+                                <div *ngIf="submitted && ef['transferMaxLimit'].errors" class="invalid-feedback">
+                                    <div *ngIf="ef['transferMaxLimit'].errors['required']">TransferMaxLimit
+                                        is required</div>
+                                    <div *ngIf="ef['transferMaxLimit'].errors['pattern']">TransferMaxLimit
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="aadharNumber" maxlength="12"
+                                    [ngClass]="{ 'border border-danger': submitted && ef['aadharNumber'].errors }">
+                                <span class="pageFrmLbl">Aadhaar No.</span>
+                                <div class="invalid-feedback">
+                                    <div id="usercode-error"
+                                        *ngIf="submitted && ef['aadharNumber'].errors && ef['aadharNumber'].errors['required']">
+                                        aadhar
+                                        is required</div>
+                                    <div id="usercode-error" *ngIf="validAadhar == 'InValid'">Aadhaar
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="update()">Update</a>
+            </div>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,109 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Wallet To Account (Approved List)</h4>
+</div>
+<ng-container *ngIf="isShow">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search by accountNumber or bankName"
+                class="form-control mb-2" />
+        </div>
+    </div>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData | filterList:searchText:['accountNumber','bankName']" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+<ng-container *ngIf="!isShow">
+    <form [formGroup]="formGroup" (ngSubmit)="confirmSubmit()">
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Partner Code</label>
+                <div>
+                    <span>{{accountDetails?.userCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Partner Name</label>
+                <div>
+                    <span>{{accountDetails?.userName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Avail Balance</label>
+                <div>
+                    <span style="font-weight: bold;color: green;">{{walletBalance}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Bank Name</label>
+                <div>
+                    <span>{{accountDetails?.bankName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Name On Account</label>
+                <div>
+                    <span>{{accountDetails?.accountVerifiedName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Account Number</label>
+                <div>
+                    <span>{{accountDetails?.accountNumber}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>IFSC</label>
+                <div>
+                    <span>{{accountDetails?.ifscCode}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <select formControlName="transferMode" (change)="getServiceSetupChargeComm()"
+                        class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && f['transferMode'].errors }">
+                        <option value="IMPS">IMPS</option>
+                        <option value="NEFT">NEFT</option>
+                    </select>
+                    <span class="pageFrmLbl">Transfer Mode<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['transferMode'].errors" class="invalid-feedback">
+                        <div *ngIf="f['transferMode'].errors['required']">Transfer Mode is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="transferAmount" (keypress)="numberOnly($event)"
+                        (keyup)="numberToWords($event)" (change)="getServiceSetupChargeComm()"
+                        [ngClass]="{ 'border border-danger': submitted && f['transferAmount'].errors }">
+                    <span class="pageFrmLbl">Transfer Amount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['transferAmount'].errors" class="invalid-feedback">
+                        <div *ngIf="f['transferAmount'].errors['required']">Transfer Amount is required</div>
+                        <div *ngIf="f['transferAmount'].errors['pattern']">Transfer Amount is invalid</div>
+                    </div>
+                    <span style="color:blue;" *ngIf="amountInWords !== ''">{{amountInWords | titlecase}} Only</span>
+                    <span *ngIf="chargeAmt !== ''" style="float: right;">Charge:
+                        <span style="color: red;font-weight: bold;">{{chargeAmt}}</span>
+                    </span>
+                </div>
+            </div>
+            <!-- <div class="col-md-3 form-group">
+                <label>Charge</label>
+                <div>
+                    <span *ngIf="chargeAmt !== ''">{{chargeAmt}}</span>
+                </div>
+            </div> -->
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" [disabled]="isDisabled" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>

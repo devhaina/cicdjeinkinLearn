@@ -1,0 +1,10 @@
+.img {
+    display: inline;
+}
+
+.textLeft {
+    text-align: left;
+    color: red !important;
+    padding-left: 0;
+    padding-right: 0;
+}

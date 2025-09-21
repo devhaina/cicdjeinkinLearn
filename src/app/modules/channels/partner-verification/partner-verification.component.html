@@ -1,0 +1,296 @@
+<div class="row" style="margin-bottom: 20px">
+  <h4 class="pageStripTitle">Partner Verification</h4>
+</div>
+<ng-container *ngIf="!isShowDetail">
+  <form [formGroup]="searchFormGroup" (ngSubmit)="search()">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="pageFormRow">
+          <select
+            type="text"
+            class="form-control form-select"
+            formControlName="usertype"
+            placeholder=""
+            [ngClass]="{
+              'border border-danger': submitted && f['usertype'].errors
+            }"
+          >
+            <option value="">Select User Type</option>
+            <option value="1">Super Distributer</option>
+            <option value="2">Distributer</option>
+            <option value="3">Retailer</option>
+            <option value="7">DMT Retailer</option>
+          </select>
+          <span class="pageFrmLbl"
+            >User Type<span class="requiredControl">*</span></span
+          >
+          <div
+            *ngIf="submitted && f['usertype'].errors"
+            class="invalid-feedback"
+          >
+            <div id="usercode-error" *ngIf="f['usertype'].errors['required']">
+              User Type is required
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="pageFormRow">
+          <input
+            type="text"
+            class="userCodeTextTransform"
+            name="partnerCode"
+            formControlName="partnerCode"
+            placeholder=""
+          />
+          <span class="pageFrmLbl">Partner Code</span>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="pageFormRow">
+          <select
+            type="text"
+            formControlName="status"
+            class="form-control form-select"
+            [ngClass]="{
+              'border border-danger': submitted && f['status'].errors
+            }"
+            placeholder=""
+            name="transmode"
+          >
+            <option value="">All</option>
+            <option value="P">Pending</option>
+            <option value="A">Approved</option>
+            <option value="X">Rejected</option>
+            <option value="Z">Draft</option>
+          </select>
+          <span class="pageFrmLbl"
+            >Status<span class="requiredControl">*</span>
+          </span>
+          <div *ngIf="submitted && f['status'].errors" class="invalid-feedback">
+            <div *ngIf="f['status'].errors['required']">Status is required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="buttonGroup">
+          <button type="submit" class="viewBtn">Search</button>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="row" *ngIf="rowData">
+    <app-ag-grid-view
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      [components]="components"
+      [pagesize]="25"
+    >
+    </app-ag-grid-view>
+  </div>
+  <br />
+</ng-container>
+<ng-container *ngIf="isShowDetail">
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>Partner Code</label>
+      <div>
+        <span>{{ partnerDetails?.userCode }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Partner Name</label>
+      <div>
+        <span>{{ partnerDetails?.userName }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Parent Code</label>
+      <div>
+        <span>{{ partnerDetails?.pUserCode }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Parent Name</label>
+      <div>
+        <span>{{ partnerDetails?.pUserName }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>Father Name</label>
+      <div>
+        <span>{{ partnerDetails?.fatherName }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Mobile</label>
+      <div>
+        <span>{{ partnerDetails?.mobile }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Email</label>
+      <div>
+        <span>{{ partnerDetails?.email }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>DOB</label>
+      <div>
+        <span>{{ partnerDetails?.dateOfBirth | date : "dd/MM/yyyy" }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>PAN</label>
+      <div>
+        <span>{{ partnerDetails?.panCard | uppercase }}</span>
+        &nbsp;<a class="pan" (click)="verifyPAN()">Verify PAN&nbsp;</a>
+      </div>
+      <span
+        style="font-size: 12px"
+        style="color: red"
+        *ngIf="panVerified != ''"
+        >{{ panVerified }}</span
+      >
+    </div>
+    <div class="col-md-3 form-group">
+      <label>AADHAAR</label>
+      <div>
+        <span>{{ partnerDetails?.aadharNo }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>Shop Name</label>
+      <div>
+        <span>{{ partnerDetails?.compName }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Shop Address</label>
+      <div>
+        <span
+          >{{ partnerDetails?.compAddr1 }} {{ partnerDetails?.compAddr2 }},
+          {{ partnerDetails?.compCity }}
+        </span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Shop District</label>
+      <div>{{ partnerDetails?.compDistName }}</div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Shop State</label>
+      <div>{{ partnerDetails?.compStateName }}</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>Shop Pincode</label>
+      <div>{{ partnerDetails?.compPinCode }}</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3 form-group">
+      <label>Residence Address</label>
+      <div>
+        <span
+          >{{ partnerDetails?.resiAddr1 }} {{ partnerDetails?.resiAddr2 }},
+          {{ partnerDetails?.resiCity }}
+        </span>
+      </div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Residence District</label>
+      <div>{{ partnerDetails?.resiDistName }}</div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Residence State</label>
+      <div>{{ partnerDetails?.resiStateName }}</div>
+    </div>
+    <div class="col-md-3 form-group">
+      <label>Residence Pincode</label>
+      <div>{{ partnerDetails?.resiPincode }}</div>
+    </div>
+  </div>
+  <div class="row" style="margin-bottom: 20px">
+    <div class="col-md-6"></div>
+    <div class="col-md-6" style="padding-left: 227px">
+      <div class="buttonGroup">
+        <a
+          href="javascript:void(0)"
+          class="viewBtn"
+          (click)="viewDocuments()"
+          style="float: right"
+          >View Documents</a
+        >
+        <a
+          href="javascript:void(0)"
+          class="viewBtn"
+          (click)="EKYCStatus()"
+          style="float: right"
+          >EKYC Status</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="pageFormRow">
+        <select
+          type="text"
+          name="status"
+          [(ngModel)]="status"
+          class="form-control form-select"
+          [ngClass]="{ 'border border-danger': submitted }"
+          placeholder=""
+          name="transmode"
+        >
+          <option value="P">Pending</option>
+          <option value="A">Approved</option>
+          <option value="X">Rejected</option>
+          <option value="Z">Draft</option>
+        </select>
+        <span class="pageFrmLbl"
+          >Status<span class="requiredControl">*</span>
+        </span>
+        <div *ngIf="submitted && status == ''" class="invalid-feedback">
+          <div>Status is required</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="pageFormRow">
+        <textarea
+          AutoFocus
+          type="text"
+          name="remarks"
+          maxlength="100"
+          [(ngModel)]="reason"
+          placeholder=""
+          style="height: 75px"
+        ></textarea>
+        <span class="pageFrmLbl">Reason </span>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="buttonGroup">
+        <a href="javascript:void(0)" class="viewBtn" (click)="verifyPartner()"
+          >Submit</a
+        >
+        <a href="javascript:void(0)" class="cancelBackBtn" (click)="back()"
+          >Back</a
+        >
+      </div>
+    </div>
+  </div>
+</ng-container>

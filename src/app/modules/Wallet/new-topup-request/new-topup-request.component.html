@@ -1,0 +1,247 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">New Topup Request</h4>
+</div>
+<ng-container *ngIf="!isShowSearchOption">
+    <form [formGroup]="formGroup" (ngSubmit)="newTopUpRequest()">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="companyAccount" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && f['companyAccount'].errors }" placeholder=""
+                        name="account" (change)="getBeneAccountDetails($event)">
+                        <option value="-1" selected>Select Company Account</option>
+                        <option *ngFor="let acc of companyAcc" [value]="acc.bankId">{{acc.bankName}} {{acc.accNo}}
+                        </option>
+                    </select>
+                    <span class="pageFrmLbl">Company A/c<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['companyAccount'].value == '-1'" class="invalid-feedback">
+                        <div >Company Account
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="beneBankDetails?.length>0">
+            <div class="col-md-4 form-group">
+                <label>Bank Name</label>
+                <div>
+                    <span>{{beneBankDetails[0].bankName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Account Name/Account No.</label>
+                <div>
+                    <span>{{beneBankDetails[0].accName}}/{{beneBankDetails[0].accNo}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Branch/IFSC</label>
+                <div>
+                    <span>{{beneBankDetails[0].branch}}/{{beneBankDetails[0].ifscCode}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <!-- <select name="companyAccount" formControlName="depositorBank"
+                        [ngClass]="{ 'border border-danger': submitted && f['depositorBank'].errors }" id="acc"
+                        class="form-control form-select">
+                        <option value="-1"> Select Depositor Bank</option>
+                        <option *ngFor="let acc of depositorBank" [value]="acc.bankName">{{acc.bankName}} {{acc.accNo}}
+                        </option>
+                    </select> -->
+                    <ng-select bindLabel="bankName" formControlName="depositorBank"
+                    [ngClass]="{ 'border border-danger': submitted && f['depositorBank'].value == '' }">
+
+                    <ng-option aria-selected="true" value="">Select Bank...</ng-option>
+                    <ng-option *ngFor="let bnk of depositorBank"
+                        [value]="bnk.bankName">{{bnk.bankName}} {{bnk.accNo}}</ng-option>
+                </ng-select>
+                    <span class="pageFrmLbl">Depositor Bank<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['depositorBank'].value == '-1'" class="invalid-feedback">
+                        <div >Depositor Bank
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" name="branchcode" formControlName="branchCode"
+                        [ngClass]="{ 'border border-danger': submitted && f['branchCode'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Branch Code <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['branchCode'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['branchCode'].errors['required']">Branch Code
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="depositeDate"
+                        [ngClass]="{ 'border border-danger': submitted && f['depositeDate'].errors }" ngbDatepicker
+                        #d2="ngbDatepicker" [readonly]="true">
+                    <span class="pageFrmLbl">Deposite Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d2.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['depositeDate'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['depositeDate'].errors['required']">Deposite Date
+                            is required</div>
+                        <div  *ngIf="f['depositeDate'].errors['ngbDate']['invalid']">Deposite Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="transactionMode" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && f['transactionMode'].errors }" placeholder=""
+                        name="transmode" (change)="changeTransactionMode($event)">
+                        <option value="-1">Select Transaction Mode</option>
+                        <option value="1">Cash</option>
+                        <option value="2">Online Transfer</option>
+                        <option value="3">Cheque</option>
+                        <option value="4">Challan</option>
+                        <option value="5">Cash CDM</option>
+                    </select>
+                    <span class="pageFrmLbl">Transaction Mode<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['transactionMode'].value == '-1'" class="invalid-feedback">
+                        <div >Transaction Mode
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" name="amount" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submitted && f['amount'].errors }" placeholder=""
+                        (keyup)="numberToWords($event)">
+                    <span class="pageFrmLbl">Amount <span class="requiredControl">*</span> </span>
+                    <span style="color:blue;" *ngIf="amountInWords !== ''">{{amountInWords | titlecase}} <span
+                            *ngIf="f['amount'].value !=0">Only</span></span>
+                    <div *ngIf="submitted && f['amount'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['amount'].errors['required']">Amount
+                            is required</div>
+                            <div  *ngIf="f['amount'].errors['pattern']">Amount
+                                is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" name="transactionRef" (keypress)="numberOnly($event)" formControlName="transactionRef"
+                        [ngClass]="{ 'border border-danger': submitted && f['transactionRef'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Transaction Reference <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['transactionRef'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['transactionRef'].errors['required']">Transaction Reference
+                            is required</div>
+                            <div  *ngIf="f['transactionRef'].errors['pattern']">Transaction Reference
+                                is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" name="remarks" formControlName="remarks"
+                        [ngClass]="{ 'border border-danger': submitted && f['remarks'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Remarks <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['remarks'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['remarks'].errors['required']">Remarks
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="file" formControlName="receipt" class="form-control" (change)="handleFileInput($event)"
+                        [ngClass]="{ 'border border-danger': submitted && f['receipt'].errors }" />
+                    <span class="pageFrmLbl">Upload Receipt <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['receipt'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['receipt'].errors['required']">File
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Submit</button>
+                <a class="viewBtn" (click)="viewHistory()">View History</a>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-container *ngIf="isShowSearchOption">
+    <form [formGroup]="historyFormGroup" (ngSubmit)="search()">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="fromDate"
+                        [ngClass]="{ 'border border-danger': submitted1 && _f['fromDate'].errors }" ngbDatepicker
+                        #d3="ngbDatepicker" [readonly]="true">
+                    <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d3.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted1 && _f['fromDate'].errors" class="invalid-feedback">
+                        <div  *ngIf="_f['fromDate'].errors['required']">From Date
+                            is required</div>
+                        <div  *ngIf="_f['fromDate'].errors['ngbDate']['invalid']">From Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="toDate"
+                        [ngClass]="{ 'border border-danger': submitted1 && _f['toDate'].errors }" ngbDatepicker
+                        #d4="ngbDatepicker" [readonly]="true">
+                    <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d4.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted1 && _f['toDate'].errors" class="invalid-feedback">
+                        <div  *ngIf="_f['toDate'].errors['required']">To Date
+                            is required</div>
+                        <div  *ngIf="_f['toDate'].errors['ngbDate']['invalid']">To Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="status" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted1 && _f['status'].errors }" placeholder=""
+                        name="transmode">
+                        <option value="P">Pending</option>
+                        <option value="A">Approved</option>
+                        <option value="X">Rejected</option>
+                    </select>
+                    <span class="pageFrmLbl">Status<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted1 && _f['status'].value == '-1'" class="invalid-feedback">
+                        <div >Status
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="buttonGroup">
+                    <button type="submit" class="viewBtn">Search</button>
+                    <a class="cancelBackBtn" (click)="viewHistory()">Back</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<div class="row" *ngIf="rowData && isShowSearchOption">
+
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs">
+    </app-ag-grid-view>
+</div>

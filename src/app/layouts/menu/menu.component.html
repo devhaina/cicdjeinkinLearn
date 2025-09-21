@@ -1,0 +1,94 @@
+<div class="wraper">
+    <header>
+        <div class="pageHeader" [class.active] = 'isMenuActive == true'>
+            <span class="menuOpen" (click)="menuToggle()">
+                <img src="assets/images/leftArrow.png" alt="logo" />
+            </span>
+            <div class="pageHeaderData helpsec">
+                <!-- <div class="col-sm-2" class="pageTitle">
+                        </div> -->
+                        <div class="col-sm-2" class="pageTitle">
+                            <p>Need Help:</p>
+                        </div>
+                        <div class="col-sm-4" >
+                            <ul>
+                                <li><b>Call: </b><a href="javascript:void(0)">+91 9773796128</a><b style="margin-left: 25px;">Landline: </b><a href="javascript:void(0)">+91 124 428 9608</a> </li>
+                                <li><b>Email: </b><a href="javascript:void(0)">operation@digiseva.co.in </a>, <a href="javascript:void(0)">info@digiseva.co.in</a> </li>
+                            </ul>
+                        </div>
+
+                <div class="pageFilter">
+                    <div class="pageFilterSearch">
+                        <span  *ngIf="(userType == 1 || userType == 2 || userType == 3|| userType == 7) && this.currentUser.userId!==33">
+                            Wallet Balance: &#8377; {{walletBalance}}  
+                           &nbsp; <i class="fa fa-refresh" aria-hidden="true" (click)="getWalletBalance()" style="cursor: pointer;"></i>
+                        </span>
+                    </div>
+                    <div class="notiifcation">
+                        <!-- <img src="assets/images/notificationIcon.png" alt="logo" /> -->
+                    </div>
+                    <div class="userProfileBox"  (click)="isProfileOpen()">
+                        <div class="userProfilePic">
+                            <img src="assets/images/userProfilePic.png" alt="logo" />
+                        </div>
+                        <div class="userProfileName">{{currentUser.userCode }} [{{currentUser.userName}}] </div>
+                        <div class="userProfileCaret" style="cursor: pointer;">
+                            <img src="assets/images/caretSmallIcon.png" alt="logo" (click)="isProfileOpen()"/>
+                        </div>
+                    </div>
+                    <div class="profileDropdown" *ngIf="isProfileCaret">
+                        <ul>
+                            <li><a href="javascript:void(0)" routerLink="/user/user-profile">Profile</a></li>
+                            <li><a href="javascript:void(0)" (click)="changePassword()">Change Password </a> </li>
+                            <li><a href="javascript:void(0)" (click)="logout()">Logout </a> </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+    <aside class="leftMenu"  [class.active] = 'isMenuActive == true'>
+        <div class="logoBox">
+            <img *ngIf="currentUser.userId!==33 && currentUser.userId!==24 && currentUser.userId!==20982 && currentUser.userId!==29" src="assets/images/complogo.png" alt="logo" routerLink="/home" />
+            <img *ngIf="currentUser.userId===33 || currentUser.userId===24 || currentUser.userId===20982 || currentUser.userId===29" src="assets/images/complogo.png" alt="logo" routerLink="/service/bbps" />
+        </div>
+        <div class="leftMenuData">
+            <ul>
+                <li *ngIf="currentUser.userId!==33 && currentUser.userId!==24 && currentUser.userId!==20982 && currentUser.userId!==29"><a href="javascript:void(0)" routerLink="/home">
+                    <span class="menuIcon menuChanelIcon"></span>
+                    <span class="menuTxt">HOME </span>
+                </a></li>
+                <li *ngFor="let parent of parentMenu">
+                    <a href="javascript:void(0)">
+                        <span class="menuIcon menuChanelIcon"></span>
+                        <span class="menuTxt">{{parent.menuName}} </span>
+                    </a>
+                    <ul>
+                        <li *ngFor="let child of getChildList(parent.menuId)">
+                            <ng-container *ngIf="child.isPopup == true">
+                                <a [target]="child.isPopup == true ? '_blank' : ''" [href]="child.isPopup == true ? child.targeturl : 'javascript:void(0)'" (click)="clickmenu(child.menuName)">{{child.menuName}} </a>
+                            </ng-container>
+                            <ng-container *ngIf="child.isPopup == false">
+                                <a [routerLink]="child.menuName == 'My Agreement' ? '/home' : child.targeturl" href="javascript:void(0)" (click)="clickmenu(child.menuName)">{{child.menuName}} </a>
+                            </ng-container>
+                        </li>
+
+                    </ul>
+                </li>
+                <li *ngIf="showBharatConnect">
+                    <a [routerLink]="'/service/bharat-connect'">
+                        <span class="menuTxt"><img style="width: 35px; height: 35px;" src="assets/images/Bmnemonic_PNG.png" alt="logo"/>Pay Bills</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="upgrateBox">
+                <img src="assets/images/upgratePic.png" alt="logo" />
+            </div>
+
+        </div>
+
+    </aside>
+</div>

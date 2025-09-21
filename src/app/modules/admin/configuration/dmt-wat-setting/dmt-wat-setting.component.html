@@ -1,0 +1,38 @@
+<div class="row" style="margin-bottom: 20px">
+  <h4 class="pageStripTitle">DMT WAT SETTING</h4>
+</div>
+<form [formGroup]="formGroup" (ngSubmit)="saveUpdateDMTSetting()">
+  <div class="row m-5">
+    <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+      <div
+        class="form-check m-3"
+        *ngFor="
+          let item of serviceList | filterList : 'WALLETTOAC' : ['agencyGroup'] 
+        "
+      >
+        <input
+          class="form-check-input"
+          type="radio"
+          formControlName="paymentMethod"
+          id="item.serviceId"
+          [value]="item.serviceId"
+        />
+        <label class="form-check-label" for="{{ item.serviceId }}">
+          {{ item.displayName }}
+        </label>
+      </div>
+      <div *ngIf="submitted && fg['paymentMethod'].errors" class="invalid-feedback">
+        <div *ngIf="fg['paymentMethod'].errors['required']">
+          minLimit is required
+        </div>
+        <div *ngIf="fg['paymentMethod'].errors['pattern']">Payment  method invalid</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row m-5">
+    <div class="buttonGroup">
+      <button type="submit" class="viewBtn">Submit</button>
+    </div>
+  </div>
+</form>

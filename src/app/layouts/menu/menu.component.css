@@ -1,0 +1,15 @@
+.helpsec ul li {
+    list-style: none;
+    font-size: 12px;
+    padding:4px;
+    font-weight: bold;
+}
+
+.helpsec ul li a{
+    font-weight: bold;
+    text-decoration: none;
+}
+.leftMenu {
+    position: fixed;
+    height: 100vh;
+}

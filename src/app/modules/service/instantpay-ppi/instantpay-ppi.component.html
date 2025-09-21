@@ -1,0 +1,430 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Money Transfer 3</h4>
+</div>
+<ng-container *ngIf="!isAddSender && !isKycRequired && senderDetail.length == 0">
+    <form [formGroup]="searchSenderForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" AutoFocus class="form-control" maxlength="10" formControlName="mobile"
+                        (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['mobile'].errors }" />
+                    <span class="pageFrmLbl">Sender Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['mobile'].errors['pattern']">Invalid Mobile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <button class="viewBtn" href="javascript:void(0)" (click)="searchSender()">Search</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+<ng-container *ngIf="senderDetail.length>0">
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Sender Mobile</label>
+            <div>
+                <span>{{senderDetail[0]?.mobileNumber}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Sender Name</label>
+            <div>
+                <span>{{senderDetail[0]?.firstName}} {{senderDetail[0]?.lastName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Available Limit</label>
+            <div>
+                <span>{{senderDetail[0]?.limitAvailable}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <app-ag-grid-view [rowData]="beneficiaryList" [columnDefs]="columnDefs" [components]="components"
+            [addNew]="true" (openCreateNewModel)="OpenModel()">
+        </app-ag-grid-view>
+    </div>
+    <br>
+    <div class="row">
+        <div class="buttonGroup">
+            <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+        </div>
+    </div>
+</ng-container>
+<ng-container *ngIf="isAddSender">
+    <form [formGroup]="addSenderForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Mobile No</label>
+                <div>
+                    <span>{{fs['mobile'].value}}</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="aadhaarNumber" AutoFocus maxlength="12"
+                    (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  fs['aadhaarNumber'].errors }">
+                    <span class="pageFrmLbl">Aadhaar Number<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && fs['aadhaarNumber'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['aadhaarNumber'].errors['required']">Aadhaar Number
+                            is required</div>
+                        <div id="usercode-error" *ngIf="fs['aadhaarNumber'].errors['pattern']">Aadhaar Number
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="pancard" AutoFocus maxlength="10"
+                        [ngClass]="{ 'border border-danger': submitted &&  fs['pancard'].errors }">
+                    <span class="pageFrmLbl">Pancard<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && fs['pancard'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['pancard'].errors['required']">Pancard
+                            is required</div>
+                        <div id="usercode-error" *ngIf="fs['pancard'].errors['pattern']">Pancard
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="addSender()">Submit</button>
+                <button class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<!-- Please do remitter e-kyc -->
+<ng-container *ngIf="isKycRequired">
+    <form [formGroup]="kycSenderForm">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Mobile No</label>
+                <div>
+                    <span>{{fs['mobile'].value}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+        <div class="col-md-4 form-group">
+            <div class="pageFormRow">
+                <select class="form-control form-select" formControlName="devicetype"
+                    [ngClass]="{ 'border border-danger': submitted &&  kycf['devicetype'].errors }">
+                    <option value="">Select Device Type</option>
+                    <option *ngFor="let device of biometricDeviceList" [value]="device.Key">{{device.Value}}</option>
+                </select>
+                <span class="pageFrmLbl">Select Device Type<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && kycf['devicetype'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="kycf['devicetype'].errors['required']">Device Type
+                        is required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="row">
+            <div class="buttonGroup" style="margin-top:15px;">
+                <button class="viewBtn" href="javascript:void(0)" (click)="ScanAndSubmit()">Submit</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-template #content let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Create New Beneficiary</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="addBeneForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="remitterMobileNumber"
+                                    [ngClass]="{ 'border border-danger': submitted &&  fb['remitterMobileNumber'].errors }">
+                                <span class="pageFrmLbl">Remitter Mobile Number<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['remitterMobileNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="fb['remitterMobileNumber'].errors['required']">mobile
+                                        is required</div>
+                                    <div id="usercode-error" *ngIf="fb['remitterMobileNumber'].errors['pattern']">mobile
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="beneficiaryMobileNumber"
+                                    [ngClass]="{ 'border border-danger': submitted &&  fb['beneficiaryMobileNumber'].errors }">
+                                <span class="pageFrmLbl">Beneficiary Mobile Number<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['beneficiaryMobileNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="fb['beneficiaryMobileNumber'].errors['required']">mobile
+                                        is required</div>
+                                    <div id="usercode-error" *ngIf="fb['beneficiaryMobileNumber'].errors['pattern']">mobile
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="name"
+                                    [ngClass]="{ 'border border-danger': submitted &&  fb['name'].errors }">
+                                <span class="pageFrmLbl">Beneficiary Name<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['name'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="fb['name'].errors['required']">Bene Name
+                                        is required</div>
+                                    <div id="usercode-error" *ngIf="fb['name'].errors['pattern']">Bene Name
+                                        is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" [maxlength]="18" formControlName="accountNumber"
+                                    (keyup)="accountLength($event)" (keypress)="numberOnly($event)"
+                                    [ngClass]="{ 'border border-danger': submitted && fb['accountNumber'].errors }">
+                                <span class="pageFrmLbl">Account No.<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['accountNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="fb['accountNumber'].errors['required']">Account No
+                                        is required</div>
+
+                                    <div *ngIf="fb['accountNumber'].errors['pattern']">Account Number is invalid</div>
+                                </div>
+                                <span style="color:blue;float: right;" *ngIf="accLength !='0'">A/c length
+                                    {{accLength}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="bankName" formControlName="bankId" (change)="getGlobleIFSC($event)"
+                                    [ngClass]="{ 'border border-danger': submitted && fb['bank'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select Bank...</ng-option>
+                                    <ng-option *ngFor="let bnk of bankList"
+                                        [value]="bnk.bankId">{{bnk.name}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Beneficiary Bank<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['bankId'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="fb['bankId'].errors['required']">Bene Bank
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" class="userCodeTextTransform" formControlName="ifsc" maxlength="11"
+                                    [ngClass]="{ 'border border-danger': submitted && fb['ifsc'].errors }">
+                                <span class="pageFrmLbl">IFSC Code<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && fb['ifsc'].errors" class="invalid-feedback">
+                                    <div *ngIf="fb['ifsc'].errors['required']">IFSC Code is required</div>
+                                    <div *ngIf="fb['ifsc'].errors['pattern']">IFSC Code is invalid</div>
+                                </div>
+                                <a class="otpStyle" style="font-size: 12px;font-style: italic;"
+                                    href="https://www.ifsccodebank.com/" target="_blank">Get IFSC Code&nbsp;</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="addBene()">Add Bene</a>
+            </div>
+        </div>
+    </div>
+</ng-template>
+<ng-template #content1 let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>{{beneSelectedTxnMode}} Transaction</b></h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-4 form-group">
+                    <label>Sender Mobile</label>
+                    <div>
+                        <span>{{senderDetail[0]?.mobileNumber}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Sender Name</label>
+                    <div>
+                        <span>{{senderDetail[0]?.firstName}} {{senderDetail[0]?.lastName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Sender Balance</label>
+                    <div>
+                        <span>{{senderDetail[0]?.limitAvailable}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 form-group">
+                    <label>Bene Name</label>
+                    <div>
+                        <span>{{beneTxnDetails?.name}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Bene A/c</label>
+                    <div>
+                        <span>{{beneTxnDetails?.account}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Bene Bank</label>
+                    <div>
+                        <span>{{beneTxnDetails?.bank}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 form-group">
+                    <label>Bene IFSC</label>
+                    <div>
+                        <span>{{beneTxnDetails?.ifsc}}</span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Txn Mode</label>
+                    <div>
+                        <span>{{beneSelectedTxnMode}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <div class="pageFormRow">
+                        <input type="text" [(ngModel)]="txnamount" (keypress)="numberOnly($event)"
+                            (keyup)="numberToWords($event)" (change)="calculateTxnfees()"
+                            [ngClass]="{ 'border border-danger': submitted &&  txnamount == '' }">
+                        <span class="pageFrmLbl">Txn Amount(100-50000)<span class="requiredControl">*</span></span>
+                        <div *ngIf="submitted && txnamount == ''" class="invalid-feedback">
+                            <div id="usercode-error">Txn Amount is required</div>
+                        </div>
+                        <span style="color:blue;">{{amountInWords | titlecase}} <span
+                                *ngIf="txnamount !=''">Only</span></span>
+                    </div>
+                </div>
+                <div class="col-md-4 form-group">
+                    <label>Txn Fees</label>
+                    <div>
+                        <span>{{txnFees}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" [disabled]="isDisabled" href="javascript:void(0)"
+                    (click)="confirmSubmit()">Submit</button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+<ng-template #template>
+    <!-- Modal Body -->
+    <div class="modal-body text-center">
+        <div class="pmd-card-icon mb-3">
+            <label *ngIf="verifyAccResponse?.statusName == 'Failed'"><img class="iconImg"
+                    src="assets/images/rejected.png" alt="" /></label>
+            <label *ngIf="verifyAccResponse?.statusName == 'Success'"><img class="iconImg"
+                    src="assets/images/approve.png" alt="" /></label>
+            <label *ngIf="verifyAccResponse?.statusName == 'Pending'"><img class="iconImg"
+                    src="assets/images/pending.png" alt="" /></label>
+            <div>
+                <span>{{verifyAccResponse?.statusName}}</span>
+            </div>
+        </div>
+        <p><b>Transaction Id: </b>{{verifyAccResponse?.tranId}}</p>
+        <p><b>Beneficiary Name: </b>{{verifyAccResponse?.tranDesc}}</p>
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer justify-content-center">
+        <button aria-label="Close" (click)="close()" pmdRipple pmd-btn color="primary"
+            style="color:white;background-color: red;" type="button">OK</button>
+    </div>
+</ng-template>
+
+<ng-template #valOTP let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>Validate OTP</b></h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="valOTPForm">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>Sender Mobile</label>
+                        <div>
+                            <span>{{this.fs['mobile'].value}}</span>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6 form-group">
+                        <label>Name</label>
+                        <div>
+                            <span>{{this.fs['fname'].value}} {{this.fs['lname'].value}}</span>
+                        </div>
+                    </div> -->
+                </div>
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="otp" name="otp"
+                                [ngClass]="{ 'border border-danger': submitted &&  fso['otp'].errors }"
+                                (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+                            <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+                            <div *ngIf="submitted && fso['otp'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fso['otp'].errors['required']">OTP
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn" [disabled]="isDisabled" href="javascript:void(0)"
+                            (click)="validateOTP()">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-template>

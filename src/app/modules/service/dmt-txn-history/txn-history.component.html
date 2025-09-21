@@ -1,0 +1,110 @@
+<div class="row" style="padding:10px;">
+    <div class="whiteBgSection" style="margin:0px;">
+        <div class="smallCenteredContainer">
+            <h4 class="pageStripTitle">{{headerText}} Transaction History</h4>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="close(false)"></i>
+            </div>
+        </div>
+    </div>
+    <form [formGroup]="formGroup" (ngSubmit)="searchTransactionHistory()">
+        <div class="row">
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input AutoFocus type="text"  (keypress)="numberOnly($event)" formControlName="tranId" placeholder="">
+                    <span class="pageFrmLbl">Transaction Id</span>
+                    <div *ngIf="submitted && f['tranId'].errors" class="invalid-feedback">
+                        <div  *ngIf="f['tranId'].errors['pattern']">Txn Id
+                                                    is invalid</div>
+                        </div>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="status" class="form-control form-select" placeholder="">
+                        <option value="S">Success</option>
+                        <option value="P">Pending</option>
+                        <option value="X">Refund pending</option>
+                        <option value="F">Failed</option>
+                    </select>
+                    <span class="pageFrmLbl">Status</span>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp1" formControlName="fromDate" [readonly]="true"
+                        data-popper-placement="bottom-end" ngbDatepicker #d1="ngbDatepicker">
+                    <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d1.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                        <div *ngIf="f['fromDate'].errors['required']">From Date
+                            is required</div>
+                        <div *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker"
+                        [readonly]="true">
+                    <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d2.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                        <div *ngIf="f['toDate'].errors['required']">To Date
+                            is required</div>
+                        <div *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="buttonGroup">
+                    <button type="submit" class="viewBtn">Search </button>
+                </div>
+            </div>
+
+
+        </div>
+    </form>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</div>
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="row">
+        <div class="modal-header border-0">
+            <h5>Claim Refund</h5>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="closeModal()"></i>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="pageFormRow">
+                        <input type="text" name="otp" [(ngModel)]="otp" [ngClass]="{ 'border border-danger': submitted && otp == ''}"  (keypress)="numberOnly($event)">
+                        <span class="pageFrmLbl">OTP<span class="requiredControl">*</span></span>
+                        <div *ngIf="otp == ''">OTP
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row" style="padding:20px;">
+        <div class="col-md-12">
+            <div class="buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="claimRefund()">Claim Refund</button>
+            </div>
+        </div>
+    </div>
+</ng-template>

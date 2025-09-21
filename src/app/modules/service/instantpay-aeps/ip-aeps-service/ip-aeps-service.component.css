@@ -1,0 +1,30 @@
+.srvc{
+    margin-bottom: 40px;
+}
+
+.btn{
+    background-color: white;
+    border: 1px solid blue;
+    color:black;
+    font-weight: bold;
+}
+
+.btn1{
+    background-color:#4caf50;
+    color:white;
+    cursor: pointer;
+}
+hr{
+    color: red;
+}
+.checkbox{
+    position: relative;
+    margin: 0px;
+}
+.a{
+    text-decoration: underline;
+}
+
+.btn2{
+    background-color: gainsboro;
+}

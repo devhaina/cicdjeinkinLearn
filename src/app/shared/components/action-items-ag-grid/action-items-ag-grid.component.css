@@ -1,0 +1,57 @@
+.approve{
+    color:green;font-size:18px;cursor:pointer;
+    cursor:default;
+    font-weight: bold;
+}
+.delete{
+    font-size:18px;cursor:pointer;
+    cursor:default;
+    font-weight: bold;
+}
+.reject{
+    color:red;font-size:18px;cursor:pointer;
+}
+
+.download{
+    color:rgb(14, 5, 66);font-size:18px;cursor:pointer;
+}
+
+.edit{
+    color:rgb(14, 5, 66);font-size:18px;cursor:pointer;
+}
+.edit{
+    color:black;font-size:18px;cursor:pointer;
+}
+.dmtIconIMPS{
+    padding: 3px 6px 3px 6px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #ffc107;
+    border-color: #ffc107;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.dmtIconNEFT{
+    padding: 3px 6px 3px 6px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: 2px;
+    cursor: pointer;
+}
+.tcc-btn{
+    padding: 3px 6px 3px 6px;
+    font-size: 12px;
+    color: #fff;
+    background-color: #b81717;
+    border-color: #b81717;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: 2px;
+    cursor: pointer;
+}

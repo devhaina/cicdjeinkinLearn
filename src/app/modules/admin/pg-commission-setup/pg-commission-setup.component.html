@@ -1,0 +1,229 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">PG Commission Setup</h4>
+</div>
+
+<form [formGroup]="formGroup">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="pageFormRow">
+                <input type="text" formControlName="userCode" class="userCodeTextTransform">
+                <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                    <div *ngIf="f['userCode'].errors['required']">Partner Code is required</div>
+                    <div *ngIf="f['userCode'].errors['minlength']">Minimum Length is 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-3">
+            <div class="pageFormRow">
+                <select name="status" formControlName="serviceId" class="form-control form-select">
+                    <option value="">Select Provider</option>
+                    <option *ngFor="let bank of pgServiceList" [value]="bank.serviceId">{{bank.serviceName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Provider<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['serviceId'].errors" class="invalid-feedback">
+                    <div *ngIf="f['serviceId'].errors['required']">Provider is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="pageFormRow">
+                <select name="status" formControlName="pGBankId" class="form-control form-select">
+                    <option value="">Select Bank</option>
+                    <option *ngFor="let bank of bankList" [value]="bank.bankId">{{bank.bankName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Bank<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['pGBankId'].errors" class="invalid-feedback">
+                    <div *ngIf="f['pGBankId'].errors['required']">Bank is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="buttonGroup">
+                <button type="submit" (click)="search()" class="viewBtn">Search </button>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<div *ngIf="commissionList">
+    <hr />
+    <div class="row">
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">Card Type</span>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">Margin Type</span>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">Charge</span>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">P Commission</span>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">D Commission</span>
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="pageFormRow">
+                <span class="pageFrmLbl">SD Commission</span>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <form [formGroup]="pgformGroup">
+        <div formArrayName="items">
+            <div class="row" *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <input readonly type="text" formControlName="cardType" class="userCodeTextTransform">
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <select name="status" formControlName="marginType" class="form-control form-select">
+                            <option value="P">Percentage</option>
+                            <option value="F">Fixed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="charge" maxlength="5" name="charge"
+                            [ngClass]="{ 'border border-danger': hasError('charge', 'required', i) }"
+                            (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="retailerMargin" maxlength="5" name="retailerMargin"
+                            [ngClass]="{ 'border border-danger': hasError('retailerMargin', 'required', i) }"
+                            (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="distributorMargin" maxlength="5" name="distributorMargin"
+                            [ngClass]="{ 'border border-danger': hasError('distributorMargin', 'required', i)}"
+                            (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="pageFormRow">
+                        <input type="text" formControlName="superDistributorMargin" maxlength="5"
+                            name="superDistributorMargin"
+                            [ngClass]="{ 'border border-danger': hasError('superDistributorMargin', 'required', i) }"
+                            (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" (click)="saveCommission()" class="viewBtn">Save Commission </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<hr />
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Upload PG Commission File</h4>
+</div>
+<div class="row">
+    <div class="col-sm-6">
+        <div class="pageFormRow">
+            <input #fileInput type="file" class="form-control" (change)="handleFileInput($event)" accept=".csv" />
+            <span class="pageFrmLbl">Upload File <span class="requiredControl">*</span> </span>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="pageFormRow">
+            <div class="buttonGroup">
+                <button type="submit" (click)="upload()" class="viewBtn">Upload </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Export PG Commission File</h4>
+</div>
+<div class="row">
+    <form [formGroup]="exportFormGroup">
+    <div class="row">
+        <div class="col-sm-3">
+            <div class="pageFormRow">
+                <input type="text" formControlName="userCode" class="userCodeTextTransform">
+                <span class="pageFrmLbl">Partner Code<span class="requiredControl"></span> </span>
+                <div *ngIf="submitted && f2['userCode'].errors" class="invalid-feedback">
+                    <div *ngIf="f2['userCode'].errors['required']">Partner Code is required</div>
+                    <div *ngIf="f2['userCode'].errors['minlength']">Minimum Length is 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-3">
+            <div class="pageFormRow">
+                <select name="status" formControlName="serviceId" class="form-control form-select">
+                    <option value="">Select Provider</option>
+                    <option *ngFor="let bank of pgServiceList" [value]="bank.serviceId">{{bank.serviceName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Provider<span class="requiredControl"></span> </span>
+                <div *ngIf="submitted && f2['serviceId'].errors" class="invalid-feedback">
+                    <div *ngIf="f2['serviceId'].errors['required']">Provider is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="pageFormRow">
+                <select name="status" formControlName="pGBankId" class="form-control form-select">
+                    <option value="">Select Bank</option>
+                    <option *ngFor="let bank of bankList" [value]="bank.bankId">{{bank.bankName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Bank<span class="requiredControl"></span> </span>
+                <div *ngIf="submitted && f2['pGBankId'].errors" class="invalid-feedback">
+                    <div *ngIf="f2['pGBankId'].errors['required']">Bank is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="buttonGroup">
+                <button type="submit" (click)="export()" class="viewBtn">Export </button>
+            </div>
+        </div>
+    </div>
+
+</form>
+</div>

@@ -1,0 +1,13 @@
+    <!-- <span class="exporttoexcel"><i class="fa fa-file-excel-o"  (click)="onBtnExport()" aria-hidden="true"></i></span> -->
+    <div class="form-row nomar">
+        <div class="col-md-12 text-right flexRight">
+            <button *ngIf="IsExport" class="btn btn-primary-special btn-small" type="button">
+                <i class="fa fa-file-excel-o" style="color: green;" (click)="onBtnExport()" aria-hidden="true"></i></button>&nbsp;
+            <button *ngIf="addNew" class="btn btn-primary-special btn-small" (click)="createNew()" type="button">{{addNewLabel}}</button>
+        </div>
+    </div>
+    <ag-grid-angular style="width: 100%;height: 70%;" class="ag-theme-balham" [rowData]="rowData"
+        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [pagination]="pagination" [paginationPageSize]="pagesize"
+        [suppressExcelExport]="true" (gridReady)="onGridReady($event)" [class]="themeClass" [components]="components" 
+        [gridOptions]="gridOptions">
+    </ag-grid-angular>

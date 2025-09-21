@@ -1,0 +1,170 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Transaction Refund/Live Enquiry</h4>
+</div>
+<form [formGroup]="formGroup" (ngSubmit)="searchResult()">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select AutoFocus name="status" formControlName="agencyId" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['agencyId'].value == '0' }">
+                    <option value="0">Select Agency</option>
+                    <option *ngFor="let ag of agencyList" [value]="ag.agencyId">{{ag.agencyName}}
+                </select>
+                <span class="pageFrmLbl">Agency<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['agencyId'].value == '0'" class="invalid-feedback">
+                    <div>Agency is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input type="text" formControlName="tranId" (keypress)="numberOnly($event)"
+                    [ngClass]="{ 'border border-danger': submitted && f['tranId'].errors }" placeholder="">
+                <span class="pageFrmLbl">Tran ID<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['tranId'].errors" class="invalid-feedback">
+                    <div *ngIf="f['tranId'].errors['required']">Tran Id
+                        is required</div>
+                        <div *ngIf="f['tranId'].errors['pattern']">Tran Id
+                            is invalid</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" class="viewBtn">Search </button>
+            <a class="viewBtn" (click)="liveEnquiry()">Live Enquiry</a>
+        </div>
+    </div>
+
+</form>
+<ng-container *ngIf="isShow">
+    <hr>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Partner Code</label>
+            <div>
+                <span>{{rowData?.userCode}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Name</label>
+            <div>
+                <span>{{rowData?.userName}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>TranId</label>
+            <div>
+                <span>{{rowData?.tranId}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Service</label>
+            <div>
+                <span>{{rowData?.serviceName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Tran Date</label>
+            <div>
+                <span>{{rowData?.tranDate | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Tran Amount</label>
+            <div>
+                <span>{{rowData?.tranAmount}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Tran Fee</label>
+            <div>
+                <span>{{rowData?.tranFee}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Reference#</label>
+            <div>
+                <span>{{rowData?.tranReference}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Reference1#</label>
+            <div>
+                <span>{{rowData?.tranReference1}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Status</label>
+            <div>
+                <span style="color: red;font-weight: bold;">{{rowData?.statusName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Total Refunded</label>
+            <div>
+                <span>{{rowData?.refundAmount}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="pageFormRow">
+                <textarea AutoFocus type="text" name="reason" maxlength="100" [(ngModel)]="reason" placeholder=""
+                    style="height: 60px;"
+                    [ngClass]="{ 'border border-danger': submittedSave && (reason == '' || reason == null) }"></textarea>
+                <span class="pageFrmLbl">Refund Reason<span class="requiredControl">*</span></span>
+                <div *ngIf="submittedSave && (reason == ''|| reason == null)" class="invalid-feedback">
+                    <div>Reason is required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="button" class="viewBtn" *ngIf="isSubmit" (click)="confirmRefund()">Refund</button>
+            <a href="javascript:void(0)" class="viewBtn" *ngIf="isSubmit && (rowData.serviceId == PPDMTSRVCID  || rowData.serviceId == CCSRVCID)" (click)="changeToRefundPending()">
+                Change To Refund pending</a>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #template1>
+    <div class="row">
+        <!-- <div class="modal-header border-0">
+            <h5 class="pageStripTitle">View Recharge Plan</h5>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="close()"></i>
+            </div>
+        </div> -->
+    </div>
+    <div class="modal-body">
+        <!-- <table class="table table-bordered">
+            <thead>
+                <tr class="thead-dark">
+                    <th scope="col">Price</th>
+                    <th scope="col">Offer</th>
+                    <th scope="col">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let plan of PlanList">
+                    <th scope="row" (click)="addPrice(plan.price)" class="plan">{{plan.price}}</th>
+                    <td>{{plan.ofrtext}}</td>
+                    <td>{{plan.logdesc}}</td>
+                </tr>
+            </tbody>
+        </table> -->
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer justify-content-center">
+        <button aria-label="Close" (click)="close()" pmdRipple pmd-btn color="primary" type="button">Got It!</button>
+    </div>
+</ng-template>

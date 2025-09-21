@@ -1,0 +1,270 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">DMT Payout - Money Transfer</h4>
+</div>
+<ng-container *ngIf="isShowList">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" [(ngModel)]="searchText" placeholder="Search by account number or bank name"
+                class="form-control mb-2" />
+        </div>
+         <a class="viewBtn" *ngIf="currentUser.userType != 0" href="javascript:void(0)" (click)="showDetailsForm()">Add Account</a>
+    </div>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData | filterList:searchText:['accountNumber','bankName']" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+<ng-container *ngIf="!isShow">
+    <form [formGroup]="formGroup" (ngSubmit)="confirmSubmit()">
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Partner Code</label>
+                <div>
+                    <span>{{accountDetails?.userCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Partner Name</label>
+                <div>
+                    <span>{{accountDetails?.userName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Avail Balance</label>
+                <div>
+                    <span style="font-weight: bold;color: green;">{{walletBalance}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Bank Name</label>
+                <div>
+                    <span>{{accountDetails?.bankName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Name On Account</label>
+                <div>
+                    <span>{{accountDetails?.accountVerifiedName}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>Account Number</label>
+                <div>
+                    <span>{{accountDetails?.accountNumber}}</span>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <label>IFSC</label>
+                <div>
+                    <span>{{accountDetails?.ifscCode}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <select formControlName="transferMode" (change)="getServiceSetupChargeComm()"
+                      class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && f['transferMode'].errors }">
+                        <option value="IMPS">IMPS</option>
+                        <!-- <option value="NEFT">NEFT</option> -->
+                    </select>
+                    <span class="pageFrmLbl">Transfer Mode<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['transferMode'].errors" class="invalid-feedback">
+                        <div *ngIf="f['transferMode'].errors['required']">Transfer Mode is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="transferAmount" (keypress)="numberOnly($event)"
+                        (keyup)="numberToWords($event)" (change)="getServiceSetupChargeComm()"
+                        [ngClass]="{ 'border border-danger': submitted && f['transferAmount'].errors }">
+                    <span class="pageFrmLbl">Transfer Amount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['transferAmount'].errors" class="invalid-feedback">
+                        <div *ngIf="f['transferAmount'].errors['required']">Transfer Amount is required</div>
+                        <div *ngIf="f['transferAmount'].errors['pattern']">Transfer Amount is invalid</div>
+                    </div>
+                    <span style="color:blue;" *ngIf="amountInWords !== ''">{{amountInWords | titlecase}} Only</span>
+                    <span *ngIf="chargeAmt !== ''" style="float: right;">Charge:
+                        <span style="color: red;font-weight: bold;">{{chargeAmt}}</span>
+                    </span>
+                </div>
+            </div>
+            <!-- <div class="col-md-3 form-group">
+                <label>Charge</label>
+                <div>
+                    <span *ngIf="chargeAmt !== ''">{{chargeAmt}}</span>
+                </div>
+            </div> -->
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" [disabled]="isDisabled" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" href="javascript:void(0)" (click)="back()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>
+<ng-container *ngIf="!isAccountAddFormVisible">
+    <form [formGroup]="formGroupSave" (ngSubmit)="partnerAccountMobileVerify()">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="accountName"
+                        [ngClass]="{ 'border border-danger':submittedsave && fs['accountName'].errors }">
+                    <span class="pageFrmLbl">Name on Account<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && fs['accountName'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['accountName'].errors['required']">Name on Account
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="accountNumber" (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submittedsave && fs['accountNumber'].errors }">
+                    <span class="pageFrmLbl">Account Number<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && fs['accountNumber'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['accountNumber'].errors['required']">Account Number
+                            is required</div>
+                            <div *ngIf="fs['accountNumber'].errors['pattern']">Account Number is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" class="userCodeTextTransform" formControlName="ifscCode" maxlength="11"
+                        [ngClass]="{ 'border border-danger': submittedsave && fs['ifscCode'].errors }">
+                    <span class="pageFrmLbl">IFSC Code<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && fs['ifscCode'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['ifscCode'].errors['required']">IFSC Code is required</div>
+                        <div *ngIf="fs['ifscCode'].errors['pattern']">IFSC Code is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <ng-select bindLabel="bankName" formControlName="bankId"
+                                    [ngClass]="{ 'border border-danger': submittedsave && fs['bankId'].value == '' }">
+
+                                    <ng-option aria-selected="true" [value]="">Select Bank...</ng-option>
+                                    <ng-option *ngFor="let bnk of bankList"
+                                        [value]="bnk.bankId">{{bnk.bankName}}</ng-option>
+                                </ng-select>
+                    <span class="pageFrmLbl">Bank<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedsave && fs['bankId'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['bankId'].errors['required']">Please Select Bank</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input  *ngIf="currentUser.userType != 0" type="file" formControlName="receipt" class="form-control" (change)="handleFileInput($event)"
+                        [ngClass]="{ 'border border-danger': submittedsave &&  fs['receipt'].errors }" />
+                    <span class="pageFrmLbl"  *ngIf="currentUser.userType != 0">Upload Receipt <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedsave &&  fs['receipt'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['receipt'].errors['required']">File
+                            is required</div>
+                    </div>
+                    <div class="downloadfile" *ngIf="isEdit && docPath != ''" (click)="downloadFile()">Download File <i class="fa fa-download"></i></div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <!-- <select name="status" formControlName="status"
+                        class="form-control form-select">
+                        <option value="A">Approved</option>
+                        <option value="P">Pending</option>
+                        <option value="X">Rejected</option>
+                    </select>
+                    <span class="pageFrmLbl">Status </span> -->
+                      <input type="text" formControlName="mobileNumber" (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submittedsave && fs['mobileNumber'].errors }">
+                         <div *ngIf="submittedsave &&  fs['mobileNumber'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['mobileNumber'].errors['required']">Mobile Number is required</div>
+                    </div>
+                    <span class="pageFrmLbl">Mobile Number<span class="requiredControl">*</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="remarks">
+                    <span class="pageFrmLbl">Remarks</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="reason">
+                    <span class="pageFrmLbl">Reason</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" (click)="showDetailsForm()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>
+
+<ng-template #valOTP let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle"><b>Validate OTP</b></h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="valOTPForm">
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label>Sender Mobile : </label>
+                        <div>
+                            <span>{{this.fs['mobileNumber'].value}}</span> 
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6 form-group">
+                        <label>Name</label>
+                        <div>
+                            <span>{{this.fs['fname'].value}} {{this.fs['lname'].value}}</span>
+                        </div>
+                    </div> -->
+                </div>
+                <div class="row">
+
+                    <div class="col-md-12">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="otp" name="otp"
+                                [ngClass]="{ 'border border-danger': submitted &&  fso['otp'].errors }"
+                                (keypress)="numberOnly($event)" minlength="6" maxlength="6" placeholder="">
+                            <span class="pageFrmLbl">OTP <span class="requiredControl">*</span> </span>
+                            <div *ngIf="submitted && fso['otp'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fso['otp'].errors['required']">OTP
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn" [disabled]="isDisabled" href="javascript:void(0)"
+                            (click)="validateOTP()">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+</ng-template>

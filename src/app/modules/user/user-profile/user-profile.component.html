@@ -1,0 +1,82 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">My profile</h4>
+</div>
+
+<ng-container>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Partner Code</label>
+            <div>
+                <span>{{userSearchResult?.userCode}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Name</label>
+            <div>
+                <span>{{userSearchResult?.userName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Status</label>
+            <div>
+                <span [ngStyle]="{'color': (userSearchResult?.statusName=='Active') ? 'green' : 'red'}">{{userSearchResult?.statusName}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Mobile</label>
+            <div>
+                <span>{{mobileFormate(userSearchResult?.mobile)}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Email</label>
+            <div>
+                <span>{{userSearchResult?.email}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Mobile App Enabled</label>
+            <div>
+                <span>{{userSearchResult?.isAppEnabled== false ? 'NO' : 'True'}}</span>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="this.currentUser.userType !== 0">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Aadhaar</label>
+                <div>
+                    <span>{{userSearchResult?.aadharNo}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>PAN No.</label>
+                <div>
+                    <span>{{userSearchResult?.panCard}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>GST No.</label>
+                <div>
+                    <span>{{userSearchResult?.gstNumber}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>EKYC Status</label>
+                <div>
+                    <span>{{userSearchResult?.ekycStatus}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Parent User</label>
+                <div>
+                    <span>{{userSearchResult?.pUserName}} ({{userSearchResult?.pUserCode}})</span>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>

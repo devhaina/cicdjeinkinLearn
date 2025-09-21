@@ -1,0 +1,110 @@
+<!-- <div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Reply Complaint</h4>
+</div> -->
+<div class="row" style="padding:10px;">
+    <div class="whiteBgSection" style="margin:0px;">
+        <div class="smallCenteredContainer">
+            <h4 class="pageStripTitle">Reply Complaint- {{complainDetails?.userName}} ({{complainDetails?.userCode}})</h4>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="activeModal.close(false)"></i>
+            </div>
+        </div>
+    </div>
+
+    <form [formGroup]="formGroup">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Complaint No</label>
+                <div>
+                    <span>{{complainDetails?.complainId}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Complaint Status</label>
+                <div>
+                    <span>{{complainDetails?.complainStatus}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Complaint Type</label>
+                <div>
+                    <span>{{complainDetails?.complainTypeDesc}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="complainTxnData">
+            <div class="col-md-4 form-group">
+                <label>Txn Id</label>
+                <div>
+                    <span>{{complainTxnData?.tranId}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Service</label>
+                <div>
+                    <span>{{complainTxnData?.serviceName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Amount</label>
+                <div>
+                    <span>{{complainTxnData?.tranAmount}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Txn Status</label>
+                <div>
+                    <span>{{complainTxnData?.tranStatus}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Txn Date</label>
+                <div>
+                    <span>{{complainTxnData?.tranDate | date:'dd/MM/yyyy HH:mm:ss'}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <select name="status" formControlName="status" class="form-control form-select">
+                        <option *ngFor="let st of complainStatusList" [value]="st.statusId">{{st.statusDesc}}</option>
+                    </select>
+                    <span class="pageFrmLbl">Status</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <input type="file" formControlName="attachment" class="form-control"
+                        (change)="handleFileInput($event)" />
+                    <span class="pageFrmLbl">Upload Attachment</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="compDesc" placeholder="" style="height: 50px;">
+                    <span class="pageFrmLbl">Complaint Description <span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['compDesc'].errors" class="invalid-feedback">
+                        <div *ngIf="f['compDesc'].errors['required']">Complaint Response
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="complainDetails?.complainStatus !== 'Closed' ||
+         (complainDetails?.complainStatus !== 'In Process' && currentUser.userCode !== complainDetails.userCode)">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" (click)="replyComplaint()">Submit</button>
+                <a class="cancelBackBtn" (click)="activeModal.close(false)">Close</a>
+            </div>
+        </div>
+    </form>
+    <div class="row" *ngIf="complainHistoryList">
+    <app-ag-grid-view [rowData]="complainHistoryList" [columnDefs]="columnDefs" [components]="components">
+    </app-ag-grid-view>
+</div>
+</div>

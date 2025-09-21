@@ -1,0 +1,124 @@
+<div class="row" style="padding:10px;">
+    <div class="whiteBgSection" style="margin:0px;">
+        <div class="smallCenteredContainer">
+            <h4 class="pageStripTitle">E-KYC Verification</h4>
+            <div class="corner-button">
+                <i class="fa fa-times" *ngIf="isNotBackendUser" (click)="close(false)"></i>
+            </div>
+        </div>
+    </div><br />
+    <ng-container>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Partner Code</label>
+                <div>
+                    <span>{{partnerDetails?.userCode || currentUser?.userCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Partner Name</label>
+                <div>
+                    <span>{{partnerDetails?.userName  || currentUser?.userName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Aadhaar No.</label>
+                <div>
+                    <span>{{aadharFormate(partnerDetails?.aadharNo)}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>E-KYC Status</label>
+                <div style="font-weight: bold;">
+                    <span [ngStyle]="{'color': (verificationStatus =='Approved') ? 'green' : 'red'}">{{verificationStatus}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="isShow">
+            <div class="col-md-3">
+                <div class="pageFormRow">
+                    <input type="text" maxlength="6" [(ngModel)]="OTP" (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted && OTP == '' }">
+                    <span class="pageFrmLbl">OTP<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && OTP == ''" class="invalid-feedback">
+                        OTP is required
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="isEkycResult">
+            <app-accordion>
+                <app-accordion-item [isOpen]="true">
+                    <div class="accordion-item-header">
+                        E-KYC Result
+                    </div>
+                    <div class="accordion-item-content">
+                        <div class="col-md-9" style="float:left">
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label>Aadhaar Name</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.nameAsPerAadhar}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label>DOB</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.dob}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label>Gender</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.gender}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label>Father/Husband Name</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.aadharAddress1}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label>State/District</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.state}}/{{PartnerEKYCResult?.district}}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 form-group">
+                                    <label>Address</label>
+                                    <div>
+                                        <span style="word-wrap: break-word;">{{PartnerEKYCResult?.houseNo}} {{PartnerEKYCResult?.landmark}}
+                                            {{PartnerEKYCResult?.aadharAddress2}}
+                                            {{PartnerEKYCResult?.City}} {{PartnerEKYCResult?.zip}} </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 form-group">
+                                    <label>Pincode</label>
+                                    <div>
+                                        <span>{{PartnerEKYCResult?.pinCode}} </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3" style="float: right;height:120px;width: 100px;">
+                            <img [src]="imagePath" alt="Aadhar Photo" height="120px" width="100px" /> 
+                        </div>
+                    </div>
+                </app-accordion-item>
+            </app-accordion>
+        </ng-container>
+        <div class="row">
+            <div class="buttonGroup">
+                <button *ngIf="!isShow && !isEkycResult" class="viewBtn" (click)="getOTP()">Get OTP</button>
+                <button *ngIf="isShow" type="submit" class="viewBtn" (click)="submit()">Submit</button>
+                <a class="cancelBackBtn" *ngIf="isNotBackendUser" (click)="close(false)">Close</a>
+            </div>
+        </div>
+    </ng-container>

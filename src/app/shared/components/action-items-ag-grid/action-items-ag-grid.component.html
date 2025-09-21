@@ -1,0 +1,139 @@
+<ng-container [ngSwitch]="label">
+    <ng-container *ngSwitchCase="'TopupVarification'">
+        <ng-container *ngIf="params.node.data.status === 'P'">
+            <span class="approve" (click)="onClick($event,'A')" title="Approve"><i class="fa fa-check"></i></span>
+            &nbsp;|&nbsp;
+            <span class="reject" title="Reject" (click)="onClick($event,'X')"><i class="fa fa-times"></i></span>
+            &nbsp;|&nbsp;
+        </ng-container>
+        <span class="download" title="Download" (click)="onClick($event,'D')"><i class="fa fa-download"></i></span>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'PartnerFreezeLimit'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'AddAccount'">
+        <span class="edit" title="Edit" (click)="onClick($event,'edit')"><i class="fa fa-edit"></i></span>&nbsp;|&nbsp;
+        <span class="edit" title="Download Document" (click)="onClick($event,'D')"><i class="fa fa-download"
+                aria-hidden="true"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'PartnerAccVerify'">
+        <span *ngIf="params.node.data.accountVerified === 'NO'" class="reject" (click)="onClick($event,'Verify A/c')"
+            title="Verify A/c"><i class="fa fa-times"></i></span>
+        <span *ngIf="params.node.data.accountVerified === 'YES'" class="approve" title="Verified"><i
+                class="fa fa-check"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'TccAccVerify'">
+        <span *ngIf="params.node.data.accountVerified === 'NO'" class="tcc-btn" (click)="onClick($event,'Verify A/c')"
+            title="Verify A/c">Verify A/c</span>
+        <span *ngIf="params.node.data.accountVerified === 'YES'" class="approve" title="Verified"><i
+                class="fa fa-check"></i></span>
+    </ng-container>
+    
+    <ng-container *ngSwitchCase="'AddPartner'">
+        <span class="edit" title="Edit" (click)="onClick($event,'edit')"><i class="fa fa-edit"></i></span>&nbsp;|&nbsp;
+        <span class="edit" title="Upload Document" (click)="onClick($event,'uploadDoc')"><i class="fa fa-upload"
+                aria-hidden="true"></i></span>&nbsp;|&nbsp;
+        <span class="edit" title="e-KYC" (click)="onClick($event,'eKYC')">
+            <img src="assets/images/ekycicon.png" style="height: 27px;width:27px;" alt="logo" /></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'AddPartnerDocument'">
+        <span class="edit" title="Download Document" (click)="onClick($event,'D')"><i class="fa fa-download"
+                aria-hidden="true"></i></span>
+        <ng-container *ngIf="params.node.data.status !== 'X'">
+            &nbsp;|&nbsp;<span class="edit"
+                [title]="(params.node.data.status === 'A') ? 'Verified Document' : 'Verify Document'"
+                (click)="onClick($event,'VD')"><i
+                    [ngStyle]="{'color': (params.node.data.status === 'A') ? 'green' : 'black'}"
+                    class="fa fa-check-circle" aria-hidden="true"></i></span>
+        </ng-container>
+        <ng-container *ngIf="params.node.data.status !== 'A'">
+            &nbsp;|&nbsp;<span class="edit"
+                [title]="(params.node.data.status === 'X') ? 'Rejected Document' : 'Reject Document'"
+                (click)="onClick($event,'RD')"><i
+                    [ngStyle]="{'color': (params.node.data.status === 'X') ? 'red' : 'black'}" class="fa fa-times"
+                    aria-hidden="true"></i></span>
+        </ng-container>
+    </ng-container>
+    <ng-container *ngSwitchCase="'WalletToAccount'">
+        <span class="dmtIconNEFT" title="Transfer Amount" (click)="onClick($event,'Transfer')">Transfer</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'PartnerVerification'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'AddBulletin'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'UserList'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'ActiveDeactiveService'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'TopupCharge'">
+        <span class="edit" title="Edit" (click)="onClick($event)"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'TransactionReport'">
+        <span class="edit" title="Print Report" (click)="onClick($event)"><i class="fa fa-print"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'DMT'">
+        <span class="dmtIconIMPS" (click)="onClick($event,'IMPS')">IMPS</span>&nbsp;&nbsp;
+        <span class="dmtIconNEFT" (click)="onClick($event,'NEFT')">NEFT</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'Delete_InstantPay'">
+        <span class="delete" (click)="onClick($event,'Delete')" title="Delete"><i class="fa fa-trash"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'DMTAccVerify'">
+        <span *ngIf="params.node.data.verificationDt !== null" class="approve" (click)="onClick($event,'A')"
+            title="Verified"><i class="fa fa-check"></i></span>
+        <!-- <span *ngIf="params.node.data.verified === '0'" class="reject" title="Verify Your A/c"
+            (click)="onClick($event,'Verify A/c')"><i class="fa fa-times"></i></span> -->
+        <span *ngIf="params.node.data.verificationDt === null" class="reject" title="Verify Your A/c"
+            (click)="onClick($event,'Verify A/c')"><i class="fa fa-times"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'DMT_Paysprint'">
+        <span class="dmtIconIMPS" (click)="onClick($event,'IMPS')">IMPS</span>&nbsp;&nbsp;
+        <span class="dmtIconNEFT" (click)="onClick($event,'NEFT')">NEFT</span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'Delete_Paysprint'">
+        <span class="delete" (click)="onClick($event,'Delete')" title="Delete"><i class="fa fa-trash"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'ViewComplain'">
+        <span class="edit" title="Reply" (click)="onClick($event,'replyComplain')">
+            <img src="assets/images/replyIcon.png" style="height: 27px;width:27px;" alt="logo" /></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'ReplyComplain'">
+        <span class="edit" *ngIf="params.node.data.complainDocPath !== null" title="Download Document"
+            (click)="onClick($event,'D')"><i class="fa fa-download" aria-hidden="true"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'CommissionList'">
+        <!-- <span class="edit" title="Edit Commission"
+            (click)="onClick($event,'E')"><i class="fa fa-edit" aria-hidden="true"></i></span>&nbsp;|&nbsp; -->
+        <span class="approve" style="cursor: pointer;" title="Save Commission" (click)="onClick($event,'S')"><i
+                class="fa fa-save" aria-hidden="true"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'DMTTxnHistory'">
+        <span class="approve" *ngIf="params.node.data.status == 'X'" style="cursor: pointer;" title="Send OTP"
+            (click)="onClick($event,'sendotp')"><a href="javascript:void(0)" style="font-size: 12px;">Send
+                OTP</a></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'PGCommissionList'">
+        <span class="edit" title="Edit" (click)="onClick($event,'edit')"><i class="fa fa-edit"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'SELECT'">
+        <span class="dmtIconNEFT" (click)="onClick($event)">SELECT</span>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="'Download'">
+        <span *ngIf="params.node.data.cardImage2" class="download" title="Download" (click)="onClick($event,'D2')"><i class="fa fa-download"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'Delete'">
+        <span class="delete" (click)="onClick($event,'Delete')" title="Delete"><i class="fa fa-trash"></i></span>
+    </ng-container>
+    <ng-container *ngSwitchCase="'Action'">
+        <span class="edit" title="Edit" (click)="onClick($event,'edit')"><i class="fa fa-edit"></i></span>&nbsp;&nbsp;
+        <span *ngIf="params.node.data.isActive" class="delete" (click)="onClick($event,'Disable')" title="Disable"><i class="fa fa-ban"></i></span>&nbsp;&nbsp;
+        <span *ngIf="!params.node.data.isActive" class="delete" (click)="onClick($event,'Enable')" title="Enable"><i class="fa fa-unlock"></i></span>&nbsp;&nbsp;
+        <span class="delete" (click)="onClick($event,'Delete')" title="Delete"><i class="fa fa-trash"></i></span>
+    </ng-container>
+</ng-container>

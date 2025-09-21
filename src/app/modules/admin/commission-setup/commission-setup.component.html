@@ -1,0 +1,101 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Commission Setup</h4>
+</div>
+<form [formGroup]="formGroup" (ngSubmit)="search()">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select formControlName="marginType" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['marginType'].errors }">
+                    <option value="">Select Margin Type</option>
+                    <option *ngFor="let mt of marginTypeList" [value]="mt.commTypeId">{{mt.commTypeName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Margin Type<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['marginType'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['marginType'].errors['required']">Margin Type
+                        is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select formControlName="region" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['region'].errors }">
+                    <option value="">Select region</option>
+                    <option *ngFor="let rgn of regionList" [value]="rgn.regionId">{{rgn.regionName}}
+                    </option>
+                </select>
+                <span class="pageFrmLbl">Region<span class="requiredControl">*</span></span>
+                <div *ngIf="submitted && f['region'].errors" class="invalid-feedback">
+                    <div id="usercode-error" *ngIf="f['region'].errors['required']">Region
+                        is required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" class="viewBtn">Search </button>
+        </div>
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+        <app-accordion>
+            <app-accordion-item [isOpen]="true">
+                <div class="accordion-item-header">
+                   DMT (Charge & Margin in %)
+                </div>
+                <div class="accordion-item-content">
+                    <app-ag-grid-view [rowData]="DMTService" [IsExport]="false" [columnDefs]="columnDefsDMT" [components]="components">
+                    </app-ag-grid-view>
+                </div>
+            </app-accordion-item>
+        </app-accordion>
+        <br>
+        <app-accordion>
+            <app-accordion-item [isOpen]="true">
+                <div class="accordion-item-header">
+                  Credit Card
+                </div>
+                <div class="accordion-item-content">
+                    <app-ag-grid-view [rowData]="CreditService" [IsExport]="false" [columnDefs]="columnDefsWTOA" [components]="components">
+                    </app-ag-grid-view>
+                </div>
+            </app-accordion-item>
+        </app-accordion>
+        <br>
+        <app-accordion>
+            <app-accordion-item [isOpen]="true">
+                <div class="accordion-item-header">
+                   Wallet To Account
+                </div>
+                <div class="accordion-item-content">
+                    <app-ag-grid-view [rowData]="WalletToAccService" [IsExport]="false" [columnDefs]="columnDefsWTOA" [components]="components">
+                    </app-ag-grid-view>
+                </div>
+            </app-accordion-item>
+        </app-accordion>
+        <app-accordion>
+            <app-accordion-item [isOpen]="true">
+                <div class="accordion-item-header">
+                   Wallet To Account3
+                </div>
+                <div class="accordion-item-content">
+                    <app-ag-grid-view [rowData]="WalletToAccService3" [IsExport]="false" [columnDefs]="columnDefsWTOA" [components]="components">
+                    </app-ag-grid-view>
+                </div>
+            </app-accordion-item>
+        </app-accordion>
+        <app-accordion>
+            <app-accordion-item [isOpen]="true">
+                <div class="accordion-item-header">
+                   AEPS
+                </div>
+                <div class="accordion-item-content">
+                    <app-ag-grid-view [rowData]="AEPSService" [IsExport]="false" [columnDefs]="columnDefsAEPS" [components]="components">
+                    </app-ag-grid-view>
+                </div>
+            </app-accordion-item>
+        </app-accordion>
+</div>

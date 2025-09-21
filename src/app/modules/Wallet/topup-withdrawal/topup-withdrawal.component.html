@@ -1,0 +1,98 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="row" style="margin-bottom: 20px;">
+            <h4 class="pageStripTitle">Partner Topup Withdrawal</h4>
+        </div>
+        <form #partnerForm="ngForm" (ngSubmit)="getPartnerDetail()">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="pageFormRow">
+                        <input AutoFocus type="text" name="code" maxlength="9" [(ngModel)]="partnerCode"
+                            (ngModelChange)="partnerCode = $event.toUpperCase()" placeholder="">
+                        <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn">Search</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <ng-container *ngIf="userSearchResult">
+            <div class="row">
+                <div class="col-md-3 form-group">
+                    <label>Partner Code</label>
+                    <div>
+                        <span>{{userSearchResult?.userCode}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Partner Name</label>
+                    <div>
+                        <span>{{userSearchResult?.userName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>State</label>
+                    <div>
+                        <span>{{userSearchResult?.stateName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>District</label>
+                    <div>
+                        <span>{{userSearchResult?.districtName}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 form-group">
+                    <label>Status</label>
+                    <div>
+                        <span
+                            [ngStyle]="{'color': (userSearchResult?.statusName=='Active') ? 'green' : 'red'}">{{userSearchResult?.statusName}}</span>
+                    </div>
+                </div>
+                <div class="col-md-3 form-group">
+                    <label>Available Balance</label>
+                    <div>
+                        <span>{{userSearchResult?.availBal}}</span>
+                    </div>
+                </div>
+            </div>
+            <form #topupForm="ngForm" (ngSubmit)="Partnerwithdrawal()">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input AutoFocus type="number" name="amount" [(ngModel)]="withdrawalAmount" placeholder=""
+                                (keyup)="numberToWords($event)" 
+                                [ngClass]="{ 'border border-danger': submitted && withdrawalAmount == 0 }">
+                            <span class="pageFrmLbl">WithDrawal Amount <span class="requiredControl">*</span> </span>
+                            <span style="color:blue;">{{amountInWords | titlecase}} <span
+                                    *ngIf="withdrawalAmount !=0">Only</span></span>
+                                    <div *ngIf="submitted && withdrawalAmount == 0" class="invalid-feedback">withdrawal Amount
+                                        is required</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <textarea AutoFocus type="text" name="remarks" maxlength="100" [(ngModel)]="Remarks"
+                                placeholder="" 
+                                [ngClass]="{ 'border border-danger': submitted && Remarks == ''}"></textarea>
+                            <span class="pageFrmLbl">Remarks<span class="requiredControl">*</span> </span>
+                            <div *ngIf="submitted && Remarks == ''" class="invalid-feedback">Remarks
+                                is required</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup" *ngIf="userSearchResult">
+
+                        <button type="submit" class="viewBtn">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </ng-container>
+    </div>
+</div>

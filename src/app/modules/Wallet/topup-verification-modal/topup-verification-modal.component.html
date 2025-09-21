@@ -1,0 +1,99 @@
+<div class="whiteBgSection" style="margin:0px;padding:20px;">
+    <div class="smallCenteredContainer">
+        <h5 class="FR25">{{title | titlecase}} Topup Verification</h5>
+        <div class="corner-button">
+            <i class="fa fa-times" (click)="close(false)"></i>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Topup Id</label>
+            <div>
+                <span>{{rowData.topupId}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Code</label>
+            <div>
+                <span>{{rowData.userCode}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Partner Name</label>
+            <div>
+                <span>{{rowData.userName}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Request Amount</label>
+            <div>
+                <span>{{rowData.amount}} </span>
+                <span style="font-size: 12px;color: red;">({{numberToWords(rowData.amount) | titlecase}})</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Payment Mode</label>
+            <div>
+                <span>{{rowData.topupModeName}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Bene Bank</label>
+            <div>
+                <span>{{rowData.beneBank}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Bene A/c</label>
+            <div>
+                <span>{{rowData.beneAccount}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Depositor Bank</label>
+            <div>
+                <span>{{rowData.depBank}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Depositor Branch</label>
+            <div>
+                <span>{{rowData.depBankBranch}}</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label>Deposite Date</label>
+            <div>
+                <span>{{rowData.depositDate}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <label>Ref No.</label>
+            <div>
+                <span>{{rowData.tranRef}}</span>
+            </div>
+        </div>
+        <div class="col-md-4 form-group">
+            <div class="downloadfile" (click)="downloadFile()">Download File&nbsp; <i class="fa fa-download"></i></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pageFormRow">
+                <textarea name='reason' [(ngModel)]="reason" style="height: 60px;;"></textarea>
+                <span class="pageFrmLbl">Reason/Remarks</span>
+            </div>
+        </div>
+    </div>
+    <div class="buttonGroup">
+        <button type="submit" (click)="topupVerification()" class="viewBtn">{{title | titlecase}}</button>
+        <button class="cancelBackBtn" (click)="close(false)">Close</button>
+    </div>
+</div>

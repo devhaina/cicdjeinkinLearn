@@ -1,0 +1,15 @@
+<div class="d-flex flex-column" style="min-height: 100vh;">
+	<app-menu (MenuActive)="isMenuActive($event)"></app-menu>
+	<section class="mainContent" [class.active]='isMenu == true'>
+		<div class="mainContent">
+			<div class="mainContentInner">
+				<div class="mainContentBox">
+					<div class="container">
+							<router-outlet></router-outlet>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+</div>

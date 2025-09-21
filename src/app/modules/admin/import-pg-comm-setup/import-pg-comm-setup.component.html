@@ -1,0 +1,179 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">PG Charge/Commission Setup</h4>
+</div>
+<!-- <div class="row mb-4">
+    <div class="btn-group srvc col-sm-8" role="group" aria-label="Basic example">
+        <button type="button" class="btn" [ngClass]="[btnStyleRW]" (click)="onServiceClick('RW')">Retailer Wise</button>
+        <button type="button" class="btn" [ngClass]="[btnStyleIM]" (click)="onServiceClick('IM')">Import</button>
+    </div>
+
+</div> -->
+<form [formGroup]="formGroup">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="pageFormRow">
+                <input type="text" formControlName="userCode" class="userCodeTextTransform">
+                <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                    <div *ngIf="f['userCode'].errors['required']">Partner Code
+                        is required</div>
+                    <div *ngIf="f['userCode'].errors['minlength']">Minimum Length is 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" (click)="search()" class="viewBtn">Search </button>
+            <a href="javascript:void(0)" class="viewBtn" (click)="OpenModel('','new')">Add </a>
+        </div>
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <app-ag-grid-view [rowData]="rowData" [IsExport]="true" [columnDefs]="columnDefs" [components]="components">
+    </app-ag-grid-view>
+</div>
+<!-- <ng-container *ngIf="isAddComm"> -->
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="row">
+        <div class="modal-header border-0">
+            <h5 class="pageStripTitle">{{modalHeader}}- {{userCode}} ({{userName}})</h5>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="close()"></i>
+            </div>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <form [formGroup]="formGroupSave">
+                <!-- <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label>User Code</label>
+                        <div>
+                            <span>{{fs['mobile'].value}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>User Name</label>
+                        <div>
+                            <span>{{fs['mobile'].value}}</span>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+
+                            <span class="pageFrmLbl">Charge Type<span class="requiredControl">*</span></span>
+                            <div class="radioGroup">
+                                <label class="radio-inline">
+                                    <input class="radio-input" value="P" formControlName="chargeType" type="radio"
+                                        name="chargeType" [checked]="true">Percentage
+                                </label>
+                                <label class="radio-inline">
+                                    <input class="radio-input" value="F" formControlName="chargeType" type="radio"
+                                        name="chargeType">Fixed
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="charge" maxlength="5" name="charge"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['charge'].errors }"
+                                (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                            <span class="pageFrmLbl">Charge<span class="requiredControl">*</span> </span>
+                            <div *ngIf="submittedSave && fs['charge'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['charge'].errors['required']">Charge
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <span class="pageFrmLbl">Margin Type<span class="requiredControl">*</span></span>
+                            <div class="radioGroup">
+                                <label class="radio-inline">
+                                    <input class="radio-input" value="P" formControlName="marginType" type="radio"
+                                        name="marginType" [checked]="true">Percentage
+                                </label>
+                                <label class="radio-inline">
+                                    <input class="radio-input" value="F" formControlName="marginType" type="radio"
+                                        name="marginType">Fixed
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="retailerComm" maxlength="5" name="retailerComm"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['retailerComm'].errors }"
+                                (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                            <span class="pageFrmLbl">Retailer Margin<span class="requiredControl">*</span> </span>
+                            <div *ngIf="submittedSave && fs['retailerComm'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['retailerComm'].errors['required']">Retailer
+                                    Margin
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="distComm" maxlength="5" name="distComm"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['distComm'].errors }"
+                                (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                            <span class="pageFrmLbl">Distributer Margin<span class="requiredControl">*</span>
+                            </span>
+                            <div *ngIf="submittedSave && fs['distComm'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['distComm'].errors['required']">Distributer
+                                    Margin
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="pageFormRow">
+                            <input type="text" formControlName="superdistComm" maxlength="5" name="superdistComm"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['superdistComm'].errors }"
+                                (keypress)="numberAndDecimalOnly($event)" placeholder="">
+                            <span class="pageFrmLbl">Super Distributer Margin<span class="requiredControl">*</span>
+                            </span>
+                            <div *ngIf="submittedSave && fs['superdistComm'].errors" class="invalid-feedback">
+                                <div id="usercode-error" *ngIf="fs['superdistComm'].errors['required']">Super
+                                    Distributer Margin
+                                    is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="pageFormRow">
+                            <textarea AutoFocus type="text" name="remarks" maxlength="100" formControlName="remarks"
+                                [ngClass]="{ 'border border-danger': submittedSave &&  fs['remarks'].errors }"
+                                placeholder="" style="height: 60px;"></textarea>
+                            <span class="pageFrmLbl">Remarks<span class="requiredControl">*</span></span>
+                        </div>
+                        <div *ngIf="submittedSave && fs['remarks'].errors" class="invalid-feedback">
+                            <div id="usercode-error" *ngIf="fs['remarks'].errors['required']">
+                                Remarks is required</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="buttonGroup">
+                        <button class="viewBtn"
+                            (click)="updateServiceCommission()">{{btnText}}</button>
+                        <button class="cancelBackBtn" (click)="back()">Back</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</ng-template>

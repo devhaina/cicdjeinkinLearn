@@ -1,0 +1,19 @@
+<div class="whiteBgSection" style="margin:0px;padding:20px;">
+    <div class="smallCenteredContainer">
+        <h5 class="FR25">Charge Chart</h5>
+        <div class="corner-button">
+            <i class="fa fa-times" (click)="close(false)"></i>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="chargeData">
+        <app-ag-grid-view 
+        [rowData]="chargeData" 
+        [columnDefs]="columnDefs" 
+        [pagination]="false" 
+        [maxWidth]="300"
+        [components]="components">
+        </app-ag-grid-view>
+    </div>
+</div>
+

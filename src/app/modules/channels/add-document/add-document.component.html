@@ -1,0 +1,54 @@
+<div class="row" style="padding:10px;">
+    <div class="whiteBgSection" style="margin:0px;">
+        <div class="smallCenteredContainer">
+            <h4 class="pageStripTitle" >Add Documents- {{partnerName}} ({{partnerCode}})</h4>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="close(false)"></i>
+            </div>
+        </div>
+    </div><br />
+    <form [formGroup]="formGroup" (ngSubmit)="uploadFile()">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <select formControlName="doctype"
+                        [ngClass]="{ 'border border-danger': submitted && (f['doctype'].errors ||  f['doctype'].value == 0) }"
+                        class="form-control form-select">
+                        <option value="0">Select Document</option>
+                        <option *ngFor="let doc of docType" [value]="doc.docTypeId">{{doc.docTypeName}}
+                        </option>
+                    </select>
+                    <span class="pageFrmLbl">Document<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['doctype'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['doctype'].errors['required'] || f['doctype'].value == 0">
+                            Document Type
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <input type="file" formControlName="file" class="form-control" (change)="handleFileInput($event)"
+                        [ngClass]="{ 'border border-danger': submitted && f['file'].errors }" />
+                    <span class="pageFrmLbl">Upload File <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['file'].errors" class="invalid-feedback">
+                        <div *ngIf="f['file'].errors['file']">File
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="buttonGroup">
+                    <button type="submit" class="viewBtn">Submit</button>
+                    <button type="button" class="cancelBackBtn" (click)="close(false)">Close</button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</div>

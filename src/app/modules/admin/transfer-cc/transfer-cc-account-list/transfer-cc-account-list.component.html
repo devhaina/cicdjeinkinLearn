@@ -1,0 +1,202 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Transfer CC - Accounts
+    </h4>
+</div>
+
+<ng-container>
+    <form [formGroup]="searchForm" (ngSubmit)="getAccountList()">
+        <div class="row">
+            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="searchText" placeholder="">
+                    <span class="pageFrmLbl">Search Text</span>
+                    <div *ngIf="submitted && f['searchText'].errors" class="invalid-feedback">
+                        <div *ngIf="f['searchText'].errors['pattern']">SearchText
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                <div class="pageFormRow">
+                    <input AutoFocus type="text" formControlName="userCode" placeholder="">
+                    <span class="pageFrmLbl">Partner Code </span>
+                    <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['userCode'].errors['required']">Partner Code
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                <div class="pageFormRow">
+                    <select name="status" formControlName="status" class="form-control form-select">
+                        <option value="">All</option>
+                        <option value="A">Active</option>
+                        <option value="P">Pending</option>
+                        <option value="X">Rejected</option>
+                    </select>
+                    <span class="pageFrmLbl">Status </span>
+                </div>
+            </div>
+            <div *ngIf="currentUser.userType == 0" class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp1" formControlName="fromDate" data-popper-placement="bottom-end"
+                        ngbDatepicker #d1="ngbDatepicker">
+                    <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d1.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['fromDate'].errors['required']">From Date
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="currentUser.userType == 0" class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12s">
+                <div class="pageFormRow">
+                    <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker">
+                    <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                    <span class="clanderIcon" (click)="d2.toggle()">
+                        <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                    </span>
+                    <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['toDate'].errors['required']">To Date
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="buttonGroup">
+                    <button type="submit" class="viewBtn">Search </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="row" *ngIf="accountList">
+        <app-ag-grid-view [rowData]="accountList" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+
+<ng-template #updateAccountDialog let-c="close" let-d="dismiss">
+    <section id="print-section">
+        <div class="row">
+            <div class="modal-header border-0">
+                <h5 class="pageStripTitle">Update Account</h5>
+                <div class="corner-button">
+                    <i class="fa fa-times" (click)="close()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <form [formGroup]="accountForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="accountNumber" (keypress)="numberOnly($event)"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['accountNumber'].errors }">
+                                <span class="pageFrmLbl">Account Number<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['accountNumber'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['accountNumber'].errors['required']">
+                                        AccountNumber
+                                        is required </div>
+                                    <div *ngIf="af['accountNumber'].errors['pattern']">Account Number is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="ifscCode" class="userCodeTextTransform"
+                                    maxlength="11"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['ifscCode'].errors }">
+                                <span class="pageFrmLbl">Ifsc Code<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['ifscCode'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['ifscCode'].errors['required']">IfscCode
+                                        is required </div>
+                                    <div *ngIf="af['ifscCode'].errors['pattern']">IFSC Code is invalid</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <input type="text" formControlName="accountHolderName"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['accountHolderName'].errors }">
+                                <span class="pageFrmLbl">AccountHolderName<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['accountHolderName'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['accountHolderName'].errors['required']">
+                                        AccountHolderName
+                                        is required </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <ng-select bindLabel="bankName" formControlName="bankId"
+                                    [ngClass]="{ 'border border-danger': submitted && af['bankId'].errors }">
+
+                                    <ng-option aria-selected="true" value="">Select Bank...</ng-option>
+                                    <ng-option *ngFor="let d of bankList" [value]="d.bankId">{{d.bankName}}</ng-option>
+                                </ng-select>
+                                <span class="pageFrmLbl">Bank<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['bankId'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['bankId'].errors['required']">Bank
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <select name="status" formControlName="status" class="form-control form-select">
+                                    <option value="">Select</option>
+                                    <option value="P">Pending</option>
+                                    <option value="A">Approved</option>
+                                    <option value="X">Rejected</option>
+                                </select>
+                                <span class="pageFrmLbl">Status<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && af['status'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="af['status'].errors['required']">Status
+                                        is required </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="checkbox">
+                                    <input type="checkbox" formControlName="specialApproval">Special Approval
+                                </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <textarea type="" formControlName="reason"
+                                    [ngClass]="{ 'border border-danger': submitted &&  af['reason'].errors }"></textarea>
+                                <span class="pageFrmLbl">Reason</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <div class="modal-footer">
+        <div class="row">
+            <div class="buttonGroup">
+                <a class="viewBtn" href="javascript:void(0)" (click)="updateAccount()">Update Account</a>
+            </div>
+        </div>
+    </div>
+</ng-template>

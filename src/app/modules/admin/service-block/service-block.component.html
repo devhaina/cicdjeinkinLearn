@@ -1,0 +1,104 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="row" style="margin-bottom: 20px;">
+            <h4 class="pageStripTitle">Retailer Service Block</h4>
+        </div>
+        <form [formGroup]="formGroup" (ngSubmit)="getPartnerServiceBlockDetail()">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="pageFormRow">
+                        <input AutoFocus type="text" class="userCodeTextTransform" maxlength="9"
+                            formControlName="userCode" (ngModelChange)="partnerCode = $event.toUpperCase()"
+                            placeholder="">
+                        <span class="pageFrmLbl">Partner Code<span class="requiredControl">*</span> </span>
+                        <div *ngIf="submitted && f['userCode'].errors" class="invalid-feedback">
+                            <div *ngIf="f['userCode'].errors['required']">Partner Code
+                                is required</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="buttonGroup">
+                        <button type="submit" class="viewBtn">Search</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <form [formGroup]="formGroup" (ngSubmit)="addUpdatePartnerServiceBlockDetail()">
+            <ng-container *ngIf="userServiceResult">
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label>Partner Code</label>
+                        <div>
+                            <span>{{userServiceResult?.userCode}}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Partner Name</label>
+                        <div>
+                            <span>{{userServiceResult?.userName}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <input name="walletToAccount" type="checkbox"
+                            [checked]="userServiceResult?.walletToAccount == 'Y'"
+                            (change)="doWalletToAccount($event)" /> Wallet to Account
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="razorpayPayout" type="checkbox"
+                            [checked]="userServiceResult?.razorpayPayout == 'Y'"
+                            (change)="doWalletToAccount2($event)" /> Wallet to Account2
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="aepsService" type="checkbox" [checked]="userServiceResult?.aepsService == 'Y'"
+                            (change)="doAepsService($event)" /> AEPS Service
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="dmtService" type="checkbox" [checked]="userServiceResult?.dmtService == 'Y'"
+                            (change)="doDmtService($event)" /> DMT Service
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="instantpayDMT" type="checkbox" [checked]="userServiceResult?.instantpayDMT == 'Y'"
+                            (change)="doInstantPayDmtService($event)" /> Instantpay DMT Service
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="pgService" type="checkbox" [checked]="userServiceResult?.pgService == 'Y'"
+                            (change)="doPgService($event)" /> Payment Gateway
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="razorpayPGService" type="checkbox" [checked]="userServiceResult?.razorpayPGService == 'Y'"
+                            (change)="doRazorpayPgService($event)" /> Razorpay Payment Gateway
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="unlimitPGService" type="checkbox" [checked]="userServiceResult?.unlimitPGService == 'Y'"
+                            (change)="doUnlimitPGService($event)" /> Unlimit Payment Gateway
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="mswipePGService" type="checkbox" [checked]="userServiceResult?.mswipePGService == 'Y'"
+                            (change)="doMswipePGService($event)" /> Mswipe Payment Gateway
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="pgService" type="checkbox" [checked]="userServiceResult?.matm == 'Y'"
+                            (change)="doMatmService($event)" /> MATM
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="pgService" type="checkbox" [checked]="userServiceResult?.cc == 'Y'"
+                            (change)="doCCService($event)" /> CC
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <input name="branchXCreditCard" type="checkbox" [checked]="userServiceResult?.branchXCreditCard == 'Y'"
+                            (change)="doBranchXCreditCard($event)" /> BranchX CreditCard
+                    </div>
+                    <div class="row">
+                        <div class="buttonGroup" *ngIf="userServiceResult">
+                            <button type="submit" class="viewBtn">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </form>
+
+    </div>
+</div>

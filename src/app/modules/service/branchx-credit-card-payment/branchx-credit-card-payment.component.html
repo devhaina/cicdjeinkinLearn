@@ -1,0 +1,83 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Credit Card Bill Payment</h4>
+</div>
+<ng-container>
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <ng-select bindLabel="bankName" formControlName="ifsc"
+                        [ngClass]="{ 'border border-danger': submitted && f['ifsc'].value == '' }">
+
+                        <ng-option aria-selected="true" [value]="">Select Bank...</ng-option>
+                        <ng-option *ngFor="let bnk of bankList" [value]="bnk.ifsc">{{bnk.bankName}}</ng-option>
+                    </ng-select>
+                    <span class="pageFrmLbl">Bank<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['ifsc'].errors" class="invalid-feedback">
+                        <div *ngIf="f['ifsc'].errors['required']">Please Select Bank</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" (keyup)="addSpaceafterFourDigit($event)" (change)="getCardType()"
+                        placeholder="XXXX XXXX XXXX XXXX" formControlName="cardnumber" maxlength="19"
+                        (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['cardnumber'].errors }">
+                    <span class="pageFrmLbl">Card Number<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['cardnumber'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['cardnumber'].errors['required']">Card Number
+                            is required</div>
+                    </div>
+                    <div *ngIf="submitted && f['cardnumber'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['cardnumber'].errors['minlength']">Card Number
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" class="form-control" maxlength="10" formControlName="amount"
+                        (keypress)="numberOnly($event)" (keyup)="numberToWords($event)"
+                        (change)="getServiceSetupChargeComm()"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['amount'].errors }" />
+                    <span class="pageFrmLbl">Amount<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['amount'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['amount'].errors['required']">Amount
+                            is required</div>
+                        <div *ngIf="f['amount'].errors['pattern']">Invalid Amount</div>
+                    </div>
+                    <span style="color:blue;" *ngIf="amountInWords != ''">{{amountInWords | titlecase}} <span
+                            *ngIf="f['amount'].value !=0">Only</span></span>
+                    <span *ngIf="chargeAmt !== ''" style="float: right;">Charge:
+                        <span style="color: red;font-weight: bold;">{{chargeAmt}}</span>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" class="userCodeTextTransform" AutoFocus formControlName="cardholdername"
+                        [ngClass]="{ 'border border-danger': submitted &&  f['cardholdername'].errors }">
+                    <span class="pageFrmLbl">Card Holder Name<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['cardholdername'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['cardholdername'].errors['required']">Card Holder Name
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['cardholdername'].errors['pattern']">Card Holder Name
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 buttonGroup">
+                <button class="viewBtn" href="javascript:void(0)" (click)="submit()">Proceed</button>
+                <button class="viewBtn" href="javascript:void(0)" (click)="openTxnHistoryModel()">View Txn
+                    History</button>
+                <a class="cancelBackBtn" (click)="clearForm()">Clear</a>
+            </div>
+        </div>
+    </form>
+</ng-container>

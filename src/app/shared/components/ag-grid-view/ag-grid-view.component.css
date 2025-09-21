@@ -1,0 +1,40 @@
+.exporttoexcel{
+    font-size: 13px;
+    cursor: pointer;
+    position: relative;
+    left:1175px;
+    color:green;
+}
+
+
+.btn {
+    margin-right: 0;
+    /* min-width: 120px; */
+    background-color: #4C9E00;
+    padding: 7px 26px;
+    border: none;
+}
+
+.btn-primary-special {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 0px !important;
+    color: #4A90E2;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+
+    &:focus {
+        box-shadow: none;
+    }
+}
+
+.btn-small {
+    padding: 5px 19px 5px 18px;
+}
+
+.flexRight { width:100%; display:flex; flex-direction: row-reverse; }
+

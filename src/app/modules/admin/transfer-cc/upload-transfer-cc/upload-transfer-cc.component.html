@@ -1,0 +1,19 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Upload Transfer CC Details</h4>
+</div>
+<div class="row">
+    <div class="col-sm-6">
+        <div class="pageFormRow">
+            <input #fileInput type="file" class="form-control" (change)="handleFileInput($event)" accept=".csv" />
+            <span class="pageFrmLbl">Upload File <span class="requiredControl">*</span> </span>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="pageFormRow">
+            <div class="buttonGroup">
+                <button type="submit" (click)="upload()" class="viewBtn">Upload </button>
+            </div>
+        </div>
+    </div>
+</div>

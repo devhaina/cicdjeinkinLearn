@@ -1,0 +1,109 @@
+<div class="container" id="print-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body" style="padding: 10px 10px 0px;">
+                    <div class="invoice-title">
+                        <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;" (click)="close(false)"></i></h4>
+                        <div class="mb-4">
+                            <img src="assets/images/complogo.png" alt="logo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table width="100%" cellpadding="4" border="1"
+                    style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                    class="left table table-bordered">
+                    <colgroup>
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="15%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                        <col width="10%" />
+                    </colgroup>
+                    <tr>
+                        <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                            {{headerText}} Transaction Receipt</th>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Name</th>
+                        <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                        <th scope="col" colspan="2"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                        <td scope="col" colspan="2">{{currentUser?.userName}}</td>
+                        <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                        <td scope="col" colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2" class="textLeft">Sender Mobile</th>
+                        <th scope="col" colspan="2" class="textLeft">Sender Name</th>
+                        <th scope="col" colspan="4"></th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{senderDetail[0]?.mobileNumber || senderDetail[0]?.data.mobile }}</td>
+                        <td scope="col" colspan="2">{{senderDetail[0]?.firstName || senderDetail[0]?.name || senderDetail[0]?.data.fname}}</td>
+                        <td scope="col" colspan="4"></td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Bene Name</th>
+                        <th scope="col" colspan="2">Bene A/c</th>
+                        <th scope="col" colspan="4">Bene Bank/IFSC</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{beneTxnDetails?.beneName || beneTxnDetails?.name}}</td>
+                        <td scope="col" colspan="2">{{beneTxnDetails?.beneAccount || beneTxnDetails?.accno || beneTxnDetails?.account}}</td>
+                        <td scope="col" colspan="4" style="word-wrap:break-word;">
+                            {{beneTxnDetails?.bankName || beneTxnDetails?.bankname || beneTxnDetails.bank}}/{{beneTxnDetails?.beneIfsc ||
+                            beneTxnDetails?.ifsc}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" colspan="2">Txn Mode</th>
+                        <th scope="col" colspan="2">Total Txn Amount</th>
+                        <th scope="col" colspan="4">Total Txn Fees</th>
+                    </tr>
+                    <tr>
+                        <td scope="col" colspan="2">{{txnMode}}</td>
+                        <td scope="col" colspan="2">{{totalAmt}}</td>
+                        <td scope="col" colspan="4">{{totalFees}}</td>
+                    </tr>
+                    <tr>
+                        <th scope="col">Txn Id</th>
+                        <th scope="col">RRN</th>
+                        <th scope="col">Txn Desc</th>
+                        <th scope="col">Txn Date</th>
+                        <th scope="col">Txn Amount</th>
+                        <th scope="col">Txn Fees</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Reason</th>
+                    </tr>
+                    <tr *ngFor="let data of dataList">
+                        <td scope="row">{{data.tranId}}</td>
+                        <td>{{data.tranReference}}</td>
+                        <td>{{data.tranDesc}}</td>
+                        <td>{{data.tranDate | date: 'dd/MM/yyyy HH:mm:ss'}}</td>
+                        <td>{{data.tranAmount}}</td>
+                        <td>{{data.tranFee}}</td>
+                        <td>{{data.statusName}}</td>
+                        <td>{{data.reason}}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-print-none mt-4">
+    <div class="float-end" style="margin: 25px;">
+        <div class="buttonGroup">
+        <a class="cancelBackBtn" (click)="close(false)">Close</a>
+        <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                class="fa fa-print"></i></button>
+        </div>
+    </div>
+</div>

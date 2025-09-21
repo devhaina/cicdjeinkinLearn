@@ -1,0 +1,71 @@
+<div class="mainContent">
+    <div class="mainContentInner">
+        <div class="mainContentBox">
+            <div class="container">
+                <div class="fintechRow">
+                    <div class="fintechSlideBox">
+                        <div>
+                            <div id="demo" class="carousel slide fintechSliderInner redBorder" data-bs-ride="carousel">
+
+                            <!-- Indicators/dots -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#demo" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                            </div>
+
+                            <!-- The slideshow/carousel -->
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img style="margin-left: 125px;width: 550px !important;" src="assets/images/incometax.jpeg" alt="Los Angeles"
+                                        class="d-block w-100">
+                                    <!-- <img style="height: 182px;width: 100%;" src="assets/images/notification-2.jpg" alt="Chicago" class="d-block w-100"> -->
+                                </div>
+                                
+                                <!-- <div class="carousel-item active">
+                                    <img src="assets/images/fintechSlidePic1.png" alt="Los Angeles"
+                                        class="d-block w-100">s
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="assets/images/fintechSlidePic2.png" alt="Chicago" class="d-block w-100">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="assets/images/fintechSlidePic1.png" alt="New York" class="d-block w-100">
+                                </div> -->
+                            </div>
+
+                            <!-- Left and right controls/icons -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#demo"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#demo"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                        
+
+
+                    </div>
+
+                </div>
+                <div class="fintechArticalBox">
+                        <marquee scrollamount="3" behavior="scroll" direction="up" onmouseover="stop()"
+                        onmouseout="start()" style="height: 456px;">
+                        <div class="articalBOx" *ngFor="let row of rowData;">
+                            <p>
+                                {{row.title}}
+                            </p>
+                            <hr>
+                        </div>
+                    </marquee>
+                </div>
+                </div>
+            <app-partner-dashboard *ngIf="currentUser.userType === 3"></app-partner-dashboard>
+            <app-distributor-dashboard *ngIf="currentUser.userType === 1 || currentUser.userType === 2"></app-distributor-dashboard>
+        </div>
+
+    </div>
+</div>

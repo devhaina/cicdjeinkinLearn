@@ -1,0 +1,10 @@
+.iconStyle{
+    padding: 5px 20px 5px 20px;
+    border-radius: 4px;
+    font-size: 22px;color:white;
+}
+
+.iconImg{
+    height: 60px;
+    width: 60px;
+}

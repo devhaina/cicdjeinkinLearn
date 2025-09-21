@@ -1,0 +1,84 @@
+<form [formGroup]="formGroup" (ngSubmit)="searchPartnerReport()">
+    <div class="row" style="margin-bottom: 20px;">
+        <h4 class="pageStripTitle">Partner Report</h4>
+    </div>
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="userType" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['userType'].errors }" placeholder=""
+                    (change)="selectUserType($event)">
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1" value="1">Super Distributer</option>
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1 || currentUser.userType == 2"  value="2">
+                        Distributer
+                    </option>
+                    <option *ngIf="currentUser.userType == 0 || currentUser.userType == 1 
+                                || currentUser.userType == 2 || currentUser.userType == 3"
+                        value="3">Retailer</option>
+                </select>
+                <span class="pageFrmLbl">User Type<span class="requiredControl">*</span></span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input AutoFocus type="text" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="fromDate" ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['fromDate'].errors['required']">To Date
+                        is required</div>
+                    <div  *ngIf="f['fromDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                    <div  *ngIf="f['toDate'].errors['required']">To Date
+                        is required</div>
+                    <div  *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select type="text" formControlName="status" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && f['status'].errors }" placeholder="">
+                    <option value="A">Approved</option>
+                    <option value="P">Pending</option>
+                    <option value="D">Deactive</option>
+                </select>
+                <span class="pageFrmLbl">Status</span>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Search </button>
+
+            </div>
+        </div>
+
+
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <span style="color:blue; text-align: right; margin-top: -40px;" >No of Partner : {{total}}</span>
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef">
+    </app-ag-grid-view>
+</div>

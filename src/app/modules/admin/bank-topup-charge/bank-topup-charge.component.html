@@ -1,0 +1,137 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Bank Topup Charge</h4>
+</div>
+<ng-container *ngIf="!isShow">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="pageFormRow">
+                <select type="text" name="acc" [(ngModel)]="beneficiaryAcc" class="form-control form-select"
+                    [ngClass]="{ 'border border-danger': submitted && beneficiaryAcc == '' }" placeholder=""
+                    name="account">
+                    <option value="">All</option>
+                    <option *ngFor="let acc of companyAcc" [value]="acc.bankId">{{acc.bankName}} {{acc.accNo}}</option>
+                </select>
+                <span class="pageFrmLbl">Beneficiary A/c </span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="buttonGroup">
+                <button type="submit" (click)="Search()" class="viewBtn">Search</button>
+                <!-- <a class="viewBtn" href="javascript:void(0)" (click)="showDetailsForm()">Add New</a> -->
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+<ng-container *ngIf="isShow">
+    <form [formGroup]="formGroupSave" (ngSubmit)="saveTopupCharge()">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select type="text" name="acc" formControlName="beneBank" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submittedsave &&  f['beneBank'].errors }" placeholder=""
+                        name="account">
+                        <option value="">Select Bene Bank</option>
+                        <option *ngFor="let acc of companyAcc" [value]="acc.bankId">{{acc.bankName}} {{acc.accNo}}
+                        </option>
+                    </select>
+                    <span class="pageFrmLbl">Beneficiary A/c<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && f['beneBank'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['beneBank'].errors['required']">Bene Bank
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="topupMode" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submittedsave && f['topupMode'].errors }" placeholder=""
+                        name="transmode">
+                        <option value="">Select Topup Mode</option>
+                        <option value="1">Cash</option>
+                        <option value="2">Online Transfer</option>
+                        <option value="3">Cheque</option>
+                        <option value="4">Challan</option>
+                        <option value="5">Cash CDM</option>
+                    </select>
+                    <span class="pageFrmLbl">Topup Mode<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedsave && f['topupMode'].value == '-1'" class="invalid-feedback">
+                        <div>Topup Mode
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select name="status" formControlName="status" class="form-control form-select">
+                        <option value="A">Active</option>
+                        <option value="D">Deactive</option>
+                    </select>
+                    <span class="pageFrmLbl">Status<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && f['status'].errors" class="invalid-feedback">
+                        <div *ngIf="f['status'].errors['required']">status
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <select type="text" formControlName="chargeType" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submittedsave && f['chargeType'].errors }" placeholder=""
+                        name="transmode">
+                        <option value="-1">Select Charge Type</option>
+                        <option value="F">Flat</option>
+                        <option value="P">Percentage</option>
+                    </select>
+                    <span class="pageFrmLbl">Charge Type<span class="requiredControl">*</span> </span>
+                    <div *ngIf="submittedsave && f['chargeType'].value == '-1'" class="invalid-feedback">
+                        <div>Charge Type
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="charge" (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submittedsave && f['charge'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Charge<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && f['charge'].errors" class="invalid-feedback">
+                        <div *ngIf="f['charge'].errors['required']">Charge
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="minFlatFee" (keypress)="numberOnly($event)"
+                        [ngClass]="{ 'border border-danger': submittedsave && f['minFlatFee'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Min Flat Fee<span class="requiredControl">*</span></span>
+                    <div *ngIf="submittedsave && f['minFlatFee'].errors" class="invalid-feedback">
+                        <div *ngIf="f['minFlatFee'].errors['required']">Min Flat Fee
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="row">
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <textarea AutoFocus type="text" name="reason" maxlength="100" formControlName="remarks"
+                        placeholder="" style="height: 60px;"></textarea>
+                    <span class="pageFrmLbl">Reason</span>
+                </div>
+            </div>
+        </div> -->
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" (click)="showDetailsForm()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>

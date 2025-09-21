@@ -1,0 +1,100 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Active/Deactive Service 11</h4>
+</div>
+<ng-container *ngIf="!isShow">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select AutoFocus name="status" [(ngModel)]="status" class="form-control form-select">
+                    <option value="" selected="true">All Status</option>
+                    <option value="A">Active</option>
+                    <option value="D">Deactive</option>
+                </select>
+                <span class="pageFrmLbl">Status </span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <select AutoFocus name="agencyId" [(ngModel)]="agencyId"  class="form-control form-select"
+                    >
+                    <option value="0">Select Agency</option>
+                    <option *ngFor="let ag of agencyList" [value]="ag.agencyId">{{ag.agencyName}}
+                </select>
+                <span class="pageFrmLbl">Agency<span class="requiredControl">*</span></span>
+                <!-- <div *ngIf="submitted && f['agencyId'].value == '0'" class="invalid-feedback">
+                    <div>Agency is required</div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="buttonGroup">
+            <button type="submit" class="viewBtn" (click)="listServices()">Search </button>
+        </div>
+    </div>
+    <div class="row" *ngIf="rowData">
+        <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components" [pagesize]="25">
+        </app-ag-grid-view>
+    </div>
+</ng-container>
+<ng-container *ngIf="isShow">
+    <form [formGroup]="formGroupSave" (ngSubmit)="saveServices()">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Service Name</label>
+                <div>
+                    <span>{{serviceName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" formControlName="tranFee"
+                        [ngClass]="{ 'border border-danger': submitted && fs['tranFee'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Tran Fee<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && fs['tranFee'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['tranFee'].errors['required']">TranFee
+                            is required</div>
+                            <div *ngIf="fs['tranFee'].errors['pattern']">TranFee
+                                is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <input type="text"  (keypress)="numberOnly($event)" formControlName="marginFromAgency"
+                        [ngClass]="{ 'border border-danger': submitted && fs['marginFromAgency'].errors }"
+                        placeholder="">
+                    <span class="pageFrmLbl">Margin From Agency(%)<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && fs['marginFromAgency'].errors" class="invalid-feedback">
+                        <div *ngIf="fs['marginFromAgency'].errors['required']">Marginfromagency
+                            is required</div>
+                            <div *ngIf="fs['marginFromAgency'].errors['pattern']">Marginfromagency
+                                is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <div class="pageFormRow">
+                    <select formControlName="status" class="form-control form-select"
+                        [ngClass]="{ 'border border-danger': submitted && fs['status'].errors }">
+                        <option value="A">Active</option>
+                        <option value="D">Deactive</option>
+                    </select>
+                    <span class="pageFrmLbl">Status<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && fs['status'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="fs['status'].errors['required']">Status
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn">Submit</button>
+                <a class="cancelBackBtn" (click)="showDetailsForm()">Back</a>
+            </div>
+        </div>
+    </form>
+</ng-container>

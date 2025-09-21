@@ -1,0 +1,183 @@
+<meta name="viewport" content="width=device-width">
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Payment Gateway</h4>
+</div>
+<ng-container>
+    <form [formGroup]="form">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="name"
+                        [ngClass]="{ 'border border-danger': submitted && f['name'].errors }">
+                    <span class="pageFrmLbl">Name<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['name'].errors['required']">Name
+                            is required</div>
+                        <div id="usercode-error" *ngIf="f['name'].errors['pattern']">Name
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="mobile" (keypress)="numberOnly($event)" maxlength="10"
+                        [ngClass]="{ 'border border-danger': submitted && f['mobile'].errors }">
+                    <span class="pageFrmLbl">Mobile<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                        <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                            is required</div>
+                        <div *ngIf="f['mobile'].errors['pattern']">Mobile
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="email"
+                        [ngClass]="{ 'border border-danger': submitted && f['email'].errors }">
+                    <span class="pageFrmLbl">Email<span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                        <div *ngIf="f['email'].errors['required']">Email
+                            is required</div>
+                        <div *ngIf="f['email'].errors['pattern']">Email
+                            is invalid</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" (keypress)="numberOnly($event)" name="amount" formControlName="amount"
+                        [ngClass]="{ 'border border-danger': submitted && f['amount'].errors }" placeholder=""
+                        (keyup)="numberToWords($event)" 
+                        (change)="getServiceSetupChargeComm()"
+                        >
+                    <span class="pageFrmLbl">Amount <span class="requiredControl">*</span> </span>
+                    <span style="color:blue;" *ngIf="amountInWords != ''">{{amountInWords | titlecase}} <span
+                            *ngIf="f['amount'].value !=0">Only</span></span>
+                            <span *ngIf="f['amount'].value >0" style="float: right;cursor: pointer;" (click)="openChargeDialog()">View Charge
+                                <!-- <span style="color: red;font-weight: bold;">{{chargeAmt}}</span> -->
+                            </span>
+                    <div *ngIf="submitted && f['amount'].errors" class="invalid-feedback">
+                        <div *ngIf="f['amount'].errors['required']">Amount
+                            is required</div>
+                            <div  *ngIf="f['amount'].errors['pattern']">Amount
+                                is invalid</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pageFormRow">
+                    <input type="text" name="remarks" formControlName="remarks"
+                        [ngClass]="{ 'border border-danger': submitted && f['remarks'].errors }" placeholder="">
+                    <span class="pageFrmLbl">Remarks <span class="requiredControl">*</span> </span>
+                    <div *ngIf="submitted && f['remarks'].errors" class="invalid-feedback">
+                        <div *ngIf="f['remarks'].errors['required']">Remarks
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" (click)="initiatePaymentGateway()">Proceed to Pay</button>
+            </div>
+        </div>
+    </form>
+</ng-container>
+<ng-template #template>
+    <!-- Modal Body -->
+    <div class="container" id="print-section">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body" style="padding: 10px 10px 0px;">
+                        <div class="invoice-title">
+                            <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;"
+                                    (click)="close()"></i></h4>
+                            <div class="mb-4">
+                                <img src="assets/images/complogo.png" alt="logo" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <table width="100%" cellpadding="4" border="1"
+                        style="border-color:lightgray;border-collapse: collapse;height: auto;"
+                        class="left table table-bordered">
+                        <colgroup>
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="15%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                            <col width="10%" />
+                        </colgroup>
+                        <tr>
+                            <th colspan="8" style="text-align: center;font-weight: bold;font-size: 20px;">
+                                Payment Gateway Receipt</th>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Code</th>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Name</th>
+                            <th scope="col" colspan="2" class="textLeft">Retailer Mobile</th>
+                            <th scope="col" colspan="2"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{currentUser?.userCode }}</td>
+                            <td scope="col" colspan="2">{{currentUser?.userName}}</td>
+                            <td scope="col" colspan="2">{{currentUser?.mobile}}</td>
+                            <td scope="col" colspan="2"></td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2" class="textLeft">Name On Card/Issuer</th>
+                            <th scope="col" colspan="2">Card Number</th>
+                            <th scope="col" colspan="4">Card Type</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{txnFinalResponse?.card?.name}}</td>
+                            <td scope="col" colspan="2">{{txnFinalResponse?.card?.last4}}</td>
+                            <td scope="col" colspan="4">{{txnFinalResponse?.card?.type}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Txn Id</th>
+                            <th scope="col" colspan="2" class="textLeft">Txn Amount</th>
+                            <th scope="col" colspan="4">Txn Date</th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{txnFinalResponse?.topupId}}</td>
+                            <td scope="col" colspan="2">{{initiateGatewayResponse?.amount}}</td>
+                            <td scope="col" colspan="4">{{txnFinalResponse?.txnDate | date : 'dd/MM/yyyy HH:mm:ss'}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="col" colspan="2">Txn Ref</th>
+                            <th scope="col" colspan="2">Txn Status</th>
+                            <th scope="col" colspan="4"></th>
+                        </tr>
+                        <tr>
+                            <td scope="col" colspan="2">{{pgResponse?.razorpay_payment_id}}</td>
+                            <td scope="col" colspan="2"
+                                [ngStyle]="{'color': (txnFinalResponse.status) ? 'green' : 'red'}">
+                                {{txnFinalResponse?.message | uppercase}}</td>
+                            <td scope="col" colspan="4"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-print-none mt-4">
+        <div class="float-end" style="margin: 25px;">
+            <div class="row">
+                <div class="buttonGroup">
+                    <a class="cancelBackBtn" (click)="close()">Close</a>
+                    <button type="button" (click)="PrintDiv('print-section')" class="btn btn-success me-1"><i
+                            class="fa fa-print"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>

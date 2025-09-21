@@ -1,0 +1,64 @@
+<div class="row" style="margin-bottom: 20px;">
+    <h4 class="pageStripTitle">Manual Refund Log Report</h4>
+</div>
+<form [formGroup]="formGroup">
+    <div class="row">
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input AutoFocus type="text" (keypress)="numberOnly($event)" formControlName="tranId" placeholder="">
+                <span class="pageFrmLbl">Transaction Id</span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="userCodeTextTransform" type="text" formControlName="userCode" placeholder="">
+                <span class="pageFrmLbl">Partner Code</span>
+            </div>
+        </div>
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp1" formControlName="fromDate" [readonly]="true"
+                    data-popper-placement="bottom-end" ngbDatepicker #d1="ngbDatepicker">
+                <span class="pageFrmLbl">From Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d1.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                    <div *ngIf="f['fromDate'].errors['required']">From Date
+                        is required</div>
+                    <div *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+            <div class="pageFormRow">
+                <input class="form-control" name="dp2" formControlName="toDate" ngbDatepicker #d2="ngbDatepicker"
+                    [readonly]="true">
+                <span class="pageFrmLbl">To Date<span class="requiredControl">*</span> </span>
+                <span class="clanderIcon" (click)="d2.toggle()">
+                    <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                </span>
+                <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                    <div *ngIf="f['toDate'].errors['required']">To Date
+                        is required</div>
+                    <div *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                        is invalid</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="buttonGroup">
+                <button type="submit" (click)="searchRefundLogReport()" class="viewBtn">Search </button>
+            </div>
+        </div>
+
+
+    </div>
+</form>
+<div class="row" *ngIf="rowData">
+    <app-ag-grid-view [rowData]="rowData" [columnDefs]="columnDefs" [components]="components">
+    </app-ag-grid-view>
+</div>

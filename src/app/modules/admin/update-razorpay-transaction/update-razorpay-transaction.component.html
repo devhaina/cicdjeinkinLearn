@@ -1,0 +1,189 @@
+<div class="row" style="padding:10px;">
+    <div class="whiteBgSection" style="margin:0px;">
+        <div class="smallCenteredContainer">
+            <h4 class="pageStripTitle">Update Transaction</h4>
+            <div class="corner-button">
+                <i class="fa fa-times" (click)="activeModal.close(false)"></i>
+            </div>
+        </div>
+    </div>
+
+    <form [formGroup]="formGroup">
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Topup Id</label>
+                <div>
+                    <span>{{topupDetails?.topupId}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Partner Code</label>
+                <div>
+                    <span>{{topupDetails?.userCode}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Partner Name</label>
+                <div>
+                    <span>{{topupDetails?.userName}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Order Id</label>
+                <div>
+                    <span>{{topupDetails?.orderId}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Tran. Ref.</label>
+                <div>
+                    <span>{{topupDetails?.tranRef}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Amount</label>
+                <div>
+                    <span>{{topupDetails?.amount}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Status</label>
+                <div>
+                    <span>{{topupDetails?.statusName}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Bene. Acc.</label>
+                <div>
+                    <span>{{topupDetails?.beneAccount}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Bene. Bank</label>
+                <div>
+                    <span>{{topupDetails?.beneBank}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            
+            <div class="col-md-4 form-group">
+                <label>Dep. Bank</label>
+                <div>
+                    <span>{{topupDetails?.depBank}}</span>
+                </div>
+            </div>
+        
+            <div class="col-md-4 form-group">
+                <label>Bene. Bank</label>
+                <div>
+                    <span>{{topupDetails?.beneBank}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Dep. Bank Branch</label>
+                <div>
+                    <span>{{topupDetails?.depBankBranch}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label>Dep. Date</label>
+                <div>
+                    <span>{{topupDetails?.depositDate}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Bank Tran. Ref.</label>
+                <div>
+                    <span>{{topupDetails?.bankTranRef}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Created On</label>
+                <div>
+                    <span>{{topupDetails?.createdOn}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            
+            <div class="col-md-4 form-group">
+                <label>Created By</label>
+                <div>
+                    <span>{{topupDetails?.createdBy}}</span>
+                </div>
+            </div>
+        
+            <div class="col-md-4 form-group">
+                <label>Approved On</label>
+                <div>
+                    <span>{{topupDetails?.approvedOn}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Approved By</label>
+                <div>
+                    <span>{{topupDetails?.approvedBy}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <!-- <div class="col-md-4 form-group">
+                <label>Modified On</label>
+                <div>
+                    <span>{{topupDetails?.lastModifiedOn}}</span>
+                </div>
+            </div>
+            <div class="col-md-4 form-group">
+                <label>Modified By</label>
+                <div>
+                    <span>{{topupDetails?.lastModifiedBy}}</span>
+                </div>
+            </div> -->
+            <div class="col-md-4 form-group">
+                <label>Reason</label>
+                <div>
+                    <span>{{topupDetails?.reason}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!--Update Txn-->
+        <div class="row" *ngIf="topupDetails?.status === 'P'">
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="transactionId" placeholder="" style="height: 50px;">
+                    <span class="pageFrmLbl">Transaction Id <span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['transactionId'].errors" class="invalid-feedback">
+                        <div *ngIf="f['transactionId'].errors['required']">Transaction Id
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="pageFormRow">
+                    <input type="text" formControlName="reason" placeholder="" style="height: 50px;">
+                    <span class="pageFrmLbl">Reason <span class="requiredControl">*</span></span>
+                    <div *ngIf="submitted && f['reason'].errors" class="invalid-feedback">
+                        <div *ngIf="f['reason'].errors['required']">Reason
+                            is required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" *ngIf="topupDetails?.status === 'P'">
+            <div class="buttonGroup">
+                <button type="submit" class="viewBtn" (click)="updateTransaction()">Submit</button>
+                <a class="cancelBackBtn" (click)="activeModal.close(false)">Close</a>
+            </div>
+        </div>
+    </form>
+    
+</div>

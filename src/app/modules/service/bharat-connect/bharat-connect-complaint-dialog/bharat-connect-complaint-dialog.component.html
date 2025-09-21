@@ -1,0 +1,557 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="row" style="margin-bottom: 20px;">
+
+                <h4 class="pageStripTitle3">
+                    <h4 class="float-end font-size-15"><i class="fa fa-times" style="cursor: pointer;"
+                            (click)="close(false)"></i></h4>
+                    <img style="height: 65px; width: 150px; float: right; background: transparent;"
+                        src="assets/images/BharatConnectPrimaryLogo_PNG.png" alt="login logo" />
+                </h4>
+            </div>
+
+            <ng-container>
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="register-tab" data-bs-toggle="tab"
+                            data-bs-target="#register" type="button" role="tab" (click)="changeView(1)">Register
+                            Complaint</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="complain-track-tab" data-bs-toggle="tab" (click)="changeView(2)"
+                            data-bs-target="#track" type="button" role="tab">Track Complaint</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="transaction-tab" data-bs-toggle="tab" (click)="changeView(4)"
+                            data-bs-target="#transaction" type="button" role="tab">Transaction Status</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content mt-3" id="myTabContent">
+                    <div class="tab-pane fade show active" id="register" role="tabpanel">
+                        <ng-container *ngIf="viewType===1">
+                            <form [formGroup]="form">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <input type="text" formControlName="mobile"
+                                                [ngClass]="{ 'border border-danger': submitted && f['mobile'].errors }">
+                                            <span class="pageFrmLbl">Mobile Number<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['mobile'].errors['required']">Mobile
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <!-- <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <select name="status" formControlName="complaintType" class="form-control form-select">
+                                    <option value="Service">Service</option>
+                                    <option value="Transaction">Transaction</option>
+                                </select>
+                                <span class="pageFrmLbl">Complaint Type<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && f['complaintType'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="f['complaintType'].errors['required']">
+                                        ComplaintType
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div> -->
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow" *ngIf="f['complaintType'].value==='Service'">
+                                            <select name="status" formControlName="participationType"
+                                                class="form-control form-select">
+                                                <option value="AGENT">AGENT</option>
+                                                <option value="BILLER">BILLER</option>
+                                            </select>
+                                            <span class="pageFrmLbl">Participation Type<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['participationType'].errors"
+                                                class="invalid-feedback">
+                                                <div id="usercode-error"
+                                                    *ngIf="f['participationType'].errors['required']">
+                                                    ParticipationType is required</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="pageFormRow" *ngIf="f['complaintType'].value==='Transaction'">
+                                            <input type="text" formControlName="txnRefId"
+                                                [ngClass]="{ 'border border-danger': submitted && f['txnRefId'].errors }">
+                                            <span class="pageFrmLbl">B-Connect Transaction ID<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['txnRefId'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['txnRefId'].errors['required']">
+                                                    B-Connect
+                                                    Transaction ID
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="pageFormRow">
+                                            <input class="form-control" name="dp1" formControlName="fromDate"
+                                                [readonly]="true" data-popper-placement="bottom-end" ngbDatepicker
+                                                #d1="ngbDatepicker">
+                                            <span class="pageFrmLbl">Start Date<span class="requiredControl">*</span>
+                                            </span>
+                                            <span class="clanderIcon" (click)="d1.toggle()">
+                                                <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                                            </span>
+                                            <div *ngIf="submitted && f['fromDate'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['fromDate'].errors['required']">From Date
+                                                    is required</div>
+                                                <div *ngIf="f['fromDate'].errors['ngbDate']['invalid']">From Date
+                                                    is invalid</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="pageFormRow">
+                                            <input class="form-control" name="dp2" formControlName="toDate"
+                                                ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                                            <span class="pageFrmLbl">End Date<span class="requiredControl">*</span>
+                                            </span>
+                                            <span class="clanderIcon" (click)="d2.toggle()">
+                                                <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                                            </span>
+                                            <div *ngIf="submitted && f['toDate'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['toDate'].errors['required']">To Date
+                                                    is required</div>
+                                                <div *ngIf="f['toDate'].errors['ngbDate']['invalid']">To Date
+                                                    is invalid</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="pageFormRow" *ngIf="f['complaintType'].value==='Service'">
+                                            <input type="text" formControlName="servReason"
+                                                [ngClass]="{ 'border border-danger': submitted && f['servReason'].errors }">
+                                            <span class="pageFrmLbl">Service Reason<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['servReason'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['servReason'].errors['required']">
+                                                    Service
+                                                    Reason
+                                                    is required</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="pageFormRow" *ngIf="f['complaintType'].value==='Transaction'">
+                                            <!-- <input type="text" formControlName="complaintDisposition"
+                                    [ngClass]="{ 'border border-danger': submitted && f['complaintDisposition'].errors }">
+                                <span class="pageFrmLbl">Transaction Reason<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted && f['complaintDisposition'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="f['complaintDisposition'].errors['required']">
+                                        Transaction Reason
+                                        is required</div>
+                                </div> -->
+                                            <select name="complaintDisposition" formControlName="complaintDisposition"
+                                                class="form-control form-select">
+                                                <option value="">Select Complaint Disposition</option>
+                                                <option value="Transaction Successful, account not updated">Transaction
+                                                    Successful,
+                                                    account not updated</option>
+                                                <option value="Amount deducted, biller account credited but transaction ID not
+                                    received">Amount deducted, biller account credited but transaction ID not
+                                                    received</option>
+                                                <option value="Amount deducted, biller account not credited & transaction ID not
+                                    received">Amount deducted, biller account not credited & transaction ID not
+                                                    received</option>
+                                                <option value="Amount deducted multiple times">Amount deducted multiple
+                                                    times
+                                                </option>
+                                                <option value="Double payment updated">Double payment updated</option>
+                                                <option value="Erroneously paid in wrong account">Erroneously paid in
+                                                    wrong account
+                                                </option>
+                                                <option value="Others, provide details in descriptio">Others, provide
+                                                    details in
+                                                    descriptio</option>
+                                            </select>
+                                            <span class="pageFrmLbl">Complaint Disposition<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['complaintDisposition'].errors"
+                                                class="invalid-feedback">
+                                                <div id="usercode-error"
+                                                    *ngIf="f['complaintDisposition'].errors['required']">
+                                                    Complaint Disposition
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow" *ngIf="f['participationType'].value==='BILLER'">
+                                            <input type="text" formControlName="billerId"
+                                                [ngClass]="{ 'border border-danger': submitted && f['billerId'].errors }">
+                                            <span class="pageFrmLbl">BillerId<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['billerId'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['billerId'].errors['required']">
+                                                    billerId
+                                                    is required</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="pageFormRow" *ngIf="f['participationType'].value==='AGENT'">
+                                            <input type="text" formControlName="agentId"
+                                                [ngClass]="{ 'border border-danger': submitted && f['agentId'].errors }">
+                                            <span class="pageFrmLbl">AgentId<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['agentId'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['agentId'].errors['required']">AgentId
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-12">
+                                        <div class="pageFormRow">
+                                            <textarea rows="5" formControlName="complainDesc"
+                                                [ngClass]="{ 'border border-danger': submitted && f['complainDesc'].errors }"></textarea>
+                                            <span class="pageFrmLbl">Complain Reason<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted && f['complainDesc'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f['complainDesc'].errors['required']">
+                                                    complain
+                                                    Description
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="buttonGroup">
+                                        <button type="submit" class="viewBtn" (click)="registerComplaint()">Register
+                                            Complain</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+
+                        <ng-container *ngIf="viewType===3">
+
+                            <div class="row" style="margin-top: 20px;">
+
+                                <h4>
+                                    Complaint Registered Successfully
+                                </h4>
+                            </div>
+
+                            <div class="row" *ngIf="complainData">
+                                <div class="col-md-6">
+                                    <div class="pageFormRow">
+                                        <b>ComplaintId:</b>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="pageFormRow">
+                                        {{complainData.complaintId}}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" *ngIf="complainData">
+                                <div class="col-md-6">
+                                    <div class="pageFormRow">
+                                        <b>Complaint Assigned:</b>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="pageFormRow">
+                                        {{complainData.complaintAssigned}}
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <div class="tab-pane fade" id="track" role="tabpanel">
+                        <ng-container>
+                            <form [formGroup]="form2">
+                                <div class="row">
+                                    <!-- <div class="col-md-6">
+                            <div class="pageFormRow">
+                                <select name="status" formControlName="complaintType" class="form-control form-select">
+                                    <option value="Service">Service</option>
+                                    <option value="Transaction">Transaction</option>
+                                </select>
+                                <span class="pageFrmLbl">Complaint Type<span class="requiredControl">*</span></span>
+                                <div *ngIf="submitted2 && f2['complaintType'].errors" class="invalid-feedback">
+                                    <div id="usercode-error" *ngIf="f2['complaintType'].errors['required']">
+                                        ComplaintType
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div> -->
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <input type="text" formControlName="complaintId"
+                                                [ngClass]="{ 'border border-danger': submitted && f2['complaintId'].errors }">
+                                            <span class="pageFrmLbl">ComplaintId<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted2 && f2['complaintId'].errors"
+                                                class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f2['complaintId'].errors['required']">
+                                                    complaintId
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <div class="buttonGroup">
+                                                <button type="submit" class="viewBtn" (click)="trackComplaint()">Track
+                                                    Complain</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- <div class="row">
+                        <div class="buttonGroup">
+                            <button type="submit" class="viewBtn" (click)="trackComplaint()">Track
+                                Complain</button>
+                        </div>
+                    </div> -->
+                                <div *ngIf="complainData">
+                                    <div class="row" style="margin-top: 20px;">
+
+                                        <h4 class="pageStripTitle">
+                                            Complain Details
+                                        </h4>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>ComplaintId:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintId}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>Complaint Status:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintStatus}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>Complaint Response Code:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintResponseCode}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>Complaint Response Reason:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintResponseReason}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>Complaint Remarks:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintRemarks}}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                <b>Complaint Assigned:</b>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="pageFormRow">
+                                                {{complainData.complaintAssigned}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </ng-container>
+                    </div>
+
+                    <div class="tab-pane fade" id="transaction" role="tabpanel">
+                        <ng-container>
+                            <form [formGroup]="form3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <input type="text" formControlName="txnRefId"
+                                                [ngClass]="{ 'border border-danger': submitted3 && f3['txnRefId'].errors }">
+                                            <span class="pageFrmLbl">B-Connect Transaction ID<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted3 && f3['txnRefId'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f3['txnRefId'].errors['required']">
+                                                    B-Connect
+                                                    Transaction ID
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <p> ---------------------OR---------------------------</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <input type="text" formControlName="mobile"
+                                                [ngClass]="{ 'border border-danger': submitted3 && f3['mobile'].errors }">
+                                            <span class="pageFrmLbl">Mobile Number<span
+                                                    class="requiredControl">*</span></span>
+                                            <div *ngIf="submitted3 && f3['mobile'].errors" class="invalid-feedback">
+                                                <div id="usercode-error" *ngIf="f3['mobile'].errors['required']">Mobile
+                                                    is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="pageFormRow">
+                                            <input class="form-control" name="dp1" formControlName="fromDate"
+                                                [readonly]="true" data-popper-placement="bottom-end" ngbDatepicker
+                                                #d1="ngbDatepicker">
+                                            <span class="pageFrmLbl">Start Date<span class="requiredControl">*</span>
+                                            </span>
+                                            <span class="clanderIcon" (click)="d1.toggle()">
+                                                <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                                            </span>
+                                            <div *ngIf="submitted3 && f3['fromDate'].errors" class="invalid-feedback">
+                                                <div *ngIf="f3['fromDate'].errors['required']">From Date
+                                                    is required</div>
+                                                <div *ngIf="f3['fromDate'].errors['ngbDate']['invalid']">From Date
+                                                    is invalid</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+                                        <div class="pageFormRow">
+                                            <input class="form-control" name="dp2" formControlName="toDate"
+                                                ngbDatepicker #d2="ngbDatepicker" [readonly]="true">
+                                            <span class="pageFrmLbl">End Date<span class="requiredControl">*</span>
+                                            </span>
+                                            <span class="clanderIcon" (click)="d2.toggle()">
+                                                <img src="assets/images/clanderIcon.png" alt="clander icon" />
+                                            </span>
+                                            <div *ngIf="submitted3 && f3['toDate'].errors" class="invalid-feedback">
+                                                <div *ngIf="f3['toDate'].errors['required']">To Date
+                                                    is required</div>
+                                                <div *ngIf="f3['toDate'].errors['ngbDate']['invalid']">To Date
+                                                    is invalid</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="buttonGroup">
+                                        <button type="submit" class="viewBtn"
+                                            (click)="trackTransaction()">Submit</button>
+                                    </div>
+                                </div>
+
+                                <div class="row" style="margin-top: 20px;" *ngIf="txnData">
+
+                                    <h4 class="pageStripTitle">
+                                        Transaction Details
+                                    </h4>
+                                </div>
+
+                                <div class="row" *ngIf="txnData">
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            <b>AgentId:</b><br />
+                                            <b>Amount:</b><br />
+                                            <b>BillerId:</b><br />
+                                            <b>TxnDate:</b><br />
+                                            <b>TxnReferenceId:</b><br />
+                                            <b>TxnStatus:</b><br />
+                                            <b>Mobile:</b><br />
+                                            <b>Approval Ref Number:</b><br />
+                                            <b>TxnRespType:</b><br />
+                                            <b>Cust Conv Fee:</b><br />
+                                            <b>Bill Number:</b><br />
+                                            <b>Bill Period:</b><br />
+                                            <b>Customer Name:</b><br />
+                                            <b>Due Date:</b><br />
+                                            <b>PayRequestId:</b><br />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="pageFormRow">
+                                            {{txnData?.agentId}}<br />
+                                            {{txnData?.amount}}<br />
+                                            {{txnData?.billerId}}<br />
+                                            {{txnData?.txnDate | date: 'dd-MM-yyyy'}}<br />
+                                            {{txnData?.txnReferenceId}}<br />
+                                            {{txnData?.txnStatus}}<br />
+                                            {{txnData?.mobile}}<br />
+                                            {{txnData?.approvalRefNumber}}<br />
+                                            {{txnData?.txnRespType}}<br />
+                                            {{txnData?.custConvFee}}<br />
+                                            {{txnData?.respBillNumber}}<br />
+                                            {{txnData?.respBillPeriod}}<br />
+                                            {{txnData?.respCustomerName}}<br />
+                                            {{txnData?.respDueDate}}<br />
+                                            {{txnData?.payRequestId}}<br />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </ng-container>
+                    </div>
+                </div>
+            </ng-container>
+
+        </div>
+    </div>
+</div>
